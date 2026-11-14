@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siabsen Guru - Rekap Kedatangan</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=12">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Guru</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="absen_kedatangan.html"><i class="fa-solid fa-user-check"></i> Absen Kedatangan</a></li>
+            <li><a href="absen_mapel.html"><i class="fa-solid fa-list-check"></i> Absen Mapel</a></li>
+            <li><a href="rekap_kedatangan.html" class="active"><i class="fa-solid fa-chart-line"></i> Rekap Kedatangan</a></li>
+            <li><a href="rekap_mapel.html"><i class="fa-solid fa-chart-bar"></i> Rekap Mapel</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="topbar-right">
+                <div class="profile-avatar" style="background-color: #f59e0b;">G</div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div class="content-card">
+                <div class="page-header">
+                    <h2 class="page-title">Rekap Absen Kedatangan</h2>
+                    <div class="filter-group">
+                        <select>
+                            <option>Pilih Siswa...</option>
+                            <option selected>Aidh Al Qarni</option>
+                            <option>Budi Santoso</option>
+                        </select>
+                        <div class="custom-picker">
+                            <button type="button" class="picker-btn" id="monthBtn">Nov</button>
+                            <div class="picker-dropdown month-menu" id="monthDropdown">
+                                <div class="picker-grid month-grid">
+                                    <span data-val="0">Jan</span><span data-val="1">Feb</span><span data-val="2">Mar</span><span data-val="3">Apr</span>
+                                    <span data-val="4">Mei</span><span data-val="5">Jun</span><span data-val="6">Jul</span><span data-val="7">Agu</span>
+                                    <span data-val="8">Sep</span><span data-val="9">Okt</span><span data-val="10" class="active">Nov</span><span data-val="11">Des</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="select-bulan" value="10">
+                        </div>
+                        <div class="custom-picker">
+                            <button type="button" class="picker-btn" id="yearBtn">2026</button>
+                            <div class="picker-dropdown year-menu" id="yearDropdown">
+                                <div class="picker-grid year-grid">
+                                    <span data-val="2025">2025</span><span data-val="2026" class="active">2026</span><span data-val="2027">2027</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="select-tahun" value="2026">
+                        </div>
+                        <button class="btn-submit">Submit</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="absensi-table">
+                        <thead>
+                            <tr>
+                                <th colspan="7">Hari dan Tanggal<br><span style="font-size: 11px; font-weight: normal;">Status / Menit Terlambat</span></th>
+                                <th rowspan="2" style="width: 100px; vertical-align: middle;">% Kehadiran</th>
+                            </tr>
+                            <tr>
+                                <th class="text-danger">M</th><th>S</th><th>S</th><th>R</th><th>K</th><th>J</th><th class="text-danger">S</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-absen"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="../assets/js/main.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siabsen - Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=11">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Menambahkan Library Chart.js untuk Barchart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="kedatangan.html"><i class="fa-solid fa-arrow-right-to-bracket"></i> Rekap Absen Kedatangan</a></li>
+            <li><a href="mapel.html"><i class="fa-solid fa-book"></i> Rekap Absen Mapel</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="topbar-right">
+                <div class="profile-avatar">S</div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <!-- Layout mengikuti sketsa: 3 kotak atas, 2 kotak tengah, 2 chart bawah -->
+            <div class="dashboard-stats">
+                
+                <!-- Baris 1: 3 Kotak -->
+                <div class="stat-row cols-3">
+                    <div class="stat-card">
+                        <div class="stat-icon alpa"><i class="fa-solid fa-xmark"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Total Alpa</span>
+                            <span class="stat-value">2</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon sakit"><i class="fa-solid fa-briefcase-medical"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Total Sakit</span>
+                            <span class="stat-value">1</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon izin"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Total Izin</span>
+                            <span class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Baris 2: 2 Kotak -->
+                <div class="stat-row cols-2">
+                    <div class="stat-card">
+                        <div class="stat-icon hadir"><i class="fa-solid fa-check-double"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Total Kehadiran</span>
+                            <span class="stat-value">100%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon telat"><i class="fa-regular fa-clock"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Total Keterlambatan</span>
+                            <!-- Ubah dari 15 Menit menjadi frekuensi (Kali) -->
+                            <span class="stat-value">3 Kali</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Baris 3: Barchart Kehadiran -->
+                <div class="chart-container">
+                    <h3 class="chart-title">BARCHART KEHADIRAN</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="chartKehadiran"></canvas>
+                    </div>
+                </div>
+
+                <!-- Baris 4: Barchart Kedatangan -->
+                <div class="chart-container">
+                    <h3 class="chart-title">BARCHART KEDATANGAN</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="chartKedatangan"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="../assets/js/main.js?v=11"></script>
+</body>
+</html>

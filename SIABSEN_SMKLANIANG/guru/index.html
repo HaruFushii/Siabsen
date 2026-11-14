@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siabsen Guru - Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=13">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Guru</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="absen_kedatangan.html"><i class="fa-solid fa-user-check"></i> Absen Kedatangan</a></li>
+            <li><a href="absen_mapel.html"><i class="fa-solid fa-list-check"></i> Absen Mapel</a></li>
+            <li><a href="rekap_kedatangan.html"><i class="fa-solid fa-chart-line"></i> Rekap Kedatangan</a></li>
+            <li><a href="rekap_mapel.html"><i class="fa-solid fa-chart-bar"></i> Rekap Mapel</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="topbar-right">
+                <div class="profile-avatar" style="background-color: #f59e0b;">G</div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div class="dashboard-stats">
+                <!-- Baris Statistik -->
+                <div class="stat-row cols-3">
+                    <div class="stat-card">
+                        <div class="stat-icon alpa"><i class="fa-solid fa-xmark"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Siswa Alpa Hari Ini</span>
+                            <span class="stat-value">5</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon sakit"><i class="fa-solid fa-briefcase-medical"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Siswa Sakit Hari Ini</span>
+                            <span class="stat-value">2</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon izin"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Siswa Izin Hari Ini</span>
+                            <span class="stat-value">3</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-row cols-2">
+                    <div class="stat-card">
+                        <div class="stat-icon hadir"><i class="fa-solid fa-check-double"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Total Kehadiran Kelas</span>
+                            <span class="stat-value">92%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon telat"><i class="fa-regular fa-clock"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Siswa Terlambat</span>
+                            <span class="stat-value">4 Orang</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Baris Chart Kehadiran (Dengan Filter Kelas) -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">GRAFIK KEHADIRAN</h3>
+                        <div class="chart-filter">
+                            <select id="filterKelasChart">
+                                <option value="X_RPL">X Rekayasa Perangkat Lunak</option>
+                                <option value="XI_TKJ">XI Teknik Komputer Jaringan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper"><canvas id="chartKehadiran"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="../assets/js/main.js?v=13"></script>
+</body>
+</html>

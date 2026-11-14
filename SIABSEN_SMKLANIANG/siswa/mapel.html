@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siabsen - Absen Mapel</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=10">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="kedatangan.html"><i class="fa-solid fa-arrow-right-to-bracket"></i> Rekap Absen Kedatangan</a></li>
+            <li><a href="mapel.html" class="active"><i class="fa-solid fa-book"></i> Rekap Absen Mapel</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="topbar-right">
+                <div class="profile-avatar">S</div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div class="content-card">
+                <div class="page-header">
+                    <h2 class="page-title">Absen Mata Pelajaran</h2>
+                    <div class="filter-group">
+                        <select id="select-mapel">
+                            <option>Rekayasa Perangkat Lunak</option>
+                            <option>Struktur Data</option>
+                        </select>
+                        
+                        <!-- KOMPONEN FILTER BULAN KUSTOM -->
+                        <div class="custom-picker">
+                            <button type="button" class="picker-btn" id="monthBtn">Nov</button>
+                            <div class="picker-dropdown month-menu" id="monthDropdown">
+                                <div class="picker-grid month-grid">
+                                    <span data-val="0">Jan</span>
+                                    <span data-val="1">Feb</span>
+                                    <span data-val="2">Mar</span>
+                                    <span data-val="3">Apr</span>
+                                    <span data-val="4">Mei</span>
+                                    <span data-val="5">Jun</span>
+                                    <span data-val="6">Jul</span>
+                                    <span data-val="7">Agu</span>
+                                    <span data-val="8">Sep</span>
+                                    <span data-val="9">Okt</span>
+                                    <span data-val="10" class="active">Nov</span>
+                                    <span data-val="11">Des</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="select-bulan" value="10">
+                        </div>
+
+                        <!-- KOMPONEN FILTER TAHUN KUSTOM -->
+                        <div class="custom-picker">
+                            <button type="button" class="picker-btn" id="yearBtn">2026</button>
+                            <div class="picker-dropdown year-menu" id="yearDropdown">
+                                <div class="picker-grid year-grid">
+                                    <span data-val="2024">2024</span>
+                                    <span data-val="2025">2025</span>
+                                    <span data-val="2026" class="active">2026</span>
+                                    <span data-val="2027">2027</span>
+                                    <span data-val="2028">2028</span>
+                                    <span data-val="2029">2029</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="select-tahun" value="2026">
+                        </div>
+
+                        <button class="btn-submit">Submit</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="absensi-table">
+                        <thead>
+                            <tr>
+                                <th colspan="7">Hari dan Tanggal<br><span style="font-size: 11px; font-weight: normal;">Status / Menit Terlambat</span></th>
+                                <th rowspan="2" style="width: 100px; vertical-align: middle;">% Kehadiran</th>
+                            </tr>
+                            <tr>
+                                <th class="text-danger">M</th> 
+                                <th>S</th> 
+                                <th>S</th> 
+                                <th>R</th> 
+                                <th>K</th> 
+                                <th>J</th> 
+                                <th class="text-danger">S</th> 
+                            </tr>
+                        </thead>
+                        <tbody id="data-absen-mapel">
+                            <!-- JS mengisi baris kalender mapel otomatis di sini -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="../assets/js/main.js?v=10"></script>
+</body>
+</html>

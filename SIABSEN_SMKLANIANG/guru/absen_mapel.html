@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siabsen Guru - Input Absen Mapel</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=12">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Guru</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="absen_kedatangan.html"><i class="fa-solid fa-user-check"></i> Absen Kedatangan</a></li>
+            <li><a href="absen_mapel.html" class="active"><i class="fa-solid fa-list-check"></i> Absen Mapel</a></li>
+            <li><a href="rekap_kedatangan.html"><i class="fa-solid fa-chart-line"></i> Rekap Kedatangan</a></li>
+            <li><a href="rekap_mapel.html"><i class="fa-solid fa-chart-bar"></i> Rekap Mapel</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="topbar-right">
+                <div class="profile-avatar" style="background-color: #f59e0b;">G</div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div class="content-card">
+                <div class="page-header">
+                    <h2 class="page-title">Input Absen Mata Pelajaran</h2>
+                    <div class="filter-group">
+                        <input type="date" value="2026-11-14">
+                        <select>
+                            <option>X Rekayasa Perangkat Lunak</option>
+                        </select>
+                        <select>
+                            <option>Struktur Data</option>
+                            <option>Basis Data</option>
+                        </select>
+                        <button class="btn-submit">Filter Data</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="absensi-table table-input">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;">No</th>
+                                <th style="width: 150px;">NIS</th>
+                                <th>Nama Siswa</th>
+                                <th style="width: 400px; text-align: center;">Keterangan Kehadiran</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>24001</td>
+                                <td style="font-weight: 500;">Aidh Al Qarni</td>
+                                <td>
+                                    <div class="radio-group">
+                                        <label class="radio-label hadir"><input type="radio" name="absen_m1" value="H" checked> Hadir</label>
+                                        <label class="radio-label sakit"><input type="radio" name="absen_m1" value="S"> Sakit</label>
+                                        <label class="radio-label izin"><input type="radio" name="absen_m1" value="I"> Izin</label>
+                                        <label class="radio-label alpa"><input type="radio" name="absen_m1" value="A"> Alpa</label>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <button class="btn-save"><i class="fa-regular fa-floppy-disk"></i> Simpan Absensi</button>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    </main>
+    <script src="../assets/js/main.js?v=12"></script>
+</body>
+</html>

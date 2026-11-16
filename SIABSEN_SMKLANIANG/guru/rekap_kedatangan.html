@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siabsen Guru - Rekap Kedatangan</title>
-    <link rel="stylesheet" href="../assets/css/style.css?v=12">
+    <link rel="stylesheet" href="../assets/css/style.css?v=17">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -30,12 +30,11 @@
         <div class="content-area">
             <div class="content-card">
                 <div class="page-header">
-                    <h2 class="page-title">Rekap Absen Kedatangan</h2>
+                    <h2 class="page-title">Rekap Absen Kedatangan Kelas</h2>
                     <div class="filter-group">
-                        <select>
-                            <option>Pilih Siswa...</option>
-                            <option selected>Aidh Al Qarni</option>
-                            <option>Budi Santoso</option>
+                        <select id="select-kelas">
+                            <option>X Rekayasa Perangkat Lunak</option>
+                            <option>XI Teknik Komputer Jaringan</option>
                         </select>
                         <div class="custom-picker">
                             <button type="button" class="picker-btn" id="monthBtn">Nov</button>
@@ -57,27 +56,23 @@
                             </div>
                             <input type="hidden" id="select-tahun" value="2026">
                         </div>
-                        <button class="btn-submit">Submit</button>
+                        <button class="btn-submit">Cari</button>
                     </div>
                 </div>
 
                 <div class="table-container">
                     <table class="absensi-table">
-                        <thead>
-                            <tr>
-                                <th colspan="7">Hari dan Tanggal<br><span style="font-size: 11px; font-weight: normal;">Status / Menit Terlambat</span></th>
-                                <th rowspan="2" style="width: 100px; vertical-align: middle;">% Kehadiran</th>
-                            </tr>
-                            <tr>
-                                <th class="text-danger">M</th><th>S</th><th>S</th><th>R</th><th>K</th><th>J</th><th class="text-danger">S</th>
-                            </tr>
+                        <thead id="head-rekap-kedatangan">
+                            <!-- JS akan merender header tabel di sini -->
                         </thead>
-                        <tbody id="data-absen"></tbody>
+                        <tbody id="data-rekap-kedatangan">
+                            <!-- JS akan merender daftar siswa dan absensi di sini -->
+                        </tbody>
                     </table>
                 </div>
             </div>
         </div>
     </main>
-    <script src="../assets/js/main.js?v=12"></script>
+    <script src="../assets/js/main.js?v=17"></script>
 </body>
 </html>

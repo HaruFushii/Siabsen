@@ -104,21 +104,6 @@ body { background-color: var(--body-bg); color: var(--text-main); display: flex;
 .btn-submit { background-color: var(--primary-blue); color: white; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 500; font-size: 15px; cursor: pointer; transition: background 0.2s; }
 .btn-submit:hover { background-color: var(--primary-hover); }
 
-/* Custom Picker */
-.custom-picker { position: relative; display: inline-block; }
-.picker-btn { padding: 10px 20px; border: 1px solid var(--border-color); border-radius: 8px; background: white; font-size: 15px; cursor: pointer; min-width: 80px; text-align: center; color: var(--text-main); font-weight: 600; }
-.picker-btn:hover { background: #f9fafb; }
-.picker-dropdown { position: absolute; top: 115%; left: 0; background: white; border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); padding: 15px; z-index: 1000; display: none; }
-.picker-dropdown.show { display: block; }
-.picker-dropdown.month-menu { width: 320px; }
-.picker-dropdown.year-menu { width: 240px; }
-.picker-grid { display: grid; gap: 10px 5px; }
-.picker-grid.month-grid { grid-template-columns: repeat(4, 1fr); }
-.picker-grid.year-grid { grid-template-columns: repeat(3, 1fr); }
-.picker-grid span { padding: 12px 5px; text-align: center; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--text-main); transition: all 0.2s; }
-.picker-grid span:hover { background-color: #f3f4f6; }
-.picker-grid span.active { background-color: var(--text-main); color: white; }
-
 /* Table Absensi */
 .table-container { width: 100%; overflow-x: auto; border: 1px solid var(--border-color); border-radius: 8px; background-color: white; }
 .absensi-table { width: 100%; border-collapse: collapse; min-width: 800px; } 
@@ -618,4 +603,193 @@ body { background-color: var(--body-bg); color: var(--text-main); display: flex;
         border: 5px solid #f4f7fc;
         box-shadow: 0 8px 18px rgba(37, 99, 235, 0.38);
     }
+}
+
+/* =========================================================
+   UNIFIED MONTH & YEAR PICKER (GABUNGAN TAHUN & BULAN)
+   ========================================================= */
+.unified-picker {
+    position: relative;
+    display: inline-block;
+}
+
+.unified-input-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 16px;
+    min-width: 195px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.unified-input-btn:hover {
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+}
+
+.unified-input-btn i {
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.unified-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 290px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    padding: 18px;
+    z-index: 1000;
+    display: none;
+}
+
+.unified-dropdown.show {
+    display: block;
+}
+
+/* Header Navigasi di dalam Dropdown (< 2026 > atau < 2016-2027 >) */
+.picker-header-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.nav-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s ease;
+}
+
+.nav-arrow:hover {
+    background-color: #f1f5f9;
+}
+
+.nav-title-btn {
+    background: none;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+}
+
+.nav-title-btn:hover {
+    background-color: #f1f5f9;
+}
+
+/* Grid 4 Baris x 3 Kolom (12 Item) */
+.unified-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 8px;
+}
+
+.unified-grid button {
+    background: none;
+    border: none;
+    padding: 10px 6px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+}
+
+.unified-grid button:hover {
+    background-color: #f1f5f9;
+}
+
+.unified-grid button.active {
+    background-color: #111827; /* Hitam pekat sesuai referensi gambar */
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* =========================================================
+   UNIFIED FULL DATE PICKER (TANGGAL, BULAN, & TAHUN - GURU)
+   ========================================================= */
+.unified-date-dropdown {
+    width: 310px;
+}
+
+.date-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.date-weekdays span.weekend {
+    color: #ef4444;
+}
+
+.date-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.date-days-grid button {
+    background: none;
+    border: none;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.date-days-grid button:hover:not(:disabled) {
+    background-color: #f1f5f9;
+}
+
+.date-days-grid button.weekend {
+    color: #ef4444;
+}
+
+.date-days-grid button.active {
+    background-color: #111827; /* Hitam pekat seragam dengan Month/Year Picker */
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.date-days-grid button:disabled {
+    cursor: default;
+    opacity: 0;
 }

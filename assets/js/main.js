@@ -62,38 +62,341 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) { console.error("Error Chart:", e); }
 
     // =========================================================================
-    // PICKER BULAN & TAHUN (UMUM)
+    // UNIFIED PICKER BULAN & TAHUN (GABUNGAN)
     // =========================================================================
-    function setupCustomPicker(btnId, dropdownId, gridSelector, inputId) {
-        try {
-            const btn = document.getElementById(btnId);
-            const dropdown = document.getElementById(dropdownId);
-            const items = document.querySelectorAll(gridSelector);
-            const hiddenInput = document.getElementById(inputId);
-            if (btn && dropdown && hiddenInput) {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    document.querySelectorAll('.picker-dropdown').forEach(d => { if (d !== dropdown) d.classList.remove('show'); });
-                    dropdown.classList.toggle('show');
-                });
-                document.addEventListener('click', (e) => {
-                    if (!dropdown.contains(e.target) && e.target !== btn) dropdown.classList.remove('show');
-                });
-                items.forEach(item => {
-                    item.addEventListener('click', () => {
-                        items.forEach(i => i.classList.remove('active'));
-                        item.classList.add('active');
-                        btn.textContent = item.textContent;
-                        hiddenInput.value = item.getAttribute('data-val');
-                        dropdown.classList.remove('show');
-                        hiddenInput.dispatchEvent(new Event('change'));
-                    });
-                });
+    try {
+        const unifiedBtn = document.getElementById('unifiedBtn');
+        const unifiedLabel = document.getElementById('unifiedLabel');
+        const unifiedDropdown = document.getElementById('unifiedDropdown');
+        const pickerPrev = document.getElementById('pickerPrev');
+        const pickerNext = document.getElementById('pickerNext');
+        const pickerTitle = document.getElementById('pickerTitle');
+        const pickerGrid = document.getElementById('pickerGrid');
+        const inputBulan = document.getElementById('select-bulan');
+        const inputTahun = document.getElementById('select-tahun');
+
+        if (unifiedBtn && unifiedDropdown && pickerGrid && inputBulan && inputTahun) {
+            const bulanShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const bulanFull = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+            let selectedYear = parseInt(inputTahun.value) || 2026;
+            let selectedMonth = parseInt(inputBulan.value) || 10;
+            let viewYear = selectedYear;
+            let yearRangeStart = Math.floor(selectedYear / 12) * 12; // Contoh: 2016 untuk rentang 2016-2027
+            let mode = 'month'; // 'month' atau 'year'
+
+            function updateDisplayLabel() {
+                unifiedLabel.textContent = `${selectedYear}, ${bulanFull[selectedMonth]}`;
+                inputTahun.value = selectedYear;
+                inputBulan.value = selectedMonth;
             }
-        } catch (e) { console.error("Error Picker:", e); }
-    }
-    setupCustomPicker('monthBtn', 'monthDropdown', '.month-grid span', 'select-bulan');
-    setupCustomPicker('yearBtn', 'yearDropdown', '.year-grid span', 'select-tahun');
+
+            function renderPickerView() {
+                pickerGrid.innerHTML = '';
+                if (mode === 'month') {
+                    pickerTitle.textContent = viewYear;
+                    bulanShort.forEach((nama, idx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.textContent = nama;
+                        if (viewYear === selectedYear && idx === selectedMonth) {
+                            btn.classList.add('active');
+                        }
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            selectedYear = viewYear;
+                            selectedMonth = idx;
+                            updateDisplayLabel();
+                            unifiedDropdown.classList.remove('show');
+                            
+                            // Memicu pembaruan tabel kalender otomatis
+                            inputBulan.dispatchEvent(new Event('change'));
+                            inputTahun.dispatchEvent(new Event('change'));
+                        });
+                        pickerGrid.appendChild(btn);
+                    });
+                } else {
+                    const yearRangeEnd = yearRangeStart + 11;
+                    pickerTitle.textContent = `${yearRangeStart}-${yearRangeEnd}`;
+                    for (let y = yearRangeStart; y <= yearRangeEnd; y++) {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.textContent = y;
+                        if (y === selectedYear) {
+                            btn.classList.add('active');
+                        }
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            viewYear = y;
+                            mode = 'month'; // Kembali ke tampilan pemilihan bulan setelah tahun diklik
+                            renderPickerView();
+                        });
+                        pickerGrid.appendChild(btn);
+                    }
+                }
+            }
+
+            // Buka/tutup dropdown
+            unifiedBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mode = 'month';
+                viewYear = selectedYear;
+                renderPickerView();
+                unifiedDropdown.classList.toggle('show');
+            });
+
+            // Klik judul tengah untuk beralih antara mode Bulan <-> Tahun
+            pickerTitle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (mode === 'month') {
+                    mode = 'year';
+                    yearRangeStart = 2016 + Math.floor((viewYear - 2016) / 12) * 12;
+                } else {
+                    mode = 'month';
+                }
+                renderPickerView();
+            });
+
+            // Tombol panah kiri (<)
+            pickerPrev.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (mode === 'month') {
+                    viewYear--;
+                } else {
+                    yearRangeStart -= 12;
+                }
+                renderPickerView();
+            });
+
+            // Tombol panah kanan (>)
+            pickerNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (mode === 'month') {
+                    viewYear++;
+                } else {
+                    yearRangeStart += 12;
+                }
+                renderPickerView();
+            });
+
+            // Tutup dropdown jika klik di luar komponen
+            document.addEventListener('click', (e) => {
+                if (!unifiedDropdown.contains(e.target) && !unifiedBtn.contains(e.target)) {
+                    unifiedDropdown.classList.remove('show');
+                }
+            });
+
+            updateDisplayLabel();
+            renderPickerView();
+        }
+    } catch (e) { console.error("Error Unified Picker:", e); }
+
+// =========================================================================
+    // UNIFIED FULL DATE PICKER (TANGGAL, BULAN, & TAHUN - INPUT ABSEN GURU)
+    // =========================================================================
+    try {
+        const dateBtn = document.getElementById('datePickerBtn');
+        const dateLabel = document.getElementById('datePickerLabel');
+        const dateDropdown = document.getElementById('datePickerDropdown');
+        const datePrev = document.getElementById('datePickerPrev');
+        const dateNext = document.getElementById('datePickerNext');
+        const dateTitle = document.getElementById('datePickerTitle');
+        const dateBody = document.getElementById('datePickerBody');
+        const inputTanggal = document.getElementById('input-tanggal');
+
+        if (dateBtn && dateDropdown && dateBody && inputTanggal) {
+            const bulanShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const bulanFull = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+            // Parse nilai awal (format YYYY-MM-DD)
+            const parts = (inputTanggal.value || '2026-11-14').split('-');
+            let selYear = parseInt(parts[0]);
+            let selMonth = parseInt(parts[1]) - 1;
+            let selDay = parseInt(parts[2]);
+
+            let viewYear = selYear;
+            let viewMonth = selMonth;
+            let yearRangeStart = 2016 + Math.floor((viewYear - 2016) / 12) * 12;
+            let mode = 'date'; // 'date' -> 'month' -> 'year'
+
+            function updateDateLabel() {
+                dateLabel.textContent = `${selDay} ${bulanFull[selMonth]} ${selYear}`;
+                inputTanggal.value = `${selYear}-${String(selMonth + 1).padStart(2, '0')}-${String(selDay).padStart(2, '0')}`;
+            }
+
+            function renderDateView() {
+                dateBody.innerHTML = '';
+
+                if (mode === 'date') {
+                    dateTitle.textContent = `${bulanFull[viewMonth]} ${viewYear}`;
+
+                    // Header Nama Hari
+                    const weekdaysDiv = document.createElement('div');
+                    weekdaysDiv.className = 'date-weekdays';
+                    const daysHeader = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+                    daysHeader.forEach((h, i) => {
+                        const sp = document.createElement('span');
+                        sp.textContent = h;
+                        if (i === 0 || i === 6) sp.classList.add('weekend');
+                        weekdaysDiv.appendChild(sp);
+                    });
+                    dateBody.appendChild(weekdaysDiv);
+
+                    // Grid Tanggal 1 - 31
+                    const daysGrid = document.createElement('div');
+                    daysGrid.className = 'date-days-grid';
+
+                    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+                    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+                    for (let i = 0; i < firstDay; i++) {
+                        const emptyBtn = document.createElement('button');
+                        emptyBtn.type = 'button';
+                        emptyBtn.disabled = true;
+                        daysGrid.appendChild(emptyBtn);
+                    }
+
+                    for (let d = 1; d <= daysInMonth; d++) {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.textContent = d;
+
+                        const dayOfWeek = new Date(viewYear, viewMonth, d).getDay();
+                        if (dayOfWeek === 0 || dayOfWeek === 6) {
+                            btn.classList.add('weekend');
+                        }
+
+                        if (viewYear === selYear && viewMonth === selMonth && d === selDay) {
+                            btn.classList.add('active');
+                        }
+
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            selYear = viewYear;
+                            selMonth = viewMonth;
+                            selDay = d;
+                            updateDateLabel();
+                            dateDropdown.classList.remove('show');
+                            inputTanggal.dispatchEvent(new Event('change'));
+                        });
+
+                        daysGrid.appendChild(btn);
+                    }
+
+                    dateBody.appendChild(daysGrid);
+
+                } else if (mode === 'month') {
+                    dateTitle.textContent = viewYear;
+                    const grid = document.createElement('div');
+                    grid.className = 'unified-grid';
+
+                    bulanShort.forEach((nama, idx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.textContent = nama;
+                        if (viewYear === selYear && idx === selMonth) {
+                            btn.classList.add('active');
+                        }
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            viewMonth = idx;
+                            mode = 'date';
+                            renderDateView();
+                        });
+                        grid.appendChild(btn);
+                    });
+
+                    dateBody.appendChild(grid);
+
+                } else if (mode === 'year') {
+                    const yearRangeEnd = yearRangeStart + 11;
+                    dateTitle.textContent = `${yearRangeStart}-${yearRangeEnd}`;
+                    const grid = document.createElement('div');
+                    grid.className = 'unified-grid';
+
+                    for (let y = yearRangeStart; y <= yearRangeEnd; y++) {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.textContent = y;
+                        if (y === selYear) {
+                            btn.classList.add('active');
+                        }
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            viewYear = y;
+                            mode = 'month';
+                            renderDateView();
+                        });
+                        grid.appendChild(btn);
+                    }
+
+                    dateBody.appendChild(grid);
+                }
+            }
+
+            // Buka/tutup dropdown
+            dateBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mode = 'date';
+                viewYear = selYear;
+                viewMonth = selMonth;
+                renderDateView();
+                dateDropdown.classList.toggle('show');
+            });
+
+            // Klik judul tengah untuk beralih mode: Tanggal -> Bulan -> Tahun -> Tanggal
+            dateTitle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (mode === 'date') {
+                    mode = 'month';
+                } else if (mode === 'month') {
+                    mode = 'year';
+                    yearRangeStart = 2016 + Math.floor((viewYear - 2016) / 12) * 12;
+                } else {
+                    mode = 'date';
+                }
+                renderDateView();
+            });
+
+            // Tombol panah kiri (<)
+            datePrev.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (mode === 'date') {
+                    viewMonth--;
+                    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+                } else if (mode === 'month') {
+                    viewYear--;
+                } else {
+                    yearRangeStart -= 12;
+                }
+                renderDateView();
+            });
+
+            // Tombol panah kanan (>)
+            dateNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (mode === 'date') {
+                    viewMonth++;
+                    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+                } else if (mode === 'month') {
+                    viewYear++;
+                } else {
+                    yearRangeStart += 12;
+                }
+                renderDateView();
+            });
+
+            // Tutup dropdown jika klik di luar komponen
+            document.addEventListener('click', (e) => {
+                if (!dateDropdown.contains(e.target) && !dateBtn.contains(e.target)) {
+                    dateDropdown.classList.remove('show');
+                }
+            });
+
+            updateDateLabel();
+            renderDateView();
+        }
+    } catch (e) { console.error("Error Unified Date Picker:", e); }
 
     // =========================================================================
     // SISWA: KALENDER KEDATANGAN

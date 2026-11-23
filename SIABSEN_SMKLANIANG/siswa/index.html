@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siabsen - Dashboard</title>
-    <link rel="stylesheet" href="../assets/css/style.css?v=11">
+    <link rel="stylesheet" href="../assets/css/style.css?v=15">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Menambahkan Library Chart.js untuk Barchart -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body>  
+    <!-- SIDEBAR (Tampil di Desktop) -->
     <aside class="sidebar" id="sidebar">
         <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen</div>
         <ul class="nav-links">
@@ -20,6 +21,7 @@
     </aside>
 
     <main class="main-content" id="mainContent">
+        <!-- TOPBAR (Tampil di Desktop) -->
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
             <div class="topbar-right">
@@ -27,57 +29,110 @@
             </div>
         </header>
 
-        <div class="content-area">
-            <!-- Layout mengikuti sketsa: 3 kotak atas, 2 kotak tengah, 2 chart bawah -->
-            <div class="dashboard-stats">
-                
-                <!-- Baris 1: 3 Kotak -->
-                <div class="stat-row cols-3">
-                    <div class="stat-card">
-                        <div class="stat-icon alpa"><i class="fa-solid fa-xmark"></i></div>
-                        <div class="stat-details">
-                            <span class="stat-title">Total Alpa</span>
-                            <span class="stat-value">2</span>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon sakit"><i class="fa-solid fa-briefcase-medical"></i></div>
-                        <div class="stat-details">
-                            <span class="stat-title">Total Sakit</span>
-                            <span class="stat-value">1</span>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon izin"><i class="fa-solid fa-envelope-open-text"></i></div>
-                        <div class="stat-details">
-                            <span class="stat-title">Total Izin</span>
-                            <span class="stat-value">0</span>
-                        </div>
+        <!-- HEADER COMPACT (Khusus Mobile) -->
+        <section class="mobile-only mobile-hero" style="padding-bottom: 20px; margin-bottom: 0;">
+            <div class="mobile-hero-top" style="margin-bottom: 0;">
+                <div class="mobile-user-info">
+                    <div class="mobile-avatar" style="background-color: #3b82f6;">S</div>
+                    <div>
+                        <h2 class="mobile-greeting">Halo, Siswa</h2>
                     </div>
                 </div>
-                
-                <!-- Baris 2: 2 Kotak -->
-                <div class="stat-row cols-2">
-                    <div class="stat-card">
-                        <div class="stat-icon hadir"><i class="fa-solid fa-check-double"></i></div>
-                        <div class="stat-details">
-                            <span class="stat-title">Total Kehadiran</span>
-                            <span class="stat-value">100%</span>
+                <a href="kedatangan.html" class="mobile-notif-btn" aria-label="Notifikasi">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notif-dot"></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- MENU UTAMA - Pindahan dari Navbar/Sidebar (Khusus Mobile) -->
+        <section class="mobile-only mobile-section" style="padding-top: 18px;">
+            <div class="mobile-section-header">
+                <h3>Menu Utama</h3>
+            </div>
+            <div class="mobile-menu-grid" style="grid-template-columns: repeat(4, 1fr); gap: 8px;">
+                <a href="index.html" class="menu-tile active" style="padding: 14px 4px; font-size: 11px;">
+                    <div class="tile-icon"><i class="fa-solid fa-border-all"></i></div>
+                    <span>Dashboard</span>
+                </a>
+                <a href="kedatangan.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
+                    <div class="tile-icon"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
+                    <span>Kedatangan</span>
+                </a>
+                <a href="mapel.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
+                    <div class="tile-icon"><i class="fa-solid fa-book"></i></div>
+                    <span>Mapel</span>
+                </a>
+                <a href="../index.php" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
+                    <div class="tile-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+                    <span>Keluar</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- AREA KONTEN UTAMA (Desktop & Mobile) -->
+        <div class="content-area">
+            <div class="dashboard-stats">
+                <!-- Judul Section Khusus Mobile -->
+                <div class="mobile-only mobile-section-header no-pad">
+                    <h3>Ringkasan Absensi</h3>
+                    <a href="kedatangan.html" class="see-all-link">Lihat Semua</a>
+                </div>
+
+                <!-- Baris Statistik (Desktop: Grid, Mobile: Slider Kartu Putih) -->
+                <div class="stats-group">
+                    <!-- Baris 1: 3 Kotak -->
+                    <div class="stat-row cols-3">
+                        <div class="stat-card">
+                            <div class="stat-icon alpa"><i class="fa-solid fa-xmark"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Total Alpa</span>
+                                <span class="stat-value">2</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon sakit"><i class="fa-solid fa-briefcase-medical"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Total Sakit</span>
+                                <span class="stat-value">1</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon izin"><i class="fa-solid fa-envelope-open-text"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Total Izin</span>
+                                <span class="stat-value">0</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon telat"><i class="fa-regular fa-clock"></i></div>
-                        <div class="stat-details">
-                            <span class="stat-title">Total Keterlambatan</span>
-                            <!-- Ubah dari 15 Menit menjadi frekuensi (Kali) -->
-                            <span class="stat-value">3 Kali</span>
+                    
+                    <!-- Baris 2: 2 Kotak -->
+                    <div class="stat-row cols-2">
+                        <div class="stat-card">
+                            <div class="stat-icon hadir"><i class="fa-solid fa-check-double"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Total Kehadiran</span>
+                                <span class="stat-value">100%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon telat"><i class="fa-regular fa-clock"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Total Keterlambatan</span>
+                                <span class="stat-value">3 Kali</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- Judul Section Grafik Khusus Mobile -->
+                <div class="mobile-only mobile-section-header no-pad" style="margin-top: 4px;">
+                    <h3>Aktivitas Kehadiran</h3>
+                </div>
+
                 <!-- Baris 3: Barchart Kehadiran -->
                 <div class="chart-container">
-                    <h3 class="chart-title">BARCHART KEHADIRAN</h3>
+                    <h3 class="chart-title" style="margin-bottom: 16px;">BARCHART KEHADIRAN</h3>
                     <div class="canvas-wrapper">
                         <canvas id="chartKehadiran"></canvas>
                     </div>
@@ -85,7 +140,7 @@
 
                 <!-- Baris 4: Barchart Kedatangan -->
                 <div class="chart-container">
-                    <h3 class="chart-title">BARCHART KEDATANGAN</h3>
+                    <h3 class="chart-title" style="margin-bottom: 16px;">BARCHART KEDATANGAN</h3>
                     <div class="canvas-wrapper">
                         <canvas id="chartKedatangan"></canvas>
                     </div>
@@ -93,8 +148,22 @@
 
             </div>
         </div>
+
+        <!-- BOTTOM NAVIGATION BAR (Khusus Mobile: Home, Scan, Setting) -->
+        <nav class="mobile-only mobile-bottom-nav">
+            <a href="index.html" class="bnav-item active" aria-label="Home" title="Home">
+                <i class="fa-solid fa-house"></i>
+                <span class="bnav-dot"></span>
+            </a>
+            <a href="kedatangan.html" class="bnav-center-btn" aria-label="Scan" title="Scan">
+                <i class="fa-solid fa-qrcode"></i>
+            </a>
+            <a href="#" class="bnav-item" aria-label="Setting" title="Setting">
+                <i class="fa-solid fa-gear"></i>
+            </a>
+        </nav>
     </main>
 
-    <script src="../assets/js/main.js?v=11"></script>
+    <script src="../assets/js/main.js?v=15"></script>
 </body>
 </html>

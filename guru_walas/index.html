@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siabsen Guru - Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=24">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- SIDEBAR (Tampil di Desktop) -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Guru</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="absen_kedatangan.html"><i class="fa-solid fa-user-check"></i> Absen Kedatangan</a></li>
+            <li><a href="absen_mapel.html"><i class="fa-solid fa-list-check"></i> Absen Mapel</a></li>
+            <li><a href="rekap_kedatangan.html"><i class="fa-solid fa-chart-line"></i> Rekap Kedatangan</a></li>
+            <li><a href="rekap_mapel.html"><i class="fa-solid fa-chart-bar"></i> Rekap Mapel</a></li>
+            <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <!-- TOPBAR (Tampil di Desktop) -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="topbar-right">
+                <div class="profile-avatar" style="background-color: #f59e0b;">G</div>
+            </div>
+        </header>
+
+        <!-- HEADER COMPACT (Khusus Mobile) -->
+        <section class="mobile-only mobile-hero" style="padding-bottom: 20px; margin-bottom: 0;">
+            <div class="mobile-hero-top" style="margin-bottom: 0;">
+                <div class="mobile-user-info">
+                    <div class="mobile-avatar" style="background-color: #f59e0b;">G</div>
+                    <div>
+                        <h2 class="mobile-greeting">Halo, Guru</h2>
+                    </div>
+                </div>
+                <a href="rekap_kedatangan.html" class="mobile-notif-btn" aria-label="Notifikasi">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notif-dot"></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- MENU UTAMA - Pindahan dari Navbar/Sidebar (Khusus Mobile) -->
+        <section class="mobile-only mobile-section" style="padding-top: 18px;">
+            </section>
+
+        <!-- MENU UTAMA - Pindahan dari Navbar/Sidebar (Khusus Mobile) -->
+        <section class="mobile-only mobile-section">
+            <div class="mobile-section-header">
+                <h3>Menu Utama</h3>
+            </div>
+            <div class="mobile-menu-grid">
+                <a href="index.html" class="menu-tile active">
+                    <div class="tile-icon"><i class="fa-solid fa-border-all"></i></div>
+                    <span>Dashboard</span>
+                </a>
+                <a href="absen_kedatangan.html" class="menu-tile">
+                    <div class="tile-icon"><i class="fa-solid fa-user-check"></i></div>
+                    <span>Absen Datang</span>
+                </a>
+                <a href="absen_mapel.html" class="menu-tile">
+                    <div class="tile-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <span>Absen Mapel</span>
+                </a>
+                <a href="rekap_kedatangan.html" class="menu-tile">
+                    <div class="tile-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <span>Rekap Datang</span>
+                </a>
+                <a href="rekap_mapel.html" class="menu-tile">
+                    <div class="tile-icon"><i class="fa-solid fa-chart-bar"></i></div>
+                    <span>Rekap Mapel</span>
+                </a>
+                <a href="../index.php" class="menu-tile">
+                    <div class="tile-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+                    <span>Keluar</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- AREA KONTEN UTAMA (Desktop & Mobile) -->
+        <div class="content-area">
+            <div class="dashboard-stats">
+                <!-- Judul Section Khusus Mobile -->
+                <div class="mobile-only mobile-section-header no-pad">
+                    <h3>Ringkasan Hari Ini</h3>
+                    <a href="rekap_kedatangan.html" class="see-all-link">Lihat Semua</a>
+                </div>
+
+                <!-- Baris Statistik (Di Desktop: Grid, Di Mobile: Kartu Geser seperti Kategori Kelas) -->
+                <div class="stats-group">
+                    <div class="stat-row cols-3">
+                        <div class="stat-card">
+                            <div class="stat-icon alpa"><i class="fa-solid fa-xmark"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Siswa Alpa Hari Ini</span>
+                                <span class="stat-value">5</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon sakit"><i class="fa-solid fa-briefcase-medical"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Siswa Sakit Hari Ini</span>
+                                <span class="stat-value">2</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon izin"><i class="fa-solid fa-envelope-open-text"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Siswa Izin Hari Ini</span>
+                                <span class="stat-value">3</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row cols-2">
+                        <div class="stat-card">
+                            <div class="stat-icon hadir"><i class="fa-solid fa-check-double"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Total Kehadiran Kelas</span>
+                                <span class="stat-value">92%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon telat"><i class="fa-regular fa-clock"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Siswa Terlambat</span>
+                                <span class="stat-value">4 Orang</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judul Section Grafik Khusus Mobile -->
+                <div class="mobile-only mobile-section-header no-pad" style="margin-top: 4px;">
+                    <h3>Aktivitas Kehadiran</h3>
+                </div>
+
+                <!-- Baris Chart Kehadiran (Dengan Filter Kelas) -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">GRAFIK KEHADIRAN</h3>
+                        <div class="chart-filter">
+                            <select id="filterKelasChart">
+                                <option value="X_RPL">X Rekayasa Perangkat Lunak</option>
+                                <option value="XI_TKJ">XI Teknik Komputer Jaringan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper"><canvas id="chartKehadiran"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION BAR (Khusus Mobile) -->
+        
+        <nav class="mobile-only mobile-bottom-nav">
+            <a href="index.html" class="bnav-item active" aria-label="Home" title="Home">
+                <i class="fa-solid fa-house"></i>
+                <span class="bnav-dot"></span>
+            </a>
+            <a href="absen_kedatangan.html" class="bnav-center-btn" aria-label="Scan" title="Scan">
+                <i class="fa-solid fa-qrcode"></i>
+            </a>
+            <a href="#" class="bnav-item" aria-label="Setting" title="Setting">
+                <i class="fa-solid fa-gear"></i>
+            </a>
+        </nav>
+    </main>
+    <script src="../assets/js/main.js?v=14"></script>
+</body>
+</html>

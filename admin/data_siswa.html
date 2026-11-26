@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siabsen Admin - Data Siswa</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=25">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <!-- SIDEBAR (Desktop) -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Admin</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="data_guru.html"><i class="fa-solid fa-chalkboard-user"></i> Data Guru</a></li>
+            <li><a href="data_siswa.html" class="active"><i class="fa-solid fa-user-graduate"></i> Data Siswa</a></li>
+            <li><a href="data_sekolah.html"><i class="fa-solid fa-school"></i> Data Sekolah</a></li>
+            <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <!-- TOPBAR (Desktop) -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="topbar-right">
+                <button type="button" class="btn-outline" id="btnResetDemo" title="Kembalikan data awal">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Data
+                </button>
+                <div class="profile-avatar">A</div>
+            </div>
+        </header>
+
+        <!-- HEADER COMPACT (Mobile) -->
+        <section class="mobile-only mobile-hero" style="padding-bottom: 20px; margin-bottom: 0;">
+            <div class="mobile-hero-top" style="margin-bottom: 0;">
+                <div class="mobile-user-info">
+                    <div class="mobile-avatar">A</div>
+                    <div>
+                        <h2 class="mobile-greeting">Data Siswa</h2>
+                    </div>
+                </div>
+                <button type="button" class="mobile-notif-btn" id="mobileResetBtn" aria-label="Reset Data" title="Reset Data">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- MENU UTAMA (Mobile) -->
+        <section class="mobile-only mobile-section" style="padding-top: 18px;">
+            <div class="mobile-section-header">
+                <h3>Menu Utama</h3>
+            </div>
+            <div class="mobile-menu-grid" style="grid-template-columns: repeat(5, 1fr); gap: 8px;">
+                <a href="index.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
+                    <div class="tile-icon"><i class="fa-solid fa-border-all"></i></div>
+                    <span>Dashboard</span>
+                </a>
+                <a href="data_guru.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
+                    <div class="tile-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <span>Data Guru</span>
+                </a>
+                <a href="data_siswa.html" class="menu-tile active" style="padding: 14px 4px; font-size: 11px;">
+                    <div class="tile-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                    <span>Data Siswa</span>
+                </a>
+                <a href="data_sekolah.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
+                    <div class="tile-icon"><i class="fa-solid fa-school"></i></div>
+                    <span>Sekolah</span>
+                </a>
+                <a href="../index.php" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
+                    <div class="tile-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+                    <span>Keluar</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- AREA KONTEN UTAMA -->
+        <div class="content-area">
+            <div class="content-card">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <h2 class="page-title">Manajemen Data Siswa</h2>
+                        <button type="button" class="btn-submit" id="btnAddSiswa">
+                            <i class="fa-solid fa-plus"></i> Tambah Siswa
+                        </button>
+                    </div>
+                    <div class="filter-group">
+                        <input type="text" id="siswaSearchInput" placeholder="Cari nama siswa atau NIS...">
+                        <select id="siswaKelasFilter">
+                            <option value="all">Semua Kelas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="absensi-table">
+                        <thead>
+                            <tr>
+                                <th>NIS</th>
+                                <th>Nama Siswa</th>
+                                <th>L/P</th>
+                                <th>Kelas</th>
+                                <th>Jurusan</th>
+                                <th style="width: 110px; text-align: center;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="siswaTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION BAR (Mobile) -->
+        <nav class="mobile-only mobile-bottom-nav">
+            <a href="index.html" class="bnav-item" aria-label="Home" title="Home">
+                <i class="fa-solid fa-house"></i>
+            </a>
+            <a href="data_guru.html" class="bnav-center-btn" aria-label="Data Guru" title="Data Guru">
+                <i class="fa-solid fa-chalkboard-user"></i>
+            </a>
+            <a href="data_siswa.html" class="bnav-item active" aria-label="Data Siswa" title="Data Siswa">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span class="bnav-dot"></span>
+            </a>
+            <a href="data_sekolah.html" class="bnav-item" aria-label="Data Sekolah" title="Data Sekolah">
+                <i class="fa-solid fa-school"></i>
+            </a>
+        </nav>
+    </main>
+
+    <!-- MODAL TAMBAH / EDIT SISWA -->
+    <div class="modal-overlay" id="siswaModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-graduate"></i> <span id="siswaModalTitle">Tambah Siswa Baru</span></h3>
+                <button type="button" class="modal-close" data-close-modal="siswaModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="siswaForm">
+                <div class="modal-body">
+                    <input type="hidden" id="siswaId">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="siswaNis">NIS</label>
+                            <input type="text" id="siswaNis" class="form-control" maxlength="20" placeholder="24015" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="siswaNama">Nama Lengkap Siswa</label>
+                            <input type="text" id="siswaNama" class="form-control" maxlength="100" placeholder="Muhammad Rizky" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="siswaGender">Jenis Kelamin</label>
+                            <select id="siswaGender" class="form-control">
+                                <option value="L">Laki-laki (L)</option>
+                                <option value="P">Perempuan (P)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="siswaKelas">Kelas</label>
+                            <select id="siswaKelas" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="siswaJurusan">Jurusan</label>
+                            <input type="text" id="siswaJurusan" class="form-control" readonly placeholder="Otomatis dari kelas">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" data-close-modal="siswaModal">Batal</button>
+                    <button type="submit" class="btn-submit"><i class="fa-regular fa-floppy-disk"></i> Simpan Siswa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI HAPUS -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box modal-sm">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-triangle-exclamation"></i> Konfirmasi Hapus</h3>
+                <button type="button" class="modal-close" data-close-modal="confirmModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage" style="font-size: 14px; color: var(--text-muted); line-height: 1.5;"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-outline" data-close-modal="confirmModal">Batal</button>
+                <button type="button" class="btn-danger" id="btnConfirmDelete"><i class="fa-solid fa-trash"></i> Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../assets/js/main.js?v=30"></script>
+</body>
+</html>

@@ -646,4 +646,1153 @@ document.addEventListener('DOMContentLoaded', () => {
             // Namun tetap bisa dihubungkan ke event listener jika Anda ingin menambahkan request ke database di masa depan.
         }
     } catch (e) { console.error("Error Render Guru Mapel:", e); }
+
+    // =========================================================================
+    // ADMIN PANEL (DASHBOARD, DATA GURU, DATA SISWA - FRONTEND STATE)
+    // =========================================================================
+    try {
+        if (document.body.classList.contains('admin-page')) {
+            const STORAGE_KEY = 'siabsen_admin_frontend_v1';
+
+            // -----------------------------------------------------------------
+            // DATA SEKOLAH (Jurusan, Kelas, Mata Pelajaran) - diisi manual di data_sekolah.html
+            // Pemetaan ke database (db_siabsen):
+            //   jurusan -> kolom `kelas.jurusan` (varchar)      kelas -> tabel `kelas`
+            //   mapel   -> tabel `mata_pelajaran`
+            // -----------------------------------------------------------------
+            const SEKOLAH_KEY = 'siabsen_sekolah_v1';
+            const TAHUN_AJARAN_DEFAULT = '2025/2026';
+
+            const DEFAULT_SEKOLAH = {
+                jurusan: [
+                    { id: 'jur-1', nama: 'Teknik Komputer & Jaringan' },
+                    { id: 'jur-2', nama: 'Asisten Keperawatan' },
+                    { id: 'jur-3', nama: 'Teknik Otomotif (TSM & TKR)' },
+                    { id: 'jur-4', nama: 'Tata Boga / Kuliner' }
+                ],
+                kelas: [
+                    { id: 'kls-1', nama: 'X TKJ 1', tingkat: 'X', jurusan: 'Teknik Komputer & Jaringan', tahun: TAHUN_AJARAN_DEFAULT },
+                    { id: 'kls-2', nama: 'XI TKJ 1', tingkat: 'XI', jurusan: 'Teknik Komputer & Jaringan', tahun: TAHUN_AJARAN_DEFAULT },
+                    { id: 'kls-3', nama: 'XII TKJ 1', tingkat: 'XII', jurusan: 'Teknik Komputer & Jaringan', tahun: TAHUN_AJARAN_DEFAULT },
+                    { id: 'kls-4', nama: 'X Asisten Keperawatan', tingkat: 'X', jurusan: 'Asisten Keperawatan', tahun: TAHUN_AJARAN_DEFAULT },
+                    { id: 'kls-5', nama: 'XI Asisten Keperawatan', tingkat: 'XI', jurusan: 'Asisten Keperawatan', tahun: TAHUN_AJARAN_DEFAULT },
+                    { id: 'kls-6', nama: 'X Teknik Otomotif', tingkat: 'X', jurusan: 'Teknik Otomotif (TSM & TKR)', tahun: TAHUN_AJARAN_DEFAULT },
+                    { id: 'kls-7', nama: 'XI Teknik Otomotif', tingkat: 'XI', jurusan: 'Teknik Otomotif (TSM & TKR)', tahun: TAHUN_AJARAN_DEFAULT },
+                    { id: 'kls-8', nama: 'X Tata Boga', tingkat: 'X', jurusan: 'Tata Boga / Kuliner', tahun: TAHUN_AJARAN_DEFAULT },
+                    { id: 'kls-9', nama: 'XI Tata Boga', tingkat: 'XI', jurusan: 'Tata Boga / Kuliner', tahun: TAHUN_AJARAN_DEFAULT }
+                ],
+                mapel: [
+                    { id: 'mpl-1', kode: 'PRG-01', nama: 'Pemrograman Dasar' },
+                    { id: 'mpl-2', kode: 'STD-01', nama: 'Struktur Data' },
+                    { id: 'mpl-3', kode: 'ASJ-01', nama: 'Administrasi Sistem Jaringan' },
+                    { id: 'mpl-4', kode: 'KJR-01', nama: 'Keamanan Jaringan' },
+                    { id: 'mpl-5', kode: 'IKD-01', nama: 'Ilmu Keperawatan Dasar' },
+                    { id: 'mpl-6', kode: 'AFS-01', nama: 'Anatomi Fisiologi' },
+                    { id: 'mpl-7', kode: 'MSN-01', nama: 'Pemeliharaan Mesin Kendaraan' },
+                    { id: 'mpl-8', kode: 'KLO-01', nama: 'Kelistrikan Otomotif' },
+                    { id: 'mpl-9', kode: 'KON-01', nama: 'Pengolahan Makanan Kontinental' },
+                    { id: 'mpl-10', kode: 'PBK-01', nama: 'Pastry & Bakery' },
+                    { id: 'mpl-11', kode: 'MTK-01', nama: 'Matematika' },
+                    { id: 'mpl-12', kode: 'BIN-01', nama: 'Bahasa Indonesia' },
+                    { id: 'mpl-13', kode: 'BIG-01', nama: 'Bahasa Inggris' }
+                ]
+            };
+
+            function loadSekolahState() {
+                try {
+                    const raw = localStorage.getItem(SEKOLAH_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed.jurusan) && Array.isArray(parsed.kelas) && Array.isArray(parsed.mapel)) return parsed;
+                    }
+                } catch (err) {
+                    console.warn('Gagal membaca localStorage sekolah:', err);
+                }
+                return JSON.parse(JSON.stringify(DEFAULT_SEKOLAH));
+            }
+
+            function saveSekolahState() {
+                try {
+                    localStorage.setItem(SEKOLAH_KEY, JSON.stringify(sekolahState));
+                } catch (err) {
+                    console.warn('Gagal menyimpan localStorage sekolah:', err);
+                }
+            }
+
+            let sekolahState = loadSekolahState();
+            // Daftar turunan yang dipakai dropdown Data Guru & Data Siswa
+            let DAFTAR_KELAS = [];
+            let DAFTAR_MAPEL = [];
+            function refreshSekolahLists() {
+                DAFTAR_KELAS = sekolahState.kelas.map(k => ({ nama: k.nama, jurusan: k.jurusan }));
+                DAFTAR_MAPEL = sekolahState.mapel.map(m => m.nama);
+            }
+            refreshSekolahLists();
+
+            const ROLE_META = {
+                guru_walas: { badgeClass: 'badge-role-walas' },
+                guru_bk: { badgeClass: 'badge-role-bk' },
+                guru_mapel: { badgeClass: 'badge-role-mapel' },
+                guru_walas_mapel_BK: { badgeClass: 'badge-role-combo' }
+            };
+
+            const DEFAULT_STATE = {
+                users: [
+                    {
+                        id: 'usr-guru-1',
+                        type: 'guru',
+                        code: '198605142010011004',
+                        name: 'Rahmat Hidayat, S.Kom',
+                        gender: 'L',
+                        role: 'guru_walas',
+                        walasKelas: 'XI TKJ 1',
+                        assignments: [
+                            { kelas: 'XI TKJ 1', mapel: 'Administrasi Sistem Jaringan' },
+                            { kelas: 'XII TKJ 1', mapel: 'Keamanan Jaringan' }
+                        ]
+                    },
+                    {
+                        id: 'usr-guru-2',
+                        type: 'guru',
+                        code: '199003212016042001',
+                        name: 'Nurul Hikmah, S.Pd',
+                        gender: 'P',
+                        role: 'guru_bk',
+                        walasKelas: '',
+                        assignments: []
+                    },
+                    {
+                        id: 'usr-guru-3',
+                        type: 'guru',
+                        code: '199211082019031007',
+                        name: 'Andi Pratama, S.T',
+                        gender: 'L',
+                        role: 'guru_mapel',
+                        walasKelas: '',
+                        assignments: [
+                            { kelas: 'X Teknik Otomotif', mapel: 'Pemeliharaan Mesin Kendaraan' },
+                            { kelas: 'XI Teknik Otomotif', mapel: 'Kelistrikan Otomotif' }
+                        ]
+                    },
+                    {
+                        id: 'usr-guru-4',
+                        type: 'guru',
+                        code: '198807192014022003',
+                        name: 'Siti Aisyah, S.Kep',
+                        gender: 'P',
+                        role: 'guru_walas',
+                        walasKelas: 'X Asisten Keperawatan',
+                        assignments: [
+                            { kelas: 'X Asisten Keperawatan', mapel: 'Ilmu Keperawatan Dasar' },
+                            { kelas: 'XI Asisten Keperawatan', mapel: 'Anatomi Fisiologi' }
+                        ]
+                    },
+                    {
+                        id: 'usr-guru-5',
+                        type: 'guru',
+                        code: '199401152020122005',
+                        name: 'Dewi Lestari, S.Pd',
+                        gender: 'P',
+                        role: 'guru_mapel',
+                        walasKelas: '',
+                        assignments: [
+                            { kelas: 'X TKJ 1', mapel: 'Matematika' },
+                            { kelas: 'X Tata Boga', mapel: 'Matematika' }
+                        ]
+                    },
+                    {
+                        id: 'usr-siswa-1',
+                        type: 'siswa',
+                        code: '24001',
+                        name: 'Aidh Al Qarni',
+                        gender: 'L',
+                        kelas: 'XI TKJ 1',
+                        jurusan: 'Teknik Komputer & Jaringan',
+                        role: 'siswa',
+                        walasKelas: '',
+                        assignments: []
+                    },
+                    {
+                        id: 'usr-siswa-2',
+                        type: 'siswa',
+                        code: '24002',
+                        name: 'Nadia Putri Ramadhani',
+                        gender: 'P',
+                        kelas: 'X Asisten Keperawatan',
+                        jurusan: 'Asisten Keperawatan',
+                        role: 'siswa',
+                        walasKelas: '',
+                        assignments: []
+                    },
+                    {
+                        id: 'usr-siswa-3',
+                        type: 'siswa',
+                        code: '24003',
+                        name: 'Fajar Maulana',
+                        gender: 'L',
+                        kelas: 'X Teknik Otomotif',
+                        jurusan: 'Teknik Otomotif (TSM & TKR)',
+                        role: 'siswa',
+                        walasKelas: '',
+                        assignments: []
+                    },
+                    {
+                        id: 'usr-siswa-4',
+                        type: 'siswa',
+                        code: '24004',
+                        name: 'Salsabila Az-Zahra',
+                        gender: 'P',
+                        kelas: 'XI Tata Boga',
+                        jurusan: 'Tata Boga / Kuliner',
+                        role: 'siswa',
+                        walasKelas: '',
+                        assignments: []
+                    },
+                    {
+                        id: 'usr-siswa-5',
+                        type: 'siswa',
+                        code: '24005',
+                        name: 'Muh. Rifqi Saputra',
+                        gender: 'L',
+                        kelas: 'XI TKJ 1',
+                        jurusan: 'Teknik Komputer & Jaringan',
+                        role: 'siswa',
+                        walasKelas: '',
+                        assignments: []
+                    }
+                ]
+            };
+
+            function loadAdminState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed.users)) return parsed;
+                    }
+                } catch (err) {
+                    console.warn('Gagal membaca localStorage admin:', err);
+                }
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+
+            function saveAdminState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(adminState));
+                } catch (err) {
+                    console.warn('Gagal menyimpan localStorage admin:', err);
+                }
+            }
+
+            let adminState = loadAdminState();
+            let tempGuruAssignments = [];
+            let pendingDeleteId = null;
+            let chartAdminInstance = null;
+
+            function escapeHtml(value) {
+                return String(value ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function getJurusanByKelas(namaKelas) {
+                const found = DAFTAR_KELAS.find(k => k.nama === namaKelas);
+                return found ? found.jurusan : 'Umum';
+            }
+
+            function isTeacherRole(role) {
+                return ['guru_walas', 'guru_bk', 'guru_mapel', 'guru_walas_mapel_BK'].includes(role);
+            }
+
+            // Role guru memakai checkbox (bisa lebih dari satu).
+            // Field `roles` = daftar centang, field `role` = ringkasan untuk dashboard/chart.
+            const GURU_ROLE_KEYS = ['guru_walas', 'guru_bk', 'guru_mapel'];
+            const GURU_ROLE_LABELS = { guru_walas: 'Wali Kelas', guru_bk: 'BK', guru_mapel: 'Mata Pelajaran' };
+
+            function roleToRoles(role) {
+                if (role === 'guru_walas_mapel_BK') return [...GURU_ROLE_KEYS];
+                return GURU_ROLE_KEYS.includes(role) ? [role] : [];
+            }
+
+            function getGuruRoles(guru) {
+                if (Array.isArray(guru.roles) && guru.roles.length) {
+                    return GURU_ROLE_KEYS.filter(r => guru.roles.includes(r));
+                }
+                return roleToRoles(guru.role);
+            }
+
+            function deriveRole(roles) {
+                const hasWalas = roles.includes('guru_walas');
+                const hasBk = roles.includes('guru_bk');
+                const hasMapel = roles.includes('guru_mapel');
+                if (hasBk && (hasWalas || hasMapel)) return 'guru_walas_mapel_BK';
+                if (hasWalas) return 'guru_walas';
+                if (hasBk) return 'guru_bk';
+                if (hasMapel) return 'guru_mapel';
+                return '';
+            }
+
+            function showToast(message, isError = false) {
+                const container = document.getElementById('toastContainer');
+                if (!container) return;
+                const toast = document.createElement('div');
+                toast.className = `toast${isError ? ' error' : ''}`;
+                toast.innerHTML = `
+                    <i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i>
+                    <span>${escapeHtml(message)}</span>
+                `;
+                container.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+            }
+
+            function openModal(id) {
+                document.getElementById(id)?.classList.add('show');
+            }
+
+            function closeModal(id) {
+                document.getElementById(id)?.classList.remove('show');
+            }
+
+            function buildPermissionPreviewHtml(roles, walasKelas, assignments) {
+                if (!roles.length) {
+                    return '<strong>Hak Akses Guru:</strong><span style="color:#ef4444;">Pilih minimal 1 role untuk guru ini.</span>';
+                }
+                const hasWalas = roles.includes('guru_walas');
+                const hasBk = roles.includes('guru_bk');
+                const hasMapel = roles.includes('guru_mapel');
+                const lines = [];
+
+                if (hasWalas) {
+                    const kelasWali = walasKelas ? escapeHtml(walasKelas) : '<em>Belum dipilih</em>';
+                    lines.push(`• <b>Wali Kelas:</b> semua absen mapel &amp; kehadiran anak wali (<b>${kelasWali}</b>).`);
+                }
+                if (hasBk) {
+                    lines.push('• <b>BK:</b> absen kehadiran siswa dari <b>semua kelas</b>.');
+                }
+                if (hasWalas || hasMapel) {
+                    const list = assignments.length
+                        ? assignments.map(a => `${escapeHtml(a.kelas)} (${escapeHtml(a.mapel)})`).join(', ')
+                        : '<em>Belum ada kelas &amp; mapel</em>';
+                    lines.push(`• <b>${hasMapel ? 'Mata Pelajaran' : 'Kelas diajar'}:</b> absen mapel dari kelas yang diajar: ${list}.`);
+                }
+                if (!hasBk && !hasWalas) {
+                    lines.push('• <span style="color:#ef4444;">Tidak dapat mengakses absen kehadiran harian.</span>');
+                }
+                if (!hasMapel && !hasWalas) {
+                    lines.push('• <span style="color:#ef4444;">Tidak dapat mengakses absen mapel.</span>');
+                }
+                return `<strong>Hak Akses Guru:</strong>${lines.join('<br>')}`;
+            }
+
+            function populateAdminSelects() {
+                refreshSekolahLists();
+                ['guruWalasKelas', 'assignKelasSelect', 'siswaKelas'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.innerHTML = DAFTAR_KELAS.length
+                        ? DAFTAR_KELAS.map(k =>
+                            `<option value="${escapeHtml(k.nama)}">${escapeHtml(k.nama)} (${escapeHtml(k.jurusan)})</option>`
+                        ).join('')
+                        : '<option value="">— Belum ada kelas (isi di Data Sekolah) —</option>';
+                });
+
+                const siswaFilter = document.getElementById('siswaKelasFilter');
+                if (siswaFilter) {
+                    siswaFilter.innerHTML = '<option value="all">Semua Kelas</option>' +
+                        DAFTAR_KELAS.map(k => `<option value="${escapeHtml(k.nama)}">${escapeHtml(k.nama)}</option>`).join('');
+                }
+
+                const mapelEl = document.getElementById('assignMapelSelect');
+                if (mapelEl) {
+                    mapelEl.innerHTML = DAFTAR_MAPEL.length
+                        ? DAFTAR_MAPEL.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('')
+                        : '<option value="">— Belum ada mapel (isi di Data Sekolah) —</option>';
+                }
+            }
+
+            // =================================================================
+            // DASHBOARD ADMIN
+            // =================================================================
+            function renderAdminChart() {
+                const canvas = document.getElementById('chartAdmin');
+                const modeSelect = document.getElementById('filterChartMode');
+                if (!canvas || typeof Chart === 'undefined') return;
+
+                const mode = modeSelect ? modeSelect.value : 'role';
+                const users = adminState.users;
+
+                let labels = [];
+                let dataValues = [];
+                let datasetLabel = '';
+
+                if (mode === 'role') {
+                    labels = ['guru_walas', 'guru_bk', 'guru_mapel', 'Kombinasi', 'siswa'];
+                    dataValues = [
+                        users.filter(u => u.role === 'guru_walas').length,
+                        users.filter(u => u.role === 'guru_bk').length,
+                        users.filter(u => u.role === 'guru_mapel').length,
+                        users.filter(u => u.role === 'guru_walas_mapel_BK').length,
+                        users.filter(u => u.type === 'siswa').length
+                    ];
+                    datasetLabel = 'Jumlah Akun';
+                } else {
+                    const jurusanList = sekolahState.jurusan.map(j => j.nama);
+                    labels = jurusanList;
+                    dataValues = jurusanList.map(j => users.filter(u => u.type === 'siswa' && u.jurusan === j).length);
+                    datasetLabel = 'Jumlah Siswa';
+                }
+
+                if (chartAdminInstance) {
+                    chartAdminInstance.data.labels = labels;
+                    chartAdminInstance.data.datasets[0].label = datasetLabel;
+                    chartAdminInstance.data.datasets[0].data = dataValues;
+                    chartAdminInstance.update();
+                    return;
+                }
+
+                chartAdminInstance = new Chart(canvas, {
+                    type: 'bar',
+                    data: {
+                        labels,
+                        datasets: [{
+                            label: datasetLabel,
+                            data: dataValues,
+                            backgroundColor: '#3b82f6',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+                    }
+                });
+            }
+
+            function renderAdminDashboard() {
+                const statWalas = document.getElementById('statWalas');
+                if (!statWalas) return;
+
+                const users = adminState.users;
+                const gurus = users.filter(u => u.type === 'guru' || isTeacherRole(u.role));
+                const siswas = users.filter(u => u.type === 'siswa');
+
+                statWalas.textContent = users.filter(u => u.role === 'guru_walas').length;
+                document.getElementById('statBk').textContent = users.filter(u => u.role === 'guru_bk').length;
+                document.getElementById('statMapel').textContent = users.filter(u => u.role === 'guru_mapel').length;
+                document.getElementById('statTotalGuru').textContent = gurus.length;
+                document.getElementById('statTotalSiswa').textContent = siswas.length;
+                renderAdminChart();
+            }
+
+            document.getElementById('filterChartMode')?.addEventListener('change', renderAdminChart);
+
+            // =================================================================
+            // HALAMAN DATA GURU (TERMASUK ATUR ROLE GURU)
+            // =================================================================
+            function renderGuruTable() {
+                const tbody = document.getElementById('guruTableBody');
+                if (!tbody) return;
+
+                const keyword = (document.getElementById('guruSearchInput')?.value || '').trim().toLowerCase();
+                const roleFilter = document.getElementById('guruRoleFilter')?.value || 'all';
+
+                const gurus = adminState.users.filter(u => u.type === 'guru' || isTeacherRole(u.role));
+                const filtered = gurus.filter(g => {
+                    const matchText = !keyword || g.name.toLowerCase().includes(keyword) || (g.code || '').toLowerCase().includes(keyword);
+                    const matchRole = roleFilter === 'all' || getGuruRoles(g).includes(roleFilter);
+                    return matchText && matchRole;
+                });
+
+                if (!filtered.length) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="empty-cell">Belum ada data guru yang sesuai.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map(guru => {
+                    const roles = getGuruRoles(guru);
+                    const roleBadgesHtml = roles.length
+                        ? `<div class="chip-list">${roles.map(r =>
+                            `<span class="admin-badge-pill ${ROLE_META[r].badgeClass}">${GURU_ROLE_LABELS[r]}</span>`
+                        ).join('')}</div>`
+                        : '—';
+                    const waliText = roles.includes('guru_walas')
+                        ? (guru.walasKelas ? `<span class="chip">${escapeHtml(guru.walasKelas)}</span>` : '-')
+                        : '—';
+
+                    let mapelHtml = '—';
+                    if (roles.includes('guru_bk') && !roles.includes('guru_walas') && !roles.includes('guru_mapel')) {
+                        mapelHtml = '<span style="font-size:12px;color:var(--text-muted);">Hanya absen kehadiran semua kelas</span>';
+                    } else if (guru.assignments?.length) {
+                        mapelHtml = `<div class="chip-list">${guru.assignments.map(a =>
+                            `<span class="chip">${escapeHtml(a.kelas)} • ${escapeHtml(a.mapel)}</span>`
+                        ).join('')}</div>`;
+                    }
+
+                    return `
+                        <tr>
+                            <td>${guru.code ? `<code>${escapeHtml(guru.code)}</code>` : '-'}</td>
+                            <td style="font-weight: 500;">${escapeHtml(guru.name)}</td>
+                            <td>${escapeHtml(guru.gender || '-')}</td>
+                            <td>${roleBadgesHtml}</td>
+                            <td>${waliText}</td>
+                            <td>${mapelHtml}</td>
+                            <td>
+                                <div class="action-btns">
+                                    <button type="button" class="btn-action edit" data-action="edit-guru" data-id="${escapeHtml(guru.id)}" title="Edit Data & Role Guru"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" class="btn-action delete" data-action="delete-user" data-id="${escapeHtml(guru.id)}" title="Hapus Guru"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            function renderAssignmentChips() {
+                const container = document.getElementById('assignmentChipList');
+                if (!container) return;
+                if (!tempGuruAssignments.length) {
+                    container.innerHTML = '<span style="font-size:12px;color:var(--text-muted);">Belum ada kelas & mapel ditambahkan.</span>';
+                    return;
+                }
+                container.innerHTML = tempGuruAssignments.map((item, idx) => `
+                    <span class="chip">
+                        ${escapeHtml(item.kelas)} — ${escapeHtml(item.mapel)}
+                        <button type="button" data-chip-idx="${idx}"><i class="fa-solid fa-xmark"></i></button>
+                    </span>
+                `).join('');
+                container.querySelectorAll('button[data-chip-idx]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        tempGuruAssignments.splice(parseInt(btn.dataset.chipIdx, 10), 1);
+                        syncGuruModalRoleUI();
+                    });
+                });
+            }
+
+            function getModalRoles() {
+                return Array.from(document.querySelectorAll('#guruRoleCheckboxes input[name="guruRoleCheck"]:checked'))
+                    .map(input => input.value);
+            }
+
+            function setModalRoles(roles) {
+                document.querySelectorAll('#guruRoleCheckboxes input[name="guruRoleCheck"]').forEach(input => {
+                    input.checked = roles.includes(input.value);
+                });
+            }
+
+            function syncGuruModalRoleUI() {
+                if (!document.getElementById('guruRoleCheckboxes')) return;
+                const roles = getModalRoles();
+                const hasWalas = roles.includes('guru_walas');
+                const hasMapel = roles.includes('guru_mapel');
+                const walasKelas = document.getElementById('guruWalasKelas').value;
+                document.getElementById('walasKelasGroup').style.display = hasWalas ? 'flex' : 'none';
+                document.getElementById('mengajarGroup').style.display = (hasWalas || hasMapel) ? 'flex' : 'none';
+
+                renderAssignmentChips();
+                document.getElementById('guruPermPreview').innerHTML =
+                    buildPermissionPreviewHtml(roles, walasKelas, tempGuruAssignments);
+            }
+
+            function openGuruModal(guruId = null) {
+                const form = document.getElementById('guruForm');
+                if (!form) return;
+                form.reset();
+                if (guruId) {
+                    const guru = adminState.users.find(u => u.id === guruId);
+                    if (!guru) return;
+                    const roles = getGuruRoles(guru);
+                    document.getElementById('guruModalTitle').textContent = 'Edit Data & Role Guru';
+                    document.getElementById('guruId').value = guru.id;
+                    document.getElementById('guruNip').value = guru.code;
+                    document.getElementById('guruNama').value = guru.name;
+                    document.getElementById('guruGender').value = guru.gender || 'L';
+                    setModalRoles(roles.length ? roles : ['guru_mapel']);
+                    document.getElementById('guruWalasKelas').value = guru.walasKelas || DAFTAR_KELAS[0]?.nama || '';
+                    tempGuruAssignments = JSON.parse(JSON.stringify(guru.assignments || []));
+                } else {
+                    document.getElementById('guruModalTitle').textContent = 'Tambah Guru Baru';
+                    document.getElementById('guruId').value = '';
+                    setModalRoles(['guru_walas']);
+                    document.getElementById('guruGender').value = 'L';
+                    document.getElementById('guruWalasKelas').value = DAFTAR_KELAS[0]?.nama || '';
+                    tempGuruAssignments = [];
+                }
+                syncGuruModalRoleUI();
+                openModal('guruModal');
+            }
+
+            document.getElementById('guruRoleCheckboxes')?.addEventListener('change', syncGuruModalRoleUI);
+            document.getElementById('guruWalasKelas')?.addEventListener('change', syncGuruModalRoleUI);
+
+            document.getElementById('btnAddAssignment')?.addEventListener('click', () => {
+                const kelas = document.getElementById('assignKelasSelect').value;
+                const mapel = document.getElementById('assignMapelSelect').value;
+                if (!kelas || !mapel) {
+                    showToast('Kelas / mapel belum tersedia. Isi dulu di menu Data Sekolah.', true);
+                    return;
+                }
+                if (tempGuruAssignments.some(a => a.kelas === kelas && a.mapel === mapel)) {
+                    showToast('Kelas dan mapel tersebut sudah ada.', true);
+                    return;
+                }
+                tempGuruAssignments.push({ kelas, mapel });
+                syncGuruModalRoleUI();
+            });
+
+            document.getElementById('guruForm')?.addEventListener('submit', e => {
+                e.preventDefault();
+                const id = document.getElementById('guruId').value;
+                const code = document.getElementById('guruNip').value.trim();
+                const name = document.getElementById('guruNama').value.trim();
+                const gender = document.getElementById('guruGender').value;
+                const roles = getModalRoles();
+
+                if (!roles.length) {
+                    showToast('Pilih minimal 1 role untuk guru ini.', true);
+                    return;
+                }
+
+                const hasWalas = roles.includes('guru_walas');
+                const hasMapel = roles.includes('guru_mapel');
+                const role = deriveRole(roles);
+                const walasKelas = hasWalas ? document.getElementById('guruWalasKelas').value : '';
+                const assignments = (hasWalas || hasMapel) ? JSON.parse(JSON.stringify(tempGuruAssignments)) : [];
+
+                if (hasWalas && !walasKelas) {
+                    showToast('Pilih kelas wali. Isi dulu kelas di menu Data Sekolah.', true);
+                    return;
+                }
+
+                if (hasMapel && assignments.length === 0) {
+                    showToast('Mata Pelajaran wajib memiliki minimal 1 kelas & mapel.', true);
+                    return;
+                }
+
+                if (code && adminState.users.some(u => u.type === 'guru' && u.id !== id && u.code === code)) {
+                    showToast(`NIP "${code}" sudah dipakai guru lain.`, true);
+                    return;
+                }
+
+                if (id) {
+                    const idx = adminState.users.findIndex(u => u.id === id);
+                    if (idx !== -1) {
+                        adminState.users[idx] = { ...adminState.users[idx], type: 'guru', code, name, gender, role, roles, walasKelas, assignments };
+                        showToast(`Data guru "${name}" berhasil diperbarui.`);
+                    }
+                } else {
+                    adminState.users.unshift({
+                        id: `usr-guru-${Date.now()}`,
+                        type: 'guru',
+                        code,
+                        name,
+                        gender,
+                        role,
+                        roles,
+                        walasKelas,
+                        assignments
+                    });
+                    showToast(`Guru "${name}" berhasil ditambahkan.`);
+                }
+                saveAdminState();
+                renderGuruTable();
+                closeModal('guruModal');
+            });
+
+            // =================================================================
+            // HALAMAN DATA SISWA
+            // =================================================================
+            function renderSiswaTable() {
+                const tbody = document.getElementById('siswaTableBody');
+                if (!tbody) return;
+
+                const keyword = (document.getElementById('siswaSearchInput')?.value || '').trim().toLowerCase();
+                const kelasFilter = document.getElementById('siswaKelasFilter')?.value || 'all';
+
+                const siswas = adminState.users.filter(u => u.type === 'siswa');
+                const filtered = siswas.filter(s => {
+                    const matchText = !keyword || s.name.toLowerCase().includes(keyword) || (s.code || '').toLowerCase().includes(keyword);
+                    const matchKelas = kelasFilter === 'all' || s.kelas === kelasFilter;
+                    return matchText && matchKelas;
+                });
+
+                if (!filtered.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="empty-cell">Belum ada data siswa yang sesuai.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map(siswa => {
+                    return `
+                        <tr>
+                            <td><code>${escapeHtml(siswa.code)}</code></td>
+                            <td style="font-weight: 500;">${escapeHtml(siswa.name)}</td>
+                            <td>${escapeHtml(siswa.gender || '-')}</td>
+                            <td><span class="chip">${escapeHtml(siswa.kelas || '-')}</span></td>
+                            <td>${escapeHtml(siswa.jurusan || '-')}</td>
+                            <td>
+                                <div class="action-btns">
+                                    <button type="button" class="btn-action edit" data-action="edit-siswa" data-id="${escapeHtml(siswa.id)}" title="Edit Siswa"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" class="btn-action delete" data-action="delete-user" data-id="${escapeHtml(siswa.id)}" title="Hapus Siswa"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            function syncSiswaJurusan() {
+                const kelasEl = document.getElementById('siswaKelas');
+                const jurEl = document.getElementById('siswaJurusan');
+                if (kelasEl && jurEl) jurEl.value = getJurusanByKelas(kelasEl.value);
+            }
+
+            function openSiswaModal(siswaId = null) {
+                const form = document.getElementById('siswaForm');
+                if (!form) return;
+                form.reset();
+                if (siswaId) {
+                    const siswa = adminState.users.find(u => u.id === siswaId);
+                    if (!siswa) return;
+                    document.getElementById('siswaModalTitle').textContent = 'Edit Data Siswa';
+                    document.getElementById('siswaId').value = siswa.id;
+                    document.getElementById('siswaNis').value = siswa.code;
+                    document.getElementById('siswaNama').value = siswa.name;
+                    document.getElementById('siswaGender').value = siswa.gender || 'L';
+                    document.getElementById('siswaKelas').value = siswa.kelas || DAFTAR_KELAS[0]?.nama || '';
+                } else {
+                    document.getElementById('siswaModalTitle').textContent = 'Tambah Siswa Baru';
+                    document.getElementById('siswaId').value = '';
+                    document.getElementById('siswaKelas').value = DAFTAR_KELAS[0]?.nama || '';
+                    if (!DAFTAR_KELAS.length) showToast('Belum ada data kelas. Isi dulu di menu Data Sekolah.', true);
+                }
+                syncSiswaJurusan();
+                openModal('siswaModal');
+            }
+
+            document.getElementById('siswaKelas')?.addEventListener('change', syncSiswaJurusan);
+
+            document.getElementById('siswaForm')?.addEventListener('submit', e => {
+                e.preventDefault();
+                const id = document.getElementById('siswaId').value;
+                const code = document.getElementById('siswaNis').value.trim();
+                const name = document.getElementById('siswaNama').value.trim();
+                const gender = document.getElementById('siswaGender').value;
+                const kelas = document.getElementById('siswaKelas').value;
+                const jurusan = getJurusanByKelas(kelas);
+
+                if (!kelas) {
+                    showToast('Kelas wajib dipilih. Isi dulu kelas di menu Data Sekolah.', true);
+                    return;
+                }
+                if (adminState.users.some(u => u.type === 'siswa' && u.id !== id && u.code === code)) {
+                    showToast(`NIS "${code}" sudah dipakai siswa lain.`, true);
+                    return;
+                }
+
+                if (id) {
+                    const idx = adminState.users.findIndex(u => u.id === id);
+                    if (idx !== -1) {
+                        adminState.users[idx] = { ...adminState.users[idx], type: 'siswa', code, name, gender, kelas, jurusan };
+                        showToast(`Data siswa "${name}" berhasil diperbarui.`);
+                    }
+                } else {
+                    adminState.users.unshift({
+                        id: `usr-siswa-${Date.now()}`,
+                        type: 'siswa',
+                        code,
+                        name,
+                        gender,
+                        kelas,
+                        jurusan,
+                        role: 'siswa',
+                        walasKelas: '',
+                        assignments: []
+                    });
+                    showToast(`Siswa "${name}" berhasil ditambahkan.`);
+                }
+                saveAdminState();
+                renderSiswaTable();
+                closeModal('siswaModal');
+            });
+
+            // =================================================================
+            // HALAMAN DATA SEKOLAH (JURUSAN, KELAS, MATA PELAJARAN)
+            // =================================================================
+            let pendingSekolahDelete = null; // { type: 'jurusan'|'kelas'|'mapel', id }
+
+            const norm = v => String(v ?? '').trim().toLowerCase();
+
+            function countUsage(type, item) {
+                const users = adminState.users;
+                if (type === 'jurusan') {
+                    return sekolahState.kelas.filter(k => k.jurusan === item.nama).length;
+                }
+                if (type === 'kelas') {
+                    return users.filter(u =>
+                        (u.type === 'siswa' && u.kelas === item.nama) ||
+                        (u.type === 'guru' && u.walasKelas === item.nama) ||
+                        (u.assignments || []).some(a => a.kelas === item.nama)
+                    ).length;
+                }
+                return users.filter(u => (u.assignments || []).some(a => a.mapel === item.nama)).length;
+            }
+
+            function renderJurusanTable() {
+                const tbody = document.getElementById('jurusanTableBody');
+                if (!tbody) return;
+                if (!sekolahState.jurusan.length) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="empty-cell">Belum ada jurusan. Klik "Tambah Jurusan".</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = sekolahState.jurusan.map((j, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td style="font-weight: 500;">${escapeHtml(j.nama)}</td>
+                        <td>${sekolahState.kelas.filter(k => k.jurusan === j.nama).length} kelas</td>
+                        <td>
+                            <div class="action-btns">
+                                <button type="button" class="btn-action edit" data-sekolah-action="edit" data-type="jurusan" data-id="${escapeHtml(j.id)}" title="Edit Jurusan"><i class="fa-solid fa-pen"></i></button>
+                                <button type="button" class="btn-action delete" data-sekolah-action="delete" data-type="jurusan" data-id="${escapeHtml(j.id)}" title="Hapus Jurusan"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>`).join('');
+            }
+
+            function renderKelasTable() {
+                const tbody = document.getElementById('kelasTableBody');
+                if (!tbody) return;
+                const keyword = norm(document.getElementById('kelasSearchInput')?.value);
+                const list = sekolahState.kelas.filter(k => !keyword || norm(k.nama).includes(keyword) || norm(k.jurusan).includes(keyword));
+                if (!list.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="empty-cell">Belum ada data kelas yang sesuai.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = list.map((k, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td style="font-weight: 500;">${escapeHtml(k.nama)}</td>
+                        <td>${escapeHtml(k.tingkat)}</td>
+                        <td>${escapeHtml(k.jurusan)}</td>
+                        <td>${escapeHtml(k.tahun)}</td>
+                        <td>
+                            <div class="action-btns">
+                                <button type="button" class="btn-action edit" data-sekolah-action="edit" data-type="kelas" data-id="${escapeHtml(k.id)}" title="Edit Kelas"><i class="fa-solid fa-pen"></i></button>
+                                <button type="button" class="btn-action delete" data-sekolah-action="delete" data-type="kelas" data-id="${escapeHtml(k.id)}" title="Hapus Kelas"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>`).join('');
+            }
+
+            function renderMapelTable() {
+                const tbody = document.getElementById('mapelTableBody');
+                if (!tbody) return;
+                const keyword = norm(document.getElementById('mapelSearchInput')?.value);
+                const list = sekolahState.mapel.filter(m => !keyword || norm(m.nama).includes(keyword) || norm(m.kode).includes(keyword));
+                if (!list.length) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="empty-cell">Belum ada data mata pelajaran yang sesuai.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = list.map((m, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${m.kode ? `<code>${escapeHtml(m.kode)}</code>` : '-'}</td>
+                        <td style="font-weight: 500;">${escapeHtml(m.nama)}</td>
+                        <td>
+                            <div class="action-btns">
+                                <button type="button" class="btn-action edit" data-sekolah-action="edit" data-type="mapel" data-id="${escapeHtml(m.id)}" title="Edit Mapel"><i class="fa-solid fa-pen"></i></button>
+                                <button type="button" class="btn-action delete" data-sekolah-action="delete" data-type="mapel" data-id="${escapeHtml(m.id)}" title="Hapus Mapel"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>`).join('');
+            }
+
+            function fillKelasFormSelects() {
+                const jurEl = document.getElementById('kelasJurusan');
+                if (jurEl) {
+                    jurEl.innerHTML = sekolahState.jurusan.length
+                        ? sekolahState.jurusan.map(j => `<option value="${escapeHtml(j.nama)}">${escapeHtml(j.nama)}</option>`).join('')
+                        : '<option value="">— Isi dulu data Jurusan —</option>';
+                }
+            }
+
+            function renderSekolahStats() {
+                const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                set('statJurusan', sekolahState.jurusan.length);
+                set('statKelas', sekolahState.kelas.length);
+                set('statMapelSekolah', sekolahState.mapel.length);
+            }
+
+            function renderSekolahAll() {
+                renderJurusanTable();
+                renderKelasTable();
+                renderMapelTable();
+                fillKelasFormSelects();
+                renderSekolahStats();
+            }
+
+            function switchSekolahTab(name) {
+                if (!['jurusan', 'kelas', 'mapel'].includes(name)) name = 'jurusan';
+                document.querySelectorAll('[data-tab-btn]').forEach(b => b.classList.toggle('active', b.dataset.tabBtn === name));
+                document.querySelectorAll('[data-tab-panel]').forEach(p => p.classList.toggle('active', p.dataset.tabPanel === name));
+                try { history.replaceState(null, '', '#' + name); } catch (e) {}
+            }
+
+            if (document.getElementById('sekolahTabs')) {
+                document.querySelectorAll('[data-tab-btn]').forEach(btn =>
+                    btn.addEventListener('click', () => switchSekolahTab(btn.dataset.tabBtn)));
+                switchSekolahTab((location.hash || '').replace('#', '') || 'jurusan');
+
+                // ---------- Buka modal tambah / edit ----------
+                function openJurusanModal(id = null) {
+                    document.getElementById('jurusanForm').reset();
+                    const item = id ? sekolahState.jurusan.find(j => j.id === id) : null;
+                    document.getElementById('jurusanModalTitle').textContent = item ? 'Edit Jurusan' : 'Tambah Jurusan';
+                    document.getElementById('jurusanId').value = item ? item.id : '';
+                    document.getElementById('jurusanNama').value = item ? item.nama : '';
+                    openModal('jurusanModal');
+                }
+
+                function openKelasModal(id = null) {
+                    document.getElementById('kelasForm').reset();
+                    fillKelasFormSelects();
+                    const item = id ? sekolahState.kelas.find(k => k.id === id) : null;
+                    document.getElementById('kelasModalTitle').textContent = item ? 'Edit Kelas' : 'Tambah Kelas';
+                    document.getElementById('kelasId').value = item ? item.id : '';
+                    document.getElementById('kelasNama').value = item ? item.nama : '';
+                    document.getElementById('kelasTingkat').value = item ? item.tingkat : 'X';
+                    document.getElementById('kelasJurusan').value = item ? item.jurusan : (sekolahState.jurusan[0]?.nama || '');
+                    document.getElementById('kelasTahun').value = item ? item.tahun : TAHUN_AJARAN_DEFAULT;
+                    if (!item && !sekolahState.jurusan.length) showToast('Isi dulu data Jurusan sebelum menambah kelas.', true);
+                    openModal('kelasModal');
+                }
+
+                function openMapelModal(id = null) {
+                    document.getElementById('mapelForm').reset();
+                    const item = id ? sekolahState.mapel.find(m => m.id === id) : null;
+                    document.getElementById('mapelModalTitle').textContent = item ? 'Edit Mata Pelajaran' : 'Tambah Mata Pelajaran';
+                    document.getElementById('mapelId').value = item ? item.id : '';
+                    document.getElementById('mapelKode').value = item ? (item.kode || '') : '';
+                    document.getElementById('mapelNama').value = item ? item.nama : '';
+                    openModal('mapelModal');
+                }
+
+                document.getElementById('btnAddJurusan')?.addEventListener('click', () => openJurusanModal());
+                document.getElementById('btnAddKelas')?.addEventListener('click', () => openKelasModal());
+                document.getElementById('btnAddMapel')?.addEventListener('click', () => openMapelModal());
+                document.getElementById('kelasSearchInput')?.addEventListener('input', renderKelasTable);
+                document.getElementById('mapelSearchInput')?.addEventListener('input', renderMapelTable);
+
+                // ---------- Simpan: Jurusan ----------
+                document.getElementById('jurusanForm')?.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const id = document.getElementById('jurusanId').value;
+                    const nama = document.getElementById('jurusanNama').value.trim();
+                    if (!nama) return;
+                    if (sekolahState.jurusan.some(j => j.id !== id && norm(j.nama) === norm(nama))) {
+                        showToast(`Jurusan "${nama}" sudah ada.`, true);
+                        return;
+                    }
+                    if (id) {
+                        const item = sekolahState.jurusan.find(j => j.id === id);
+                        const lama = item.nama;
+                        item.nama = nama;
+                        // Cascade nama baru ke kelas & siswa
+                        sekolahState.kelas.forEach(k => { if (k.jurusan === lama) k.jurusan = nama; });
+                        adminState.users.forEach(u => { if (u.type === 'siswa' && u.jurusan === lama) u.jurusan = nama; });
+                        saveAdminState();
+                        showToast(`Jurusan "${nama}" berhasil diperbarui.`);
+                    } else {
+                        sekolahState.jurusan.push({ id: `jur-${Date.now()}`, nama });
+                        showToast(`Jurusan "${nama}" berhasil ditambahkan.`);
+                    }
+                    saveSekolahState();
+                    renderSekolahAll();
+                    closeModal('jurusanModal');
+                });
+
+                // ---------- Simpan: Kelas ----------
+                document.getElementById('kelasForm')?.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const id = document.getElementById('kelasId').value;
+                    const nama = document.getElementById('kelasNama').value.trim();
+                    const tingkat = document.getElementById('kelasTingkat').value;
+                    const jurusan = document.getElementById('kelasJurusan').value;
+                    const tahun = document.getElementById('kelasTahun').value.trim() || TAHUN_AJARAN_DEFAULT;
+                    if (!nama) return;
+                    if (!jurusan) {
+                        showToast('Pilih jurusan. Isi dulu data Jurusan jika masih kosong.', true);
+                        return;
+                    }
+                    if (sekolahState.kelas.some(k => k.id !== id && norm(k.nama) === norm(nama))) {
+                        showToast(`Kelas "${nama}" sudah ada.`, true);
+                        return;
+                    }
+                    if (id) {
+                        const item = sekolahState.kelas.find(k => k.id === id);
+                        const lama = item.nama;
+                        const jurusanLama = item.jurusan;
+                        Object.assign(item, { nama, tingkat, jurusan, tahun });
+                        // Cascade ke siswa & guru
+                        adminState.users.forEach(u => {
+                            if (u.type === 'siswa' && u.kelas === lama) { u.kelas = nama; u.jurusan = jurusan; }
+                            if (u.walasKelas === lama) u.walasKelas = nama;
+                            (u.assignments || []).forEach(a => { if (a.kelas === lama) a.kelas = nama; });
+                        });
+                        saveAdminState();
+                        showToast(`Kelas "${nama}" berhasil diperbarui.`);
+                    } else {
+                        sekolahState.kelas.push({ id: `kls-${Date.now()}`, nama, tingkat, jurusan, tahun });
+                        showToast(`Kelas "${nama}" berhasil ditambahkan.`);
+                    }
+                    saveSekolahState();
+                    renderSekolahAll();
+                    closeModal('kelasModal');
+                });
+
+                // ---------- Simpan: Mata Pelajaran ----------
+                document.getElementById('mapelForm')?.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const id = document.getElementById('mapelId').value;
+                    const kode = document.getElementById('mapelKode').value.trim();
+                    const nama = document.getElementById('mapelNama').value.trim();
+                    if (!nama) return;
+                    if (kode && sekolahState.mapel.some(m => m.id !== id && norm(m.kode) === norm(kode))) {
+                        showToast(`Kode mapel "${kode}" sudah dipakai.`, true);
+                        return;
+                    }
+                    if (sekolahState.mapel.some(m => m.id !== id && norm(m.nama) === norm(nama))) {
+                        showToast(`Mata pelajaran "${nama}" sudah ada.`, true);
+                        return;
+                    }
+                    if (id) {
+                        const item = sekolahState.mapel.find(m => m.id === id);
+                        const lama = item.nama;
+                        Object.assign(item, { kode, nama });
+                        adminState.users.forEach(u => (u.assignments || []).forEach(a => { if (a.mapel === lama) a.mapel = nama; }));
+                        saveAdminState();
+                        showToast(`Mata pelajaran "${nama}" berhasil diperbarui.`);
+                    } else {
+                        sekolahState.mapel.push({ id: `mpl-${Date.now()}`, kode, nama });
+                        showToast(`Mata pelajaran "${nama}" berhasil ditambahkan.`);
+                    }
+                    saveSekolahState();
+                    renderSekolahAll();
+                    closeModal('mapelModal');
+                });
+
+                // ---------- Klik edit / hapus ----------
+                document.addEventListener('click', e => {
+                    const btn = e.target.closest('[data-sekolah-action]');
+                    if (!btn) return;
+                    const { type, id } = btn.dataset;
+                    if (btn.dataset.sekolahAction === 'edit') {
+                        if (type === 'jurusan') openJurusanModal(id);
+                        if (type === 'kelas') openKelasModal(id);
+                        if (type === 'mapel') openMapelModal(id);
+                        return;
+                    }
+                    const item = sekolahState[type].find(x => x.id === id);
+                    if (!item) return;
+                    const used = countUsage(type, item);
+                    if (used > 0) {
+                        const info = {
+                            jurusan: `dipakai oleh ${used} kelas`,
+                            kelas: `masih dipakai oleh ${used} data siswa/guru`,
+                            mapel: `masih dipakai oleh ${used} guru`
+                        }[type];
+                        showToast(`"${item.nama}" tidak bisa dihapus karena ${info}.`, true);
+                        return;
+                    }
+                    pendingSekolahDelete = { type, id };
+                    const label = { jurusan: 'jurusan', kelas: 'kelas', mapel: 'mata pelajaran' }[type];
+                    document.getElementById('confirmMessage').innerHTML =
+                        `Yakin ingin menghapus ${label} <strong>${escapeHtml(item.nama)}</strong>?`;
+                    openModal('confirmModal');
+                });
+
+                document.getElementById('btnConfirmDelete')?.addEventListener('click', () => {
+                    if (!pendingSekolahDelete) return;
+                    const { type, id } = pendingSekolahDelete;
+                    const item = sekolahState[type].find(x => x.id === id);
+                    sekolahState[type] = sekolahState[type].filter(x => x.id !== id);
+                    pendingSekolahDelete = null;
+                    saveSekolahState();
+                    renderSekolahAll();
+                    closeModal('confirmModal');
+                    showToast(`"${item?.nama || 'Data'}" telah dihapus.`);
+                });
+
+                renderSekolahAll();
+            }
+
+            // =================================================================
+            // EVENT LISTENER UMUM ADMIN
+            // =================================================================
+            document.addEventListener('click', e => {
+                const actionBtn = e.target.closest('[data-action]');
+                if (actionBtn) {
+                    const action = actionBtn.dataset.action;
+                    const id = actionBtn.dataset.id;
+                    if (action === 'edit-guru') openGuruModal(id);
+                    if (action === 'edit-siswa') openSiswaModal(id);
+                    if (action === 'delete-user') {
+                        const user = adminState.users.find(u => u.id === id);
+                        if (!user) return;
+                        pendingDeleteId = id;
+                        document.getElementById('confirmMessage').innerHTML =
+                            `Yakin ingin menghapus data <strong>${escapeHtml(user.name)}</strong>${user.code ? ` (${escapeHtml(user.code)})` : ''}?`;
+                        openModal('confirmModal');
+                    }
+                }
+                const closeBtn = e.target.closest('[data-close-modal]');
+                if (closeBtn) closeModal(closeBtn.dataset.closeModal);
+                if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('show');
+            });
+
+            document.getElementById('btnConfirmDelete')?.addEventListener('click', () => {
+                if (!pendingDeleteId) return;
+                const target = adminState.users.find(u => u.id === pendingDeleteId);
+                adminState.users = adminState.users.filter(u => u.id !== pendingDeleteId);
+                pendingDeleteId = null;
+                saveAdminState();
+                renderGuruTable();
+                renderSiswaTable();
+                renderAdminDashboard();
+                closeModal('confirmModal');
+                showToast(`Data "${target?.name || 'pengguna'}" telah dihapus.`);
+            });
+
+            document.getElementById('btnAddGuru')?.addEventListener('click', () => openGuruModal());
+            document.getElementById('btnAddSiswa')?.addEventListener('click', () => openSiswaModal());
+
+            document.getElementById('guruSearchInput')?.addEventListener('input', renderGuruTable);
+            document.getElementById('guruRoleFilter')?.addEventListener('change', renderGuruTable);
+            document.getElementById('siswaSearchInput')?.addEventListener('input', renderSiswaTable);
+            document.getElementById('siswaKelasFilter')?.addEventListener('change', renderSiswaTable);
+
+            function resetDemoData() {
+                adminState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                sekolahState = JSON.parse(JSON.stringify(DEFAULT_SEKOLAH));
+                saveAdminState();
+                saveSekolahState();
+                populateAdminSelects();
+                if (typeof renderSekolahAll === 'function') renderSekolahAll();
+                renderAdminDashboard();
+                renderGuruTable();
+                renderSiswaTable();
+                showToast('Data simulasi admin berhasil dikembalikan ke awal.');
+            }
+
+            document.getElementById('btnResetDemo')?.addEventListener('click', resetDemoData);
+            document.getElementById('mobileResetBtn')?.addEventListener('click', resetDemoData);
+
+            populateAdminSelects();
+            renderAdminDashboard();
+            renderGuruTable();
+            renderSiswaTable();
+        }
+    } catch (e) { console.error("Error Admin Panel:", e); }
 });

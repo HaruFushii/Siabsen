@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siabsen Guru - Rekap Mapel</title>
-    <link rel="stylesheet" href="../assets/css/style.css?v=21">
+    <title>Siabsen Guru - Rekap Kedatangan</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=24">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -13,9 +13,7 @@
         <ul class="nav-links">
             <li><a href="index.html"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
             <li><a href="absen_kedatangan.html"><i class="fa-solid fa-user-check"></i> Absen Kedatangan</a></li>
-            <li><a href="absen_mapel.html"><i class="fa-solid fa-list-check"></i> Absen Mapel</a></li>
-            <li><a href="rekap_kedatangan.html"><i class="fa-solid fa-chart-line"></i> Rekap Kedatangan</a></li>
-            <li><a href="rekap_mapel.html" class="active"><i class="fa-solid fa-chart-bar"></i> Rekap Mapel</a></li>
+            <li><a href="rekap_kedatangan.html" class="active"><i class="fa-solid fa-chart-line"></i> Rekap Kedatangan</a></li>
             <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
         </ul>
     </aside>
@@ -29,9 +27,12 @@
         <div class="content-area">
             <div class="content-card">
                 <div class="page-header">
-                    <h2 class="page-title">Rekap Absensi Kelas</h2>
+                    <h2 class="page-title">Rekap Absen Kedatangan Kelas</h2>
                     <div class="filter-group">
-                        <select id="select-kelas"><option>X Rekayasa Perangkat Lunak</option></select>
+                        <select id="select-kelas">
+                            <option>X Rekayasa Perangkat Lunak</option>
+                            <option>XI Teknik Komputer Jaringan</option>
+                        </select>
                         <div class="unified-picker" id="unifiedPicker">
                             <button type="button" class="unified-input-btn" id="unifiedBtn">
                                 <span id="unifiedLabel">2026, November</span>
@@ -54,8 +55,8 @@
 
                 <div class="table-container">
                     <table class="absensi-table">
-                        <thead id="head-rekap-mapel"></thead>
-                        <tbody id="data-rekap-mapel"></tbody>
+                        <thead id="head-rekap-kedatangan"></thead>
+                        <tbody id="data-rekap-kedatangan"></tbody>
                     </table>
                 </div>
             </div>

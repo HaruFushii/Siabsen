@@ -11,7 +11,7 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMK Laniang Makassar - Portal Profil & SIABSEN</title>
+    <title>SMK Laniang Makassar - Portal Profil Sekolah</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -30,7 +30,7 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
         }
 
         body {
-            display: block !important; /* Mencegah bentrok flex horizontal */
+            display: block !important;
             background-color: var(--off-white);
             color: #1a1a1a;
             overflow-x: hidden;
@@ -78,9 +78,9 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
             transform: translateY(-2px);
         }
 
-        /* Hero & Login Section */
+        /* Hero Section */
         .hero-section {
-            min-height: 90vh;
+            min-height: 88vh;
             background: linear-gradient(135deg, #f8f9fa 58%, var(--primary-green) 42%);
         }
 
@@ -92,9 +92,32 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
             }
         }
 
-        .login-card {
-            border-radius: 1.25rem;
+        /* Bingkai Foto Sekolah */
+        .school-photo-wrapper {
+            position: relative;
+            border-radius: 1.5rem;
+            padding: 0.75rem;
             background: #ffffff;
+            box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.15);
+        }
+
+        .school-photo-wrapper img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 1.15rem;
+            display: block;
+        }
+
+        .photo-badge {
+            position: absolute;
+            bottom: -16px;
+            left: 24px;
+            background: #ffffff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 1rem;
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+            border-left: 4px solid var(--accent-orange);
         }
 
         /* Section Styling */
@@ -166,7 +189,7 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
                         <a class="nav-link nav-link-custom" href="#jurusan">Program Keahlian</a>
                     </li>
                     <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                        <a href="#login-box" class="btn btn-orange text-white fw-bold px-4 py-2 rounded-3 shadow-sm">
+                        <a href="login.php" class="btn btn-orange text-white fw-bold px-4 py-2 rounded-3 shadow-sm">
                             <i class="bi bi-box-arrow-in-right me-1"></i> Portal Login
                         </a>
                     </li>
@@ -175,13 +198,13 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
         </div>
     </nav>
 
-    <!-- HERO SECTION + PORTAL LOGIN -->
+    <!-- HERO SECTION + FOTO SEKOLAH -->
     <section id="beranda" class="hero-section d-flex align-items-center py-5">
         <div class="container">
             <div class="row align-items-center g-5">
                 
                 <!-- Kolom Kiri: Profil Singkat & Hero Text -->
-                <div class="col-lg-7 pe-lg-5">
+                <div class="col-lg-6 pe-lg-4">
                     <span class="badge badge-soft-green px-3 py-2 rounded-pill fw-bold mb-3">
                         <i class="bi bi-mortarboard-fill me-1"></i> Sekolah Menengah Kejuruan Unggulan di Makassar
                     </span>
@@ -189,7 +212,7 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
                         Mencetak Generasi <span style="color: var(--primary-green);">Kompeten, Disiplin</span> & Siap Kerja
                     </h1>
                     <p class="lead text-muted mb-4 fs-5">
-                        Pengetahuan dan kemampuan di dapat dari belajar, maka belajarlah dimanapun dan kapanpun itu. <strong> SMK Laniang Makassar </strong>  merupakan tempat yang paling tepat dalam mengembangkan keahlian Komputer, Perawat Tata Boga dan Otomotif dimana semua terkareditasi A.
+                        Pengetahuan dan kemampuan didapat dari belajar, maka belajarlah di manapun dan kapanpun itu. <strong>SMK Laniang Makassar</strong> merupakan tempat yang paling tepat dalam mengembangkan keahlian Komputer, Perawat, Tata Boga, dan Otomotif di mana semua terakreditasi A.
                     </p>
 
                     <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
@@ -212,45 +235,19 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
                     </div>
                 </div>
 
-                <!-- Kolom Kanan: Kartu Login SIABSEN -->
-                <div class="col-lg-5" id="login-box">
-                    <div class="card login-card shadow-lg border-0 p-4 p-md-5">
-                        <div class="text-center mb-4">
-                            <span class="badge badge-soft-orange px-3 py-1 rounded-pill fw-bold mb-2">SIABSEN PORTAL</span>
-                            <h4 class="fw-bold mb-1">Log in ke Akun</h4>
-                            <p class="text-muted small">Masuk menggunakan NIS, Nama/NIP Guru, atau Admin</p>
+                <!-- Kolom Kanan: Foto Sekolah -->
+                <div class="col-lg-6">
+                    <div class="school-photo-wrapper">
+                        <img src="assets/images/IMG-20250708-WA0201.jpg">
+                        <div class="photo-badge">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-award-fill fs-4" style="color: var(--accent-orange);"></i>
+                                <div>
+                                    <div class="fw-bold text-dark small">Terakreditasi A</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">SMK Laniang Makassar</div>
+                                </div>
+                            </div>
                         </div>
-
-                        <!-- Alert Pesan Login -->
-                        <?php if (isset($_GET['pesan']) && $_GET['pesan'] === 'gagal'): ?>
-                            <div class="alert alert-danger py-2 small text-center rounded-3" role="alert">
-                                <i class="bi bi-exclamation-triangle-fill me-1"></i> Username/NIS atau Password salah!
-                            </div>
-                        <?php elseif (isset($_GET['pesan']) && $_GET['pesan'] === 'belum_login'): ?>
-                            <div class="alert alert-warning py-2 small text-center rounded-3" role="alert">
-                                <i class="bi bi-info-circle-fill me-1"></i> Silakan login terlebih dahulu.
-                            </div>
-                        <?php endif; ?>
-
-                        <form action="cek_login.php" method="POST">
-                            <div class="mb-3">
-                                <label class="form-label fw-bold text-dark small">Username / NIS</label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light border-0"><i class="bi bi-person text-muted"></i></span>
-                                    <input type="text" class="form-control form-control-lg bg-light border-0 fs-6" name="username" placeholder="Masukkan NIS atau Username" required>
-                                </div>
-                            </div>
-                            <div class="mb-4">
-                                <label class="form-label fw-bold text-dark small">Password</label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light border-0"><i class="bi bi-lock text-muted"></i></span>
-                                    <input type="password" class="form-control form-control-lg bg-light border-0 fs-6" name="password" placeholder="••••••••" required>
-                                </div>
-                            </div>
-                            <button type="submit" class="btn btn-green w-100 btn-lg rounded-3 fw-bold text-white shadow-sm">
-                                Masuk ke Sistem
-                            </button>
-                        </form>
                     </div>
                 </div>
 
@@ -276,6 +273,12 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
                                 <p class="small text-muted mb-0">Kurikulum 70% praktik kejuruan & magang industri.</p>
                             </div>
                         </div>
+                        <div class="col-sm-6">
+                            <div class="p-3 rounded-3 bg-light border-start border-4" style="border-color: var(--accent-orange) !important;">
+                                <h5 class="fw-bold mb-1" style="color: var(--accent-orange);">Budaya Disiplin</h5>
+                                <p class="small text-muted mb-0">Pembinaan karakter dan kedisiplinan siswa secara terpadu.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -285,22 +288,21 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
                         <h4 class="fw-bold mb-3"><i class="bi bi-bullseye me-2 text-warning"></i>Visi Sekolah</h4>
                         <p class="mb-4 opacity-75">
                            "Menjadi Sekolah yang Berkarakter, Berprestasi, Mencetak SDM yang unggul dan berwawasan Global yang disertai pelayanan terbaik"
-                         </p>
+                        </p>
                         <hr class="border-light opacity-25 my-3">
                         <h4 class="fw-bold mb-3"><i class="bi bi-list-check me-2 text-warning"></i>Misi Utama</h4>
                         <ul class="list-unstyled mb-0 opacity-75 d-flex flex-column gap-2 small">
                             <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan ketaqwaan terhadap Tuhan yang Maha Esa.</li>
-                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan Karakter Profil Pelajar Pancasila warga sekolah</li>
-                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan displin warga sekolah</li>
-                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan kerjasama dengan IDUKA (Penyalarasan Kurikulum, Guru Magang, Guru Tamu, Prakering, UKK, dan penyerapan alumni untuk kerja)</li>
-                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan keaktifan ekstakulikuler</li>
-                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan bimbingan kejuruan</li>
-                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan Sarpras</li>
-                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan kerjasama pihak sekolah dengan orang tua</li>
-                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Melakukan pelatihan guru untuk meningkatkan profesional</li>
+                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan Karakter Profil Pelajar Pancasila warga sekolah.</li>
+                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan disiplin warga sekolah.</li>
+                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan kerjasama dengan IDUKA (Penyelarasan Kurikulum, Guru Magang, Guru Tamu, Prakerin, UKK, dan penyerapan alumni untuk kerja).</li>
+                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan keaktifan ekstrakurikuler.</li>
+                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan bimbingan kejuruan.</li>
+                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan Sarpras.</li>
+                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan kerjasama pihak sekolah dengan orang tua.</li>
+                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Melakukan pelatihan guru untuk meningkatkan profesionalisme.</li>
                             <li><i class="bi bi-check2-circle me-2 text-warning"></i>Menghubungkan pelajaran dengan kehidupan nyata.</li>
-                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan tingkat kepuasan Warga sekolah</li>
-
+                            <li><i class="bi bi-check2-circle me-2 text-warning"></i>Meningkatkan tingkat kepuasan warga sekolah.</li>
                         </ul>
                     </div>
                 </div>
@@ -387,20 +389,17 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
         </div>
     </section>
 
-    <!-- SECTION TENTANG SISTEM SIABSEN -->
-
     <!-- FOOTER -->
     <footer class="footer-custom pt-5 pb-4">
         <div class="container">
             <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
-                <div class="col-lg-5">
+                <div class="col-lg-6">
                     <h4 class="fw-bold text-white mb-3">Info Kontak</h4>
                     <p class="small opacity-75 mb-0">
-                        <i class="bi bi-geo-alt-fill text-warning me-2"></i>Jl. Laniang BTP Blok AA No.9. Makassar 90241. Makassar, Sulawesi-Selatan, Indonesia.
+                        <i class="bi bi-geo-alt-fill text-warning me-2"></i>Jl. Laniang BTP Blok AA No.9, Makassar 90241, Sulawesi Selatan, Indonesia.
                     </p>
-                    
                 </div>
-                <div class="col-6 col-lg-3">
+                <div class="col-lg-6">
                     <h6 class="fw-bold text-white mb-3">Program Keahlian</h6>
                     <ul class="list-unstyled small opacity-75 d-flex flex-column gap-2">
                         <li>Teknik Komputer & Jaringan</li>

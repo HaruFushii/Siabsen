@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siabsen Admin - Kartu Siswa (KTM)</title>
+
+    <!-- CSS utama proyek & ikon -->
+    <link rel="stylesheet" href="../assets/css/style.css?v=25">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Font modern agar tulisan kartu mirip desain Canva -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Library generator QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        /* Grid kartu di layar */
+        .ktm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 24px;
+            margin-top: 18px;
+        }
+
+        /* === BENTUK KARTU KTM (RASIO STANDAR CR80: 85.6mm x 54mm) === */
+        .ktm-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            aspect-ratio: 85.6 / 54;
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #dbeafe;
+            box-shadow: 0 10px 26px rgba(30, 58, 138, 0.10);
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* Layer dekorasi SVG (pita diagonal biru & titik 3x4) di belakang konten */
+        .ktm-decor {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Label SIABSEN di pojok kanan atas */
+        .ktm-brand-corner {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            z-index: 2;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: #2f4f6f;
+        }
+
+        /* Layer konten utama di atas dekorasi */
+        .ktm-inner {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            padding: 16px 20px 18px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        /* === BAGIAN HEADER (LOGO + NAMA SEKOLAH) === */
+        .ktm-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-right: 78px; /* ruang aman agar tidak menabrak tulisan SIABSEN */
+        }
+        .ktm-logo-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(37, 46, 125, 0.16);
+            overflow: hidden;
+        }
+        .ktm-logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Tampilan logo cadangan jika file gambar logo belum dimasukkan */
+        .ktm-logo-fallback {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 42%, #2b327a 44%);
+            border: 2px solid #2b327a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2b327a;
+            font-size: 16px;
+        }
+        .ktm-school-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #3a82a6;
+            line-height: 1.15;
+        }
+        .ktm-school-sub {
+            margin: 2px 0 0;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            color: #262b6d;
+        }
+
+        /* === BAGIAN TENGAH: KIRI KOTAK QR (PENGGANTI AWAN GUNUNG), KANAN BIODATA === */
+        .ktm-body {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 126px 1fr;
+            gap: 18px;
+            align-items: center;
+            padding-left: 8px;
+            padding-bottom: 6px;
+        }
+
+        /* Bingkai QR Code yang dipercantik dengan sudut scanner + quiet zone putih */
+        .ktm-qr-card {
+            position: relative;
+            background: linear-gradient(145deg, #f0f9ff 0%, #ffffff 100%);
+            border: 1.5px solid #bae6fd;
+            border-radius: 12px;
+            padding: 9px 9px 7px;
+            box-shadow: 0 6px 16px rgba(58, 130, 166, 0.14);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* Siku aksen scanner di sudut kotak QR */
+        .ktm-qr-frame {
+            position: relative;
+            background: #ffffff; /* Wajib putih polos agar webcam cepat baca */
+            padding: 6px;
+            border-radius: 8px;
+        }
+        .ktm-qr-frame::before,
+        .ktm-qr-frame::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: #3a82a6;
+            border-style: solid;
+            pointer-events: none;
+        }
+        .ktm-qr-frame::before {
+            top: 0; left: 0;
+            border-width: 2.5px 0 0 2.5px;
+            border-top-left-radius: 5px;
+        }
+        .ktm-qr-frame::after {
+            bottom: 0; right: 0;
+            border-width: 0 2.5px 2.5px 0;
+            border-bottom-right-radius: 5px;
+        }
+        .ktm-qr-box {
+            width: 92px;
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ktm-qr-box img,
+        .ktm-qr-box canvas {
+            width: 92px !important;
+            height: 92px !important;
+            display: block;
+            image-rendering: pixelated;
+        }
+        .ktm-qr-badge {
+            margin-top: 5px;
+            background: #262b6d;
+            color: #ffffff;
+            font-size: 7.5px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Biodata siswa di sisi kanan (titik dua sejajar rapi) */
+        .ktm-bio {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-right: 12px;
+        }
+        .ktm-row {
+            display: grid;
+            grid-template-columns: 58px 10px 1fr;
+            align-items: baseline;
+            font-size: 12px;
+            line-height: 1.3;
+            color: #262b6d;
+        }
+        .ktm-label {
+            font-weight: 500;
+            color: #475569;
+        }
+        .ktm-colon {
+            font-weight: 600;
+            color: #3a82a6;
+        }
+        .ktm-val {
+            font-weight: 600;
+            color: #1e245c;
+            word-break: break-word;
+        }
+        .ktm-val.is-name {
+            font-weight: 700;
+            font-size: 13px;
+            color: #171c4a;
+        }
+        .ktm-val.is-nis {
+            font-family: 'Courier New', monospace;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #2b6cb0;
+        }
+
+        /* === ATURAN CETAK A4 (8 KARTU UKURAN KTM ASLI PER HALAMAN) === */
+        @media print {
+            @page { size: A4 portrait; margin: 10mm; }
+            body { background: #ffffff !important; }
+            .sidebar, .topbar, .no-print { display: none !important; }
+            .main-content, .content-area, .content-card {
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                background: transparent !important;
+            }
+            .ktm-grid {
+                grid-template-columns: repeat(2, 85.6mm) !important;
+                gap: 6mm 8mm !important;
+                justify-content: center !important;
+                margin-top: 0 !important;
+            }
+            .ktm-card {
+                width: 85.6mm !important;
+                height: 54mm !important;
+                max-width: none !important;
+                border-radius: 3mm !important;
+                border: 0.35mm dashed #94a3b8 !important; /* garis bantu potong */
+                box-shadow: none !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .ktm-brand-corner { top: 2.8mm; right: 3.5mm; font-size: 8.5pt; }
+            .ktm-inner { padding: 3.2mm 4mm 3.5mm 4.5mm; }
+            .ktm-header { gap: 2.5mm; padding-right: 16mm; }
+            .ktm-logo-wrap { width: 10.5mm; height: 10.5mm; }
+            .ktm-school-title { font-size: 9.5pt; }
+            .ktm-school-sub { font-size: 6pt; }
+            .ktm-body {
+                grid-template-columns: 27mm 1fr;
+                gap: 3.5mm;
+                padding-left: 1.5mm;
+                padding-bottom: 1mm;
+            }
+            .ktm-qr-card { padding: 1.8mm 1.8mm 1.4mm; border-radius: 2.5mm; }
+            .ktm-qr-frame { padding: 1.2mm; }
+            .ktm-qr-box,
+            .ktm-qr-box img,
+            .ktm-qr-box canvas {
+                width: 21mm !important;
+                height: 21mm !important;
+            }
+            .ktm-qr-badge { font-size: 5pt; padding: 0.5mm 2mm; margin-top: 1mm; }
+            .ktm-bio { gap: 1.4mm; padding-right: 2mm; }
+            .ktm-row { grid-template-columns: 12.5mm 2.5mm 1fr; font-size: 7.5pt; }
+            .ktm-val.is-name { font-size: 8pt; }
+        }
+    </style>
+</head>
+<body class="admin-page">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Admin</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="data_guru.html"><i class="fa-solid fa-chalkboard-user"></i> Data Guru</a></li>
+            <li><a href="data_siswa.html"><i class="fa-solid fa-user-graduate"></i> Data Siswa</a></li>
+            <li><a href="kartu_siswa.html" class="active"><i class="fa-solid fa-id-card"></i> Kartu Siswa (KTM)</a></li>
+            <li><a href="data_sekolah.html"><i class="fa-solid fa-school"></i> Data Sekolah</a></li>
+            <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="topbar-right"><div class="profile-avatar">A</div></div>
+        </header>
+
+        <div class="content-area">
+            <div class="content-card">
+                <div class="page-header no-print">
+                    <div class="page-header-top">
+                        <h2 class="page-title">Cetak Kartu Siswa (KTM QR)</h2>
+                        <button type="button" class="btn-submit" onclick="window.print()">
+                            <i class="fa-solid fa-print"></i> Cetak A4
+                        </button>
+                    </div>
+                    <div class="filter-group">
+                        <select id="filterKelas">
+                            <option value="ALL">Semua Kelas</option>
+                            <option value="X OTOMOTIF">X OTOMOTIF</option>
+                            <option value="XI TSM">XI TSM</option>
+                            <option value="XI TKR">XI TKR</option>
+                            <option value="XII TSM">XII TSM</option>
+                            <option value="XII TKR">XII TKR</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- WADAH KARTU -->
+                <div class="ktm-grid" id="ktmGrid"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../assets/js/data_siswa_siabsen.js"></script>
+    <script src="../assets/js/main.js?v=30"></script>
+
+    <script>
+        const grid = document.getElementById("ktmGrid");
+        const filterKelas = document.getElementById("filterKelas");
+
+        // Helper mengubah huruf besar semua ("A.TEGAR MARALA") jadi rapi ("A. Tegar Marala")
+        function formatNamaRapi(teks) {
+            return String(teks || "")
+                .toLowerCase()
+                .replace(/\./g, ". ")
+                .replace(/\s+/g, " ")
+                .trim()
+                .replace(/\b\w/g, function (huruf) { return huruf.toUpperCase(); });
+        }
+
+        function tampilkanKartu() {
+            const kelasDipilih = filterKelas.value;
+            const daftarSiswa = (window.SIABSEN_STUDENTS || []).filter(function (s) {
+                return kelasDipilih === "ALL" || s.kelas === kelasDipilih;
+            });
+
+            grid.innerHTML = "";
+
+            daftarSiswa.forEach(function (s) {
+                const idKotakQR = "qr-" + s.nis;
+
+                const cardHTML = `
+                    <div class="ktm-card">
+                        <!-- DEKORASI SUDUT BIRU DIAGONAL & TITIK 3x4 (SESUAI DESAIN) -->
+                        <svg class="ktm-decor" viewBox="0 0 856 540" preserveAspectRatio="none">
+                            <!-- Sudut Kanan Atas -->
+                            <polygon points="610,0 856,0 856,165" fill="#d4ebf9" />
+                            <polygon points="735,0 856,0 856,95" fill="#8bc9eb" opacity="0.6" />
+                            <polygon points="710,50 856,142 856,166" fill="#4f93c7" />
+
+                            <!-- Sudut Kiri Bawah -->
+                            <polygon points="0,375 245,540 0,540" fill="#d4ebf9" />
+                            <polygon points="0,425 170,540 0,540" fill="#8bc9eb" opacity="0.55" />
+                            <polygon points="0,375 155,478 0,400" fill="#4f93c7" />
+
+                            <!-- Aksen Titik 3x4 Pojok Kanan Bawah -->
+                            <g fill="#2e368f">
+                                <circle cx="776" cy="462" r="5.5"/><circle cx="796" cy="462" r="5.5"/><circle cx="816" cy="462" r="5.5"/><circle cx="836" cy="462" r="5.5"/>
+                                <circle cx="776" cy="482" r="5.5"/><circle cx="796" cy="482" r="5.5"/><circle cx="816" cy="482" r="5.5"/><circle cx="836" cy="482" r="5.5"/>
+                                <circle cx="776" cy="502" r="5.5"/><circle cx="796" cy="502" r="5.5"/><circle cx="816" cy="502" r="5.5"/><circle cx="836" cy="502" r="5.5"/>
+                            </g>
+                        </svg>
+
+                        <div class="ktm-brand-corner">SIABSEN</div>
+
+                        <div class="ktm-inner">
+                            <!-- HEADER LOGO & JUDUL -->
+                            <div class="ktm-header">
+                                <div class="ktm-logo-wrap">
+                                    <!-- Logo SMK Laniang dari folder assets/images/ -->
+                                    <img src="../assets/images/Logo_SMK_Laniang.jpeg" alt="Logo SMK Laniang"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="ktm-logo-fallback" style="display:none;">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="ktm-school-title">SMK LANIANG MAKASSAR</h4>
+                                    <p class="ktm-school-sub">KARTU PELAJAR ABSENSI DIGITAL</p>
+                                </div>
+                            </div>
+
+                            <!-- BODY: KIRI QR CODE, KANAN BIODATA -->
+                            <div class="ktm-body">
+                                <div class="ktm-qr-card">
+                                    <div class="ktm-qr-frame">
+                                        <div class="ktm-qr-box" id="${idKotakQR}"></div>
+                                    </div>
+                                    <span class="ktm-qr-badge">
+                                        <i class="fa-solid fa-qrcode"></i> SCAN ABSEN
+                                    </span>
+                                </div>
+
+                                <div class="ktm-bio">
+                                    <div class="ktm-row">
+                                        <span class="ktm-label">Nama</span>
+                                        <span class="ktm-colon">:</span>
+                                        <span class="ktm-val is-name">${formatNamaRapi(s.nama)}</span>
+                                    </div>
+                                    <div class="ktm-row">
+                                        <span class="ktm-label">NIS</span>
+                                        <span class="ktm-colon">:</span>
+                                        <span class="ktm-val is-nis">${s.nis}</span>
+                                    </div>
+                                    <div class="ktm-row">
+                                        <span class="ktm-label">Kelas</span>
+                                        <span class="ktm-colon">:</span>
+                                        <span class="ktm-val">${s.kelas}</span>
+                                    </div>
+                                    <div class="ktm-row">
+                                        <span class="ktm-label">Jurusan</span>
+                                        <span class="ktm-colon">:</span>
+                                        <span class="ktm-val">${s.jurusan}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                grid.insertAdjacentHTML("beforeend", cardHTML);
+
+                // Generate QR Code asli berisi NIS siswa
+                new QRCode(document.getElementById(idKotakQR), {
+                    text: s.nis,
+                    width: 140,
+                    height: 140,
+                    colorDark: "#171c4a",   /* Biru navy gelap agar serasi tema & tetap tajam di webcam */
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            });
+        }
+
+        filterKelas.addEventListener("change", tampilkanKartu);
+        tampilkanKartu();
+    </script>
+</body>
+</html>

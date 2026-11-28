@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siabsen Guru - Dashboard</title>
+    <title>Siabsen Wali Kelas - Dashboard</title>
     <link rel="stylesheet" href="../assets/css/style.css?v=24">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -11,9 +11,10 @@
 <body>
     <!-- SIDEBAR (Tampil di Desktop) -->
     <aside class="sidebar" id="sidebar">
-        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Guru</div>
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Walas</div>
         <ul class="nav-links">
             <li><a href="index.html" class="active"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="scan_barcode.html"><i class="fa-solid fa-qrcode"></i> Scan Barcode</a></li>
             <li><a href="absen_kedatangan.html"><i class="fa-solid fa-user-check"></i> Absen Kedatangan</a></li>
             <li><a href="absen_mapel.html"><i class="fa-solid fa-list-check"></i> Absen Mapel</a></li>
             <li><a href="rekap_kedatangan.html"><i class="fa-solid fa-chart-line"></i> Rekap Kedatangan</a></li>
@@ -27,7 +28,7 @@
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
             <div class="topbar-right">
-                <div class="profile-avatar" style="background-color: #f59e0b;">G</div>
+                <div class="profile-avatar" style="background-color: #f59e0b;">W</div>
             </div>
         </header>
 
@@ -35,9 +36,9 @@
         <section class="mobile-only mobile-hero" style="padding-bottom: 20px; margin-bottom: 0;">
             <div class="mobile-hero-top" style="margin-bottom: 0;">
                 <div class="mobile-user-info">
-                    <div class="mobile-avatar" style="background-color: #f59e0b;">G</div>
+                    <div class="mobile-avatar" style="background-color: #f59e0b;">W</div>
                     <div>
-                        <h2 class="mobile-greeting">Halo, Guru</h2>
+                        <h2 class="mobile-greeting">Halo, Wali Kelas</h2>
                     </div>
                 </div>
                 <a href="rekap_kedatangan.html" class="mobile-notif-btn" aria-label="Notifikasi">
@@ -47,12 +48,8 @@
             </div>
         </section>
 
-        <!-- MENU UTAMA - Pindahan dari Navbar/Sidebar (Khusus Mobile) -->
+        <!-- MENU UTAMA (Khusus Mobile) -->
         <section class="mobile-only mobile-section" style="padding-top: 18px;">
-            </section>
-
-        <!-- MENU UTAMA - Pindahan dari Navbar/Sidebar (Khusus Mobile) -->
-        <section class="mobile-only mobile-section">
             <div class="mobile-section-header">
                 <h3>Menu Utama</h3>
             </div>
@@ -93,7 +90,7 @@
                     <a href="rekap_kedatangan.html" class="see-all-link">Lihat Semua</a>
                 </div>
 
-                <!-- Baris Statistik (Di Desktop: Grid, Di Mobile: Kartu Geser seperti Kategori Kelas) -->
+                <!-- Baris Statistik -->
                 <div class="stats-group">
                     <div class="stat-row cols-3">
                         <div class="stat-card">
@@ -118,7 +115,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="stat-row cols-2">
                         <div class="stat-card">
                             <div class="stat-icon hadir"><i class="fa-solid fa-check-double"></i></div>
@@ -131,7 +128,7 @@
                             <div class="stat-icon telat"><i class="fa-regular fa-clock"></i></div>
                             <div class="stat-details">
                                 <span class="stat-title">Siswa Terlambat</span>
-                                <span class="stat-value">4 Orang</span>
+                                <span class="stat-value" id="statTerlambat">4 Orang</span>
                             </div>
                         </div>
                     </div>
@@ -142,7 +139,7 @@
                     <h3>Aktivitas Kehadiran</h3>
                 </div>
 
-                <!-- Baris Chart Kehadiran (Dengan Filter Kelas) -->
+                <!-- Baris Chart Kehadiran (ID & struktur dipertahankan untuk main.js) -->
                 <div class="chart-container">
                     <div class="chart-header">
                         <h3 class="chart-title">GRAFIK KEHADIRAN</h3>
@@ -159,13 +156,13 @@
         </div>
 
         <!-- BOTTOM NAVIGATION BAR (Khusus Mobile) -->
-        
         <nav class="mobile-only mobile-bottom-nav">
             <a href="index.html" class="bnav-item active" aria-label="Home" title="Home">
                 <i class="fa-solid fa-house"></i>
                 <span class="bnav-dot"></span>
             </a>
-            <a href="absen_kedatangan.html" class="bnav-center-btn" aria-label="Scan" title="Scan">
+            <!-- Tombol tengah diarahkan ke halaman Scan Barcode Wali Kelas -->
+            <a href="scan_barcode.html" class="bnav-center-btn" aria-label="Scan QR" title="Scan Barcode">
                 <i class="fa-solid fa-qrcode"></i>
             </a>
             <a href="#" class="bnav-item" aria-label="Setting" title="Setting">
@@ -173,6 +170,21 @@
             </a>
         </nav>
     </main>
+
     <script src="../assets/js/main.js?v=14"></script>
+    <script>
+        // Sinkronisasi angka Siswa Terlambat dari hasil scan hari ini (jika ada)
+        (function () {
+            const todayKey = new Date().toISOString().slice(0, 10);
+            try {
+                const riwayat = JSON.parse(localStorage.getItem("siabsen_scan_" + todayKey)) || [];
+                const dataMasuk = riwayat.filter(function (item) { return item.sesi === "masuk"; });
+                if (dataMasuk.length > 0) {
+                    const terlambat = dataMasuk.filter(function (item) { return item.status === "Terlambat"; }).length;
+                    document.getElementById("statTerlambat").textContent = terlambat + " Orang";
+                }
+            } catch (e) {}
+        })();
+    </script>
 </body>
 </html>

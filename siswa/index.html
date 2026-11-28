@@ -15,6 +15,7 @@
         <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen</div>
         <ul class="nav-links">
             <li><a href="index.html" class="active"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li><a href="kartu_saya.html"><i class="fa-solid fa-qrcode"></i> Kartu QR Saya</a></li>
             <li><a href="kedatangan.html"><i class="fa-solid fa-arrow-right-to-bracket"></i> Rekap Absen Kedatangan</a></li>
             <li><a href="mapel.html"><i class="fa-solid fa-book"></i> Rekap Absen Mapel</a></li>
             <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
@@ -26,7 +27,7 @@
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
             <div class="topbar-right">
-                <div class="profile-avatar">S</div>
+                <div class="profile-avatar" id="desktopAvatar">S</div>
             </div>
         </header>
 
@@ -34,9 +35,9 @@
         <section class="mobile-only mobile-hero" style="padding-bottom: 20px; margin-bottom: 0;">
             <div class="mobile-hero-top" style="margin-bottom: 0;">
                 <div class="mobile-user-info">
-                    <div class="mobile-avatar" style="background-color: #3b82f6;">S</div>
+                    <div class="mobile-avatar" id="mobileAvatar" style="background-color: #3b82f6;">S</div>
                     <div>
-                        <h2 class="mobile-greeting">Halo, Siswa</h2>
+                        <h2 class="mobile-greeting" id="mobileGreeting">Halo, Siswa</h2>
                     </div>
                 </div>
                 <a href="kedatangan.html" class="mobile-notif-btn" aria-label="Notifikasi">
@@ -150,13 +151,14 @@
             </div>
         </div>
 
-        <!-- BOTTOM NAVIGATION BAR (Khusus Mobile: Home, Scan, Setting) -->
+        <!-- BOTTOM NAVIGATION BAR (Khusus Mobile: Home, Kartu QR, Setting) -->
         <nav class="mobile-only mobile-bottom-nav">
             <a href="index.html" class="bnav-item active" aria-label="Home" title="Home">
                 <i class="fa-solid fa-house"></i>
                 <span class="bnav-dot"></span>
             </a>
-            <a href="kedatangan.html" class="bnav-center-btn" aria-label="Scan" title="Scan">
+            <!-- Tombol tengah diarahkan ke halaman Kartu QR pribadi siswa -->
+            <a href="kartu_saya.html" class="bnav-center-btn" aria-label="Kartu QR Saya" title="Kartu QR Saya">
                 <i class="fa-solid fa-qrcode"></i>
             </a>
             <a href="#" class="bnav-item" aria-label="Setting" title="Setting">
@@ -165,6 +167,31 @@
         </nav>
     </main>
 
+    <script src="../assets/js/data_siswa_siabsen.js"></script>
     <script src="../assets/js/main.js?v=15"></script>
+
+    <!-- Sinkronisasi nama & avatar sesuai siswa aktif yang dipilih di kartu_saya.html -->
+    <script>
+        (function () {
+            try {
+                const nisAktif = localStorage.getItem("siabsen_active_nis");
+                const byNis = window.SIABSEN_BY_NIS || {};
+                const siswa = nisAktif ? byNis[nisAktif] : null;
+                if (!siswa) return;
+
+                const namaRapi = String(siswa.nama || "")
+                    .toLowerCase()
+                    .replace(/\./g, ". ")
+                    .replace(/\s+/g, " ")
+                    .trim()
+                    .replace(/\b\w/g, function (h) { return h.toUpperCase(); });
+
+                const inisial = namaRapi.charAt(0).toUpperCase() || "S";
+                document.getElementById("mobileGreeting").textContent = "Halo, " + namaRapi;
+                document.getElementById("mobileAvatar").textContent = inisial;
+                document.getElementById("desktopAvatar").textContent = inisial;
+            } catch (e) {}
+        })();
+    </script>
 </body>
 </html>

@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siabsen Admin - Data Guru</title>
-    <link rel="stylesheet" href="../assets/css/style.css?v=26">
+    <link rel="stylesheet" href="../assets/css/style.css?v=43">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="admin-page">
-    <!-- SIDEBAR (Desktop) -->
+<body class="admin-page" data-portal="admin" style="visibility:hidden;">
     <aside class="sidebar" id="sidebar">
         <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Admin</div>
         <ul class="nav-links">
@@ -17,75 +16,46 @@
             <li><a href="data_siswa.html"><i class="fa-solid fa-user-graduate"></i> Data Siswa</a></li>
             <li><a href="kartu_siswa.html"><i class="fa-solid fa-id-card"></i> Kartu Siswa (KTM)</a></li>
             <li><a href="data_sekolah.html"><i class="fa-solid fa-school"></i> Data Sekolah</a></li>
-            <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            <li><a href="../ganti_password.php"><i class="fa-solid fa-key"></i> Ganti Password</a></li>
+            <li class="logout-item"><a href="../logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
         </ul>
     </aside>
 
     <main class="main-content" id="mainContent">
-        <!-- TOPBAR (Desktop) -->
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
             <div class="topbar-right">
-                <button type="button" class="btn-outline" id="btnResetDemo" title="Kembalikan data awal">
-                    <i class="fa-solid fa-rotate-left"></i> Reset Data
-                </button>
-                <div class="profile-avatar">A</div>
+                <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;" data-user-name></span>
+                <div class="profile-avatar" data-user-initials>A</div>
             </div>
         </header>
 
-        <!-- HEADER COMPACT (Mobile) -->
         <section class="mobile-only mobile-hero" style="padding-bottom: 20px; margin-bottom: 0;">
             <div class="mobile-hero-top" style="margin-bottom: 0;">
                 <div class="mobile-user-info">
-                    <div class="mobile-avatar">A</div>
-                    <div>
-                        <h2 class="mobile-greeting">Data Guru</h2>
-                    </div>
+                    <div class="mobile-avatar" data-user-initials>A</div>
+                    <div><h2 class="mobile-greeting">Data Guru</h2></div>
                 </div>
-                <button type="button" class="mobile-notif-btn" id="mobileResetBtn" aria-label="Reset Data" title="Reset Data">
-                    <i class="fa-solid fa-rotate-left"></i>
-                </button>
             </div>
         </section>
 
-        <!-- MENU UTAMA (Mobile) -->
         <section class="mobile-only mobile-section" style="padding-top: 18px;">
-            <div class="mobile-section-header">
-                <h3>Menu Utama</h3>
-            </div>
+            <div class="mobile-section-header"><h3>Menu Utama</h3></div>
             <div class="mobile-menu-grid" style="grid-template-columns: repeat(5, 1fr); gap: 8px;">
-                <a href="index.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-border-all"></i></div>
-                    <span>Dashboard</span>
-                </a>
-                <a href="data_guru.html" class="menu-tile active" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-                    <span>Data Guru</span>
-                </a>
-                <a href="data_siswa.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-user-graduate"></i></div>
-                    <span>Data Siswa</span>
-                </a>
-                <a href="data_sekolah.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-school"></i></div>
-                    <span>Sekolah</span>
-                </a>
-                <a href="../index.php" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-                    <span>Keluar</span>
-                </a>
+                <a href="index.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-border-all"></i></div><span>Dashboard</span></a>
+                <a href="data_guru.html" class="menu-tile active" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-chalkboard-user"></i></div><span>Data Guru</span></a>
+                <a href="data_siswa.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-user-graduate"></i></div><span>Data Siswa</span></a>
+                <a href="data_sekolah.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-school"></i></div><span>Sekolah</span></a>
+                <a href="../logout.php" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-right-from-bracket"></i></div><span>Keluar</span></a>
             </div>
         </section>
 
-        <!-- AREA KONTEN UTAMA -->
         <div class="content-area">
             <div class="content-card">
                 <div class="page-header">
                     <div class="page-header-top">
-                        <h2 class="page-title">Manajemen Data & Role Guru</h2>
-                        <button type="button" class="btn-submit" id="btnAddGuru">
-                            <i class="fa-solid fa-plus"></i> Tambah Guru
-                        </button>
+                        <h2 class="page-title">Manajemen Data &amp; Role Guru</h2>
+                        <button type="button" class="btn-submit" id="btnAddGuru"><i class="fa-solid fa-plus"></i> Tambah Guru</button>
                     </div>
                     <div class="filter-group">
                         <input type="text" id="guruSearchInput" placeholder="Cari nama guru atau NIP...">
@@ -107,7 +77,8 @@
                                 <th>L/P</th>
                                 <th>Role</th>
                                 <th>Kelas Wali</th>
-                                <th>Kelas & Mapel Diajar</th>
+                                <th>Kelas &amp; Mapel Diajar</th>
+                                <th>Akun Login</th>
                                 <th style="width: 110px; text-align: center;">Aksi</th>
                             </tr>
                         </thead>
@@ -117,20 +88,11 @@
             </div>
         </div>
 
-        <!-- BOTTOM NAVIGATION BAR (Mobile) -->
         <nav class="mobile-only mobile-bottom-nav">
-            <a href="index.html" class="bnav-item" aria-label="Home" title="Home">
-                <i class="fa-solid fa-house"></i>
-            </a>
-            <a href="data_guru.html" class="bnav-center-btn" aria-label="Data Guru" title="Data Guru">
-                <i class="fa-solid fa-chalkboard-user"></i>
-            </a>
-            <a href="data_siswa.html" class="bnav-item" aria-label="Data Siswa" title="Data Siswa">
-                <i class="fa-solid fa-user-graduate"></i>
-            </a>
-            <a href="data_sekolah.html" class="bnav-item" aria-label="Data Sekolah" title="Data Sekolah">
-                <i class="fa-solid fa-school"></i>
-            </a>
+            <a href="index.html" class="bnav-item" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+            <a href="data_guru.html" class="bnav-center-btn" aria-label="Data Guru"><i class="fa-solid fa-chalkboard-user"></i></a>
+            <a href="data_siswa.html" class="bnav-item" aria-label="Data Siswa"><i class="fa-solid fa-user-graduate"></i></a>
+            <a href="data_sekolah.html" class="bnav-item" aria-label="Data Sekolah"><i class="fa-solid fa-school"></i></a>
         </nav>
     </main>
 
@@ -147,11 +109,11 @@
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="guruNip">NIP</label>
-                            <input type="text" id="guruNip" class="form-control" maxlength="30" placeholder="198704122015031002 (boleh kosong)">
+                            <input type="text" id="guruNip" class="form-control" maxlength="30" placeholder="Contoh: 198704122015031002">
                         </div>
                         <div class="form-group">
-                            <label for="guruNama">Nama Lengkap & Gelar</label>
-                            <input type="text" id="guruNama" class="form-control" maxlength="100" placeholder="Budi Santoso, S.Pd" required>
+                            <label for="guruNama">Nama Lengkap &amp; Gelar</label>
+                            <input type="text" id="guruNama" class="form-control" maxlength="100" placeholder="Nama lengkap guru" required>
                         </div>
                         <div class="form-group">
                             <label for="guruGender">Jenis Kelamin</label>
@@ -163,45 +125,52 @@
                         <div class="form-group full">
                             <label>Role Guru (Centang sesuai role yang dimiliki)</label>
                             <div class="role-checkbox-group" id="guruRoleCheckboxes">
-                                <label class="role-checkbox-card">
-                                    <input type="checkbox" name="guruRoleCheck" value="guru_walas">
-                                    <span class="role-cb-title">Wali Kelas</span>
-                                </label>
-                                <label class="role-checkbox-card">
-                                    <input type="checkbox" name="guruRoleCheck" value="guru_bk">
-                                    <span class="role-cb-title">BK</span>
-                                </label>
-                                <label class="role-checkbox-card">
-                                    <input type="checkbox" name="guruRoleCheck" value="guru_mapel">
-                                    <span class="role-cb-title">Mata Pelajaran</span>
-                                </label>
+                                <label class="role-checkbox-card"><input type="checkbox" name="guruRoleCheck" value="guru_walas"><span class="role-cb-title">Wali Kelas</span></label>
+                                <label class="role-checkbox-card"><input type="checkbox" name="guruRoleCheck" value="guru_bk"><span class="role-cb-title">BK</span></label>
+                                <label class="role-checkbox-card"><input type="checkbox" name="guruRoleCheck" value="guru_mapel"><span class="role-cb-title">Mata Pelajaran</span></label>
                             </div>
                         </div>
                     </div>
 
                     <div class="role-dynamic-box">
-                        <div class="role-dynamic-title">
-                            <i class="fa-solid fa-key"></i> Penugasan & Hak Akses
-                        </div>
-
+                        <div class="role-dynamic-title"><i class="fa-solid fa-key"></i> Penugasan &amp; Hak Akses</div>
                         <div class="form-group" id="walasKelasGroup">
                             <label for="guruWalasKelas">Kelas Anak Wali</label>
                             <select id="guruWalasKelas" class="form-control"></select>
                         </div>
-
                         <div class="form-group" id="mengajarGroup">
-                            <label>Kelas & Mata Pelajaran yang Diajar</label>
+                            <label>Kelas &amp; Mata Pelajaran yang Diajar</label>
                             <div class="assign-row">
                                 <select id="assignKelasSelect" class="form-control"></select>
                                 <select id="assignMapelSelect" class="form-control"></select>
-                                <button type="button" class="btn-submit" id="btnAddAssignment">
-                                    <i class="fa-solid fa-plus"></i> Tambah
-                                </button>
+                                <button type="button" class="btn-submit" id="btnAddAssignment"><i class="fa-solid fa-plus"></i> Tambah</button>
                             </div>
                             <div class="chip-list" id="assignmentChipList" style="margin-top: 6px;"></div>
                         </div>
-
                         <div class="permission-preview" id="guruPermPreview"></div>
+
+                        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-color);">
+                            <div class="role-dynamic-title" style="margin-bottom: 8px;"><i class="fa-solid fa-user-lock"></i> Akun Login Guru (Username = NIP)</div>
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label class="role-checkbox-card" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer;">
+                                    <input type="checkbox" id="guruHasAccount">
+                                    <span class="role-cb-title">Buatkan / Aktifkan Akun Login Guru (Username: <code>NIP</code>)</span>
+                                </label>
+                            </div>
+                            <div class="form-grid" id="guruAccountFields">
+                                <div class="form-group">
+                                    <label for="guruUsernamePreview">Username Login</label>
+                                    <input type="text" id="guruUsernamePreview" class="form-control" readonly placeholder="Otomatis sesuai NIP">
+                                </div>
+                                <div class="form-group">
+                                    <label for="guruPassword">Password Akun Awal / Reset</label>
+                                    <input type="password" id="guruPassword" class="form-control" autocomplete="new-password" placeholder="Masukkan password awal guru">
+                                </div>
+                            </div>
+                            <p style="font-size: 11.5px; color: var(--text-muted); margin: 6px 0 0;">
+                                Guru wajib mengganti password bawaan Admin saat login sebelum dapat mengakses fitur absensi.
+                            </p>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -212,16 +181,13 @@
         </div>
     </div>
 
-    <!-- MODAL KONFIRMASI HAPUS -->
     <div class="modal-overlay" id="confirmModal">
         <div class="modal-box modal-sm">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-triangle-exclamation"></i> Konfirmasi Hapus</h3>
                 <button type="button" class="modal-close" data-close-modal="confirmModal"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="modal-body">
-                <p id="confirmMessage" style="font-size: 14px; color: var(--text-muted); line-height: 1.5;"></p>
-            </div>
+            <div class="modal-body"><p id="confirmMessage" style="font-size: 14px; color: var(--text-muted); line-height: 1.5;"></p></div>
             <div class="modal-footer">
                 <button type="button" class="btn-outline" data-close-modal="confirmModal">Batal</button>
                 <button type="button" class="btn-danger" id="btnConfirmDelete"><i class="fa-solid fa-trash"></i> Hapus</button>
@@ -230,6 +196,6 @@
     </div>
 
     <div class="toast-container" id="toastContainer"></div>
-    <script src="../assets/js/main.js?v=30"></script>
+    <script src="../assets/js/main.js?v=43"></script>
 </body>
 </html>

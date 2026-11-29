@@ -3,26 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siabsen Guru - Input Absen Kedatangan</title>
-    <link rel="stylesheet" href="../assets/css/style.css?v=24">
+    <title>Siabsen Guru BK - Input Absen Kedatangan</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=43">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
+<body data-portal="guru_bk" data-require-password-changed="1" data-page="guru-harian-input" style="visibility:hidden;">
     <aside class="sidebar" id="sidebar">
-        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Guru</div>
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen BK</div>
         <ul class="nav-links">
             <li><a href="index.html"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
             <li><a href="scan_barcode.html"><i class="fa-solid fa-qrcode"></i> Scan Barcode</a></li>
             <li><a href="absen_kedatangan.html" class="active"><i class="fa-solid fa-user-check"></i> Absen Kedatangan</a></li>
             <li><a href="rekap_kedatangan.html"><i class="fa-solid fa-chart-line"></i> Rekap Kedatangan</a></li>
-            <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            <li><a href="../ganti_password.php"><i class="fa-solid fa-key"></i> Ganti Password</a></li>
+            <li class="logout-item"><a href="../logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
         </ul>
     </aside>
 
     <main class="main-content" id="mainContent">
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
-            <div class="topbar-right"><div class="profile-avatar" style="background-color: #f59e0b;">G</div></div>
+            <div class="topbar-right">
+                <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;" data-user-name></span>
+                <div class="profile-avatar" style="background-color: #f59e0b;" data-user-initials>G</div>
+            </div>
         </header>
 
         <div class="content-area">
@@ -30,29 +34,24 @@
                 <div class="page-header">
                     <h2 class="page-title">Input Absen Kedatangan</h2>
                     <div class="filter-group">
-                        
-                        <!-- KOMPONEN FILTER TANGGAL, BULAN, & TAHUN -->
                         <div class="unified-picker" id="unifiedDatePicker">
                             <button type="button" class="unified-input-btn" id="datePickerBtn">
-                                <span id="datePickerLabel">14 November 2026</span>
+                                <span id="datePickerLabel"></span>
                                 <i class="fa-solid fa-calendar"></i>
                             </button>
                             <div class="unified-dropdown unified-date-dropdown" id="datePickerDropdown">
                                 <div class="picker-header-nav">
                                     <button type="button" class="nav-arrow" id="datePickerPrev"><i class="fa-solid fa-chevron-left"></i></button>
-                                    <button type="button" class="nav-title-btn" id="datePickerTitle">November 2026</button>
+                                    <button type="button" class="nav-title-btn" id="datePickerTitle"></button>
                                     <button type="button" class="nav-arrow" id="datePickerNext"><i class="fa-solid fa-chevron-right"></i></button>
                                 </div>
                                 <div id="datePickerBody"></div>
                             </div>
-                            <input type="hidden" id="input-tanggal" value="2026-11-14">
+                            <input type="hidden" id="input-tanggal" value="">
                         </div>
 
-                        <select>
-                            <option>X Rekayasa Perangkat Lunak</option>
-                            <option>XI Teknik Komputer Jaringan</option>
-                        </select>
-                        <button class="btn-submit">Filter Data</button>
+                        <select id="select-kelas"><option value="">Memuat kelas...</option></select>
+                        <button type="button" class="btn-submit" id="btnFilterHarian">Filter Data</button>
                     </div>
                 </div>
 
@@ -63,40 +62,19 @@
                                 <th style="width: 60px;">No</th>
                                 <th style="width: 150px;">NIS</th>
                                 <th>Nama Siswa</th>
-                                <th style="width: 400px; text-align: center;">Keterangan Kehadiran</th>
+                                <th style="width: 440px; text-align: center;">Keterangan Kehadiran</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td><td>24001</td><td style="font-weight: 500;">Aidh Al Qarni</td>
-                                <td>
-                                    <div class="radio-group">
-                                        <label class="radio-label hadir"><input type="radio" name="absen_1" value="H" checked> Hadir</label>
-                                        <label class="radio-label sakit"><input type="radio" name="absen_1" value="S"> Sakit</label>
-                                        <label class="radio-label izin"><input type="radio" name="absen_1" value="I"> Izin</label>
-                                        <label class="radio-label alpa"><input type="radio" name="absen_1" value="A"> Alpa</label>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>2</td><td>24002</td><td style="font-weight: 500;">Budi Santoso</td>
-                                <td>
-                                    <div class="radio-group">
-                                        <label class="radio-label hadir"><input type="radio" name="absen_2" value="H"> Hadir</label>
-                                        <label class="radio-label sakit"><input type="radio" name="absen_2" value="S" checked> Sakit</label>
-                                        <label class="radio-label izin"><input type="radio" name="absen_2" value="I"> Izin</label>
-                                        <label class="radio-label alpa"><input type="radio" name="absen_2" value="A"> Alpa</label>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
+                        <tbody id="tbody-absen-harian"></tbody>
                     </table>
                 </div>
-                <button class="btn-save"><i class="fa-regular fa-floppy-disk"></i> Simpan Absensi</button>
+                <button type="button" class="btn-save" id="btnSaveHarian"><i class="fa-regular fa-floppy-disk"></i> Simpan Absensi</button>
                 <div style="clear: both;"></div>
             </div>
         </div>
     </main>
-    <script src="../assets/js/main.js?v=22"></script>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../assets/js/main.js?v=43"></script>
 </body>
 </html>

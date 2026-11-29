@@ -4,283 +4,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siabsen Wali Kelas - Scan Barcode</title>
-
-    <link rel="stylesheet" href="../assets/css/style.css?v=25">
+    <link rel="stylesheet" href="../assets/css/style.css?v=43">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
     <style>
-        .scan-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            align-items: start;
-        }
-        @media (max-width: 900px) {
-            .scan-layout {
-                grid-template-columns: 1fr;
-                padding-bottom: 85px;
-            }
-        }
-
-        /* === KARTU PROFIL GURU & WALI KELAS === */
-        .guru-profile-card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 12px 14px;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .guru-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #2563eb, #0ea5e9);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+        .scan-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+        @media (max-width: 900px) { .scan-layout { grid-template-columns: 1fr; padding-bottom: 85px; } }
+        .guru-profile-card { background: rgba(255,255,255,0.06); border: 1px solid #334155; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+        .guru-avatar { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #ffffff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .guru-info { min-width: 0; flex: 1; }
-        .guru-info h4 {
-            margin: 0;
-            font-size: 14px;
-            font-weight: 700;
-            color: #ffffff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .guru-info p {
-            margin: 2px 0 6px;
-            font-size: 11.5px;
-            color: #94a3b8;
-        }
-        .guru-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .guru-tag {
-            font-size: 11px;
-            font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .guru-tag.walas {
-            background: rgba(245, 158, 11, 0.18);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.35);
-        }
-        .guru-tag.mapel {
-            background: rgba(139, 92, 246, 0.22);
-            color: #c4b5fd;
-            border: 1px solid rgba(139, 92, 246, 0.4);
-        }
-
-        .scan-panel {
-            background: #0f172a;
-            color: #f8fafc;
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
-        }
-        .scan-panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
+        .guru-info h4 { margin: 0; font-size: 14px; font-weight: 700; color: #ffffff; }
+        .guru-info p { margin: 2px 0 6px; font-size: 11.5px; color: #94a3b8; }
+        .guru-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .guru-tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
+        .guru-tag.walas { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+        .scan-panel { background: #0f172a; color: #f8fafc; border-radius: 16px; padding: 18px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14); }
+        .scan-panel-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
         .scan-panel-header h3 { margin: 0; font-size: 16px; color: #ffffff; }
-
-        .sesi-tabs {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .btn-sesi {
-            padding: 9px 8px;
-            border-radius: 10px;
-            border: 1px solid #334155;
-            background: #1e293b;
-            color: #cbd5e1;
-            font-weight: 600;
-            font-size: 12.5px;
-            cursor: pointer;
-        }
+        .sesi-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .btn-sesi { padding: 9px 8px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-weight: 600; font-size: 12.5px; cursor: pointer; }
         .btn-sesi.active-masuk { background: #2563eb; border-color: #3b82f6; color: #ffffff; }
         .btn-sesi.active-mapel { background: #7c3aed; border-color: #8b5cf6; color: #ffffff; }
         .btn-sesi.active-pulang { background: #0d9488; border-color: #14b8a6; color: #ffffff; }
-
-        .config-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: #1e293b;
-            padding: 10px 12px;
-            border-radius: 10px;
-            margin-bottom: 14px;
-            font-size: 12.5px;
-            color: #cbd5e1;
-            flex-wrap: wrap;
-        }
-        .config-box input[type="time"],
-        .config-box select {
-            background: #0f172a;
-            color: #ffffff;
-            border: 1px solid #475569;
-            border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 13px;
-        }
-
-        /* Kotak Mapel Otomatis (Terkunci sesuai profil guru, tanpa dropdown) */
-        .mapel-locked-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            flex: 1;
-            min-width: 180px;
-        }
-        .mapel-locked-label {
-            font-size: 10.5px;
-            color: #a78bfa;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-        .mapel-locked-name {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .camera-frame {
-            background: #020617;
-            border: 2px dashed #334155;
-            border-radius: 14px;
-            min-height: 260px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
+        .config-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #1e293b; padding: 10px 12px; border-radius: 10px; margin-bottom: 14px; font-size: 12.5px; color: #cbd5e1; flex-wrap: wrap; }
+        .config-box input[type="time"], .config-box select { background: #0f172a; color: #ffffff; border: 1px solid #475569; border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+        .camera-frame { background: #020617; border: 2px dashed #334155; border-radius: 14px; min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
         #reader { width: 100%; }
         .camera-placeholder { text-align: center; padding: 24px; color: #94a3b8; }
         .camera-placeholder i { font-size: 40px; color: #38bdf8; margin-bottom: 10px; display: block; }
-
         .camera-actions { display: flex; gap: 10px; margin-top: 14px; }
-        .btn-cam {
-            flex: 1;
-            padding: 11px;
-            border: none;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 13.5px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
+        .btn-cam { flex: 1; padding: 11px; border: none; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
         .btn-cam-on { background: #2563eb; color: #ffffff; }
         .btn-cam-off { background: #dc2626; color: #ffffff; display: none; }
-
         .manual-box { display: flex; gap: 8px; margin-top: 12px; }
-        .manual-box input {
-            flex: 1;
-            padding: 9px 12px;
-            border-radius: 8px;
-            border: 1px solid #475569;
-            background: #1e293b;
-            color: #ffffff;
-            font-size: 13px;
-        }
-        .manual-box button {
-            padding: 9px 14px;
-            border: none;
-            border-radius: 8px;
-            background: #0ea5e9;
-            color: #ffffff;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .result-card {
-            border-radius: 14px;
-            padding: 16px;
-            border: 1.5px solid #e2e8f0;
-            background: #f8fafc;
-            margin-bottom: 16px;
-        }
+        .manual-box input { flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #ffffff; font-size: 13px; }
+        .manual-box button { padding: 9px 14px; border: none; border-radius: 8px; background: #0ea5e9; color: #ffffff; font-weight: 600; cursor: pointer; }
+        .result-card { border-radius: 14px; padding: 16px; border: 1.5px solid #e2e8f0; background: #f8fafc; margin-bottom: 16px; }
         .result-card.ok { background: #ecfdf5; border-color: #10b981; }
         .result-card.late { background: #fffbeb; border-color: #f59e0b; }
         .result-card.warn { background: #eff6ff; border-color: #3b82f6; }
         .result-card.err { background: #fef2f2; border-color: #ef4444; }
         .result-title { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: #0f172a; }
         .result-detail { margin: 0; font-size: 13px; color: #334155; line-height: 1.55; }
-
-        .log-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-height: 360px;
-            overflow-y: auto;
-        }
-        .log-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 12px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            gap: 10px;
-        }
+        .log-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
+        .log-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; gap: 10px; }
         .log-name { font-weight: 700; font-size: 13px; color: #0f172a; }
         .log-sub { font-size: 11.5px; color: #64748b; }
-        .badge-status {
-            padding: 4px 9px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
+        .badge-status { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
         .badge-hadir { background: #dcfce7; color: #166534; }
         .badge-terlambat { background: #fef3c7; color: #92400e; }
         .badge-pulang { background: #ccfbf1; color: #115e59; }
         .badge-mapel { background: #ede9fe; color: #5b21b6; }
     </style>
 </head>
-<body>
-    <!-- SIDEBAR (Desktop) -->
+<body data-portal="guru_walas" data-require-password-changed="1" style="visibility:hidden;">
     <aside class="sidebar" id="sidebar">
         <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Walas</div>
         <ul class="nav-links">
             <li><a href="index.html"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
             <li><a href="scan_barcode.html" class="active"><i class="fa-solid fa-qrcode"></i> Scan Barcode</a></li>
-            <li><a href="absen_kedatangan.html"><i class="fa-solid fa-user-check"></i> Absen Kedatangan</a></li>
             <li><a href="absen_mapel.html"><i class="fa-solid fa-list-check"></i> Absen Mapel</a></li>
             <li><a href="rekap_kedatangan.html"><i class="fa-solid fa-chart-line"></i> Rekap Kedatangan</a></li>
             <li><a href="rekap_mapel.html"><i class="fa-solid fa-chart-bar"></i> Rekap Mapel</a></li>
-            <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            <li><a href="../ganti_password.php"><i class="fa-solid fa-key"></i> Ganti Password</a></li>
+            <li class="logout-item"><a href="../logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
         </ul>
     </aside>
 
@@ -288,66 +75,45 @@
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
             <div class="topbar-right">
-                <a href="index.html" class="btn-outline" style="text-decoration:none; font-size:13px;">
-                    <i class="fa-solid fa-arrow-left"></i> Dashboard
-                </a>
-                <div class="profile-avatar" id="topAvatar" style="background-color: #f59e0b;">W</div>
+                <a href="index.html" class="btn-outline" style="text-decoration:none; font-size:13px;"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+                <div class="profile-avatar" style="background-color: #f59e0b;" data-user-initials>W</div>
             </div>
         </header>
 
         <div class="content-area">
             <div class="scan-layout">
-                <!-- KOLOM 1: PROFIL GURU, SESI & KAMERA -->
                 <section class="scan-panel">
                     <div class="scan-panel-header">
                         <h3><i class="fa-solid fa-qrcode"></i> Pemindai Kartu (Wali Kelas)</h3>
                         <span id="tanggalHariIni" style="font-size:12px; color:#94a3b8;"></span>
                     </div>
 
-                    <!-- PROFIL GURU & WALI KELAS (OTOMATIS DARI AKUN LOGIN) -->
                     <div class="guru-profile-card">
-                        <div class="guru-avatar" id="guruAvatar">G</div>
+                        <div class="guru-avatar" data-user-initials>W</div>
                         <div class="guru-info">
-                            <h4 id="guruNama">-</h4>
-                            <p id="guruNip">NIP: -</p>
+                            <h4 data-user-name>-</h4>
+                            <p data-user-nip>NIP: -</p>
                             <div class="guru-tags">
-                                <span class="guru-tag walas" id="guruWaliTag">
-                                    <i class="fa-solid fa-chalkboard-user"></i> Wali Kelas: -
-                                </span>
-                                <span class="guru-tag mapel" id="guruMapelTag">
-                                    <i class="fa-solid fa-book"></i> -
-                                </span>
+                                <span class="guru-tag walas" data-user-walas><i class="fa-solid fa-chalkboard-user"></i> Wali Kelas: -</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 3 PILIHAN SESI -->
                     <div class="sesi-tabs">
-                        <button type="button" class="btn-sesi active-masuk" id="btnSesiMasuk">
-                            <i class="fa-solid fa-right-to-bracket"></i> Masuk
-                        </button>
-                        <button type="button" class="btn-sesi" id="btnSesiMapel">
-                            <i class="fa-solid fa-book"></i> Mapel
-                        </button>
-                        <button type="button" class="btn-sesi" id="btnSesiPulang">
-                            <i class="fa-solid fa-right-from-bracket"></i> Pulang
-                        </button>
+                        <button type="button" class="btn-sesi active-masuk" id="btnSesiMasuk"><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>
+                        <button type="button" class="btn-sesi" id="btnSesiMapel"><i class="fa-solid fa-book"></i> Mapel</button>
+                        <button type="button" class="btn-sesi" id="btnSesiPulang"><i class="fa-solid fa-right-from-bracket"></i> Pulang</button>
                     </div>
 
-                    <!-- OPSI BATAS JAM MASUK (Muncul saat sesi Masuk) -->
                     <div class="config-box" id="boxBatasJam">
                         <span><i class="fa-regular fa-clock"></i> Batas Jam Masuk:</span>
                         <input type="time" id="batasJamMasuk" value="07:15">
                     </div>
 
-                    <!-- INFO MAPEL OTOMATIS TANPA DROPDOWN (Muncul saat sesi Mapel) -->
                     <div class="config-box" id="boxInfoMapel" style="display:none;">
-                        <div class="mapel-locked-info">
-                            <span class="mapel-locked-label">
-                                <i class="fa-solid fa-lock"></i> Mapel Diampu (Otomatis)
-                            </span>
-                            <span class="mapel-locked-name" id="labelMapelOtomatis">-</span>
-                        </div>
+                        <select id="pilihJadwal" style="flex:1; min-width:170px;" title="Pilih Kelas &amp; Mapel Diajar">
+                            <option value="">Memuat jadwal mapel...</option>
+                        </select>
                         <select id="pilihJamKe" title="Pilih Jam Pelajaran">
                             <option value="Jam 1-2">Jam 1 - 2</option>
                             <option value="Jam 3-4">Jam 3 - 4</option>
@@ -356,7 +122,6 @@
                         </select>
                     </div>
 
-                    <!-- AREA KAMERA -->
                     <div class="camera-frame">
                         <div id="reader"></div>
                         <div class="camera-placeholder" id="cameraPlaceholder">
@@ -367,375 +132,245 @@
                     </div>
 
                     <div class="camera-actions">
-                        <button type="button" class="btn-cam btn-cam-on" id="btnStartCam">
-                            <i class="fa-solid fa-video"></i> Nyalakan Kamera
-                        </button>
-                        <button type="button" class="btn-cam btn-cam-off" id="btnStopCam">
-                            <i class="fa-solid fa-video-slash"></i> Matikan Kamera
-                        </button>
+                        <button type="button" class="btn-cam btn-cam-on" id="btnStartCam"><i class="fa-solid fa-video"></i> Nyalakan Kamera</button>
+                        <button type="button" class="btn-cam btn-cam-off" id="btnStopCam"><i class="fa-solid fa-video-slash"></i> Matikan Kamera</button>
                     </div>
 
                     <div class="manual-box">
-                        <input type="text" id="inputManualNis" placeholder="Cadangan / Tes: ketik NIS (cth: 2025020001)...">
-                        <button type="button" id="btnManualSubmit">Cek</button>
+                        <input type="text" id="inputManualNis" placeholder="Input manual NIS siswa...">
+                        <button type="button" id="btnManualSubmit">Absen</button>
                     </div>
                 </section>
 
-                <!-- KOLOM 2: HASIL SCAN & RIWAYAT -->
                 <section class="content-card" style="margin:0;">
                     <h3 style="margin:0 0 12px; font-size:15px;">Status Scan Terakhir</h3>
                     <div class="result-card" id="resultCard">
                         <h4 class="result-title" id="resultTitle">Menunggu Scan Kartu KTM...</h4>
-                        <p class="result-detail" id="resultDetail">
-                            Arahkan QR Code kartu siswa ke webcam laptop dengan jarak 15&ndash;25 cm.
-                        </p>
+                        <p class="result-detail" id="resultDetail">Arahkan QR Code kartu siswa ke webcam atau ketik NIS di kolom manual.</p>
                     </div>
 
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <h3 style="margin:0; font-size:15px;">
-                            <span id="judulRiwayat">Riwayat Absen Harian</span> (<span id="totalScan">0</span>)
-                        </h3>
+                        <h3 style="margin:0; font-size:15px;"><span id="judulRiwayat">Riwayat Absen Harian</span> (<span id="totalScan">0</span>)</h3>
                         <button type="button" id="btnResetLog" style="background:none; border:none; color:#dc2626; font-size:12px; cursor:pointer; font-weight:600;">
                             <i class="fa-solid fa-trash-can"></i> Bersihkan
                         </button>
                     </div>
-
                     <ul class="log-list" id="logList"></ul>
                 </section>
             </div>
         </div>
 
-        <!-- BOTTOM NAVIGATION BAR (Mobile) -->
         <nav class="mobile-only mobile-bottom-nav">
-            <a href="index.html" class="bnav-item" aria-label="Home" title="Home">
-                <i class="fa-solid fa-house"></i>
-            </a>
-            <a href="scan_barcode.html" class="bnav-center-btn active" aria-label="Scan QR" title="Scan Barcode">
-                <i class="fa-solid fa-qrcode"></i>
-            </a>
-            <a href="rekap_kedatangan.html" class="bnav-item" aria-label="Rekap" title="Rekap">
-                <i class="fa-solid fa-gear"></i>
-            </a>
+            <a href="index.html" class="bnav-item" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+            <a href="scan_barcode.html" class="bnav-center-btn active" aria-label="Scan QR"><i class="fa-solid fa-qrcode"></i></a>
+            <a href="rekap_kedatangan.html" class="bnav-item" aria-label="Rekap"><i class="fa-solid fa-chart-line"></i></a>
         </nav>
     </main>
 
-    <!-- Data statis siswa & profil guru -->
-    <script src="../assets/js/data_siswa_siabsen.js"></script>
-    <script src="../assets/js/main.js?v=30"></script>
-
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../assets/js/main.js?v=43"></script>
     <script>
-        const siswaByNis = window.SIABSEN_BY_NIS || {};
-        const guruById = window.SIABSEN_GURU_BY_ID || {};
+        document.addEventListener('siabsen:ready', async () => {
+            const esc = window.siabsenEscapeHtml;
+            const btnSesiMasuk = document.getElementById('btnSesiMasuk');
+            const btnSesiMapel = document.getElementById('btnSesiMapel');
+            const btnSesiPulang = document.getElementById('btnSesiPulang');
+            const boxBatasJam = document.getElementById('boxBatasJam');
+            const boxInfoMapel = document.getElementById('boxInfoMapel');
+            const batasJamInput = document.getElementById('batasJamMasuk');
+            const pilihJadwal = document.getElementById('pilihJadwal');
+            const pilihJamKe = document.getElementById('pilihJamKe');
+            const btnStartCam = document.getElementById('btnStartCam');
+            const btnStopCam = document.getElementById('btnStopCam');
+            const placeholder = document.getElementById('cameraPlaceholder');
+            const resultCard = document.getElementById('resultCard');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultDetail = document.getElementById('resultDetail');
+            const judulRiwayat = document.getElementById('judulRiwayat');
+            const logList = document.getElementById('logList');
+            const totalScanEl = document.getElementById('totalScan');
+            const inputManual = document.getElementById('inputManualNis');
+            const btnManual = document.getElementById('btnManualSubmit');
+            const btnResetLog = document.getElementById('btnResetLog');
 
-        // === PROFIL WALI KELAS YANG SEDANG LOGIN ===
-        // Ganti ID ("G01" s/d "G05") untuk tes akun wali kelas lain.
-        // Nanti saat login PHP aktif, nilai ini otomatis diambil dari $_SESSION['id_guru'].
-        const ID_WALAS_LOGIN = "G03"; // Contoh: MUH. IKRAM, S.Pd (Wali Kelas XI TKR, Mapel PMKR)
-        const guruAktif = guruById[ID_WALAS_LOGIN] || (window.SIABSEN_GURU && window.SIABSEN_GURU[0]) || {
-            nama: "Guru Wali Kelas",
-            nip: "-",
-            wali_kelas: "X OTOMOTIF",
-            mapel: "Dasar-Dasar Teknik Otomotif"
-        };
+            let sesiAktif = 'masuk';
+            let scanner = null;
+            let kameraAktif = false;
+            const jedaScan = {};
 
-        // Tampilkan profil guru & mapel otomatis ke tampilan
-        const inisialGuru = guruAktif.nama.trim().charAt(0).toUpperCase();
-        document.getElementById("guruAvatar").textContent = inisialGuru;
-        document.getElementById("topAvatar").textContent = inisialGuru;
-        document.getElementById("guruNama").textContent = guruAktif.nama;
-        document.getElementById("guruNip").textContent = "NIP: " + guruAktif.nip;
-        document.getElementById("guruWaliTag").innerHTML = '<i class="fa-solid fa-chalkboard-user"></i> Wali Kelas: ' + (guruAktif.wali_kelas || "-");
-        document.getElementById("guruMapelTag").innerHTML = '<i class="fa-solid fa-book"></i> ' + guruAktif.mapel;
-        document.getElementById("labelMapelOtomatis").textContent = guruAktif.mapel;
-
-        const btnSesiMasuk = document.getElementById("btnSesiMasuk");
-        const btnSesiMapel = document.getElementById("btnSesiMapel");
-        const btnSesiPulang = document.getElementById("btnSesiPulang");
-        const boxBatasJam = document.getElementById("boxBatasJam");
-        const boxInfoMapel = document.getElementById("boxInfoMapel");
-        const batasJamInput = document.getElementById("batasJamMasuk");
-        const pilihJamKe = document.getElementById("pilihJamKe");
-
-        const btnStartCam = document.getElementById("btnStartCam");
-        const btnStopCam = document.getElementById("btnStopCam");
-        const placeholder = document.getElementById("cameraPlaceholder");
-
-        const resultCard = document.getElementById("resultCard");
-        const resultTitle = document.getElementById("resultTitle");
-        const resultDetail = document.getElementById("resultDetail");
-        const judulRiwayat = document.getElementById("judulRiwayat");
-        const logList = document.getElementById("logList");
-        const totalScanEl = document.getElementById("totalScan");
-        const inputManual = document.getElementById("inputManualNis");
-        const btnManual = document.getElementById("btnManualSubmit");
-        const btnResetLog = document.getElementById("btnResetLog");
-
-        let sesiAktif = "masuk"; // "masuk" | "mapel" | "pulang"
-        let scanner = null;
-        let kameraAktif = false;
-        const jedaScan = {};
-
-        const todayKey = new Date().toISOString().slice(0, 10);
-        const keyHarian = "siabsen_scan_" + todayKey;
-        const keyMapel = "siabsen_mapel_" + todayKey;
-
-        document.getElementById("tanggalHariIni").textContent = new Date().toLocaleDateString("id-ID", {
-            weekday: "long", day: "numeric", month: "long", year: "numeric"
-        });
-
-        function bunyiBeep(frekuensi, durasi) {
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.frequency.value = frekuensi;
-                gain.gain.value = 0.15;
-                osc.start();
-                osc.stop(ctx.currentTime + durasi);
-            } catch (e) {}
-        }
-
-        function ambilData(key) {
-            try { return JSON.parse(localStorage.getItem(key)) || []; }
-            catch (e) { return []; }
-        }
-        function simpanData(key, data) {
-            localStorage.setItem(key, JSON.stringify(data));
-        }
-
-        function renderRiwayat() {
-            if (sesiAktif === "mapel") {
-                const mapelAktif = guruAktif.mapel; // Otomatis dari profil guru
-                judulRiwayat.textContent = "Hadir: " + mapelAktif;
-                const list = ambilData(keyMapel).filter(function (i) { return i.mapel === mapelAktif; });
-                totalScanEl.textContent = list.length;
-
-                if (list.length === 0) {
-                    logList.innerHTML = '<li style="text-align:center; color:#94a3b8; font-size:13px; padding:18px;">Belum ada siswa yang scan di mapel ini.</li>';
-                    return;
-                }
-                logList.innerHTML = list.map(function (item) {
-                    return `
-                        <li class="log-item">
-                            <div>
-                                <div class="log-name">${item.nama}</div>
-                                <div class="log-sub">${item.nis} &bull; ${item.kelas} &bull; ${item.jamKe} (${item.jam})</div>
-                            </div>
-                            <span class="badge-status badge-mapel">Hadir Mapel</span>
-                        </li>
-                    `;
-                }).join("");
-            } else {
-                judulRiwayat.textContent = "Riwayat Masuk / Pulang";
-                const list = ambilData(keyHarian);
-                totalScanEl.textContent = list.length;
-
-                if (list.length === 0) {
-                    logList.innerHTML = '<li style="text-align:center; color:#94a3b8; font-size:13px; padding:18px;">Belum ada siswa yang scan hari ini.</li>';
-                    return;
-                }
-                logList.innerHTML = list.map(function (item) {
-                    let badgeClass = "badge-hadir";
-                    if (item.status === "Terlambat") badgeClass = "badge-terlambat";
-                    if (item.status === "Pulang") badgeClass = "badge-pulang";
-                    return `
-                        <li class="log-item">
-                            <div>
-                                <div class="log-name">${item.nama}</div>
-                                <div class="log-sub">${item.nis} &bull; ${item.kelas} &bull; Pukul ${item.jam}</div>
-                            </div>
-                            <span class="badge-status ${badgeClass}">${item.labelStatus}</span>
-                        </li>
-                    `;
-                }).join("");
-            }
-        }
-
-        function prosesKodeQR(teksQR) {
-            const nis = String(teksQR || "").trim();
-            if (!nis) return;
-
-            const sekarangMs = Date.now();
-            if (jedaScan[nis] && (sekarangMs - jedaScan[nis]) < 4000) return;
-            jedaScan[nis] = sekarangMs;
-
-            const siswa = siswaByNis[nis];
-            if (!siswa) {
-                bunyiBeep(260, 0.25);
-                resultCard.className = "result-card err";
-                resultTitle.textContent = "Data QR Tidak Dikenali (" + nis + ")";
-                resultDetail.textContent = "NIS tidak ditemukan di data siswa. Arahkan siswa melapor ke ruang Admin / Guru BK.";
-                return;
-            }
-
-            const now = new Date();
-            const jamStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-
-            // CABANG 1: ABSEN MAPEL (OTOMATIS MEMAKAI MAPEL PROFIL GURU)
-            if (sesiAktif === "mapel") {
-                const mapelAktif = guruAktif.mapel;
-                const jamKe = pilihJamKe.value;
-                const dataMapel = ambilData(keyMapel);
-
-                const sudahAda = dataMapel.find(function (r) {
-                    return r.nis === nis && r.mapel === mapelAktif;
-                });
-                if (sudahAda) {
-                    bunyiBeep(600, 0.15);
-                    resultCard.className = "result-card warn";
-                    resultTitle.textContent = siswa.nama + " (Sudah Absen Mapel)";
-                    resultDetail.innerHTML = "Sudah tercatat hadir di <strong>" + mapelAktif + "</strong> pukul <strong>" + sudahAda.jam + "</strong>.";
-                    return;
-                }
-
-                dataMapel.unshift({
-                    nis: siswa.nis, nama: siswa.nama, kelas: siswa.kelas,
-                    guru: guruAktif.nama,
-                    mapel: mapelAktif, jamKe: jamKe, jam: jamStr, status: "Hadir Mapel"
-                });
-                simpanData(keyMapel, dataMapel);
-
-                bunyiBeep(1050, 0.14);
-                resultCard.className = "result-card ok";
-                resultTitle.textContent = siswa.nama + " — Hadir Mapel";
-                resultDetail.innerHTML =
-                    "Mapel: <strong>" + mapelAktif + "</strong> (" + jamKe + ")<br>" +
-                    "NIS: <strong>" + siswa.nis + "</strong> &bull; Kelas: <strong>" + siswa.kelas + "</strong> &bull; " + jamStr + " WITA";
-                renderRiwayat();
-                return;
-            }
-
-            // CABANG 2 & 3: ABSEN MASUK / PULANG
-            const dataHarian = ambilData(keyHarian);
-            const sudahAdaHarian = dataHarian.find(function (r) {
-                return r.nis === nis && r.sesi === sesiAktif;
+            document.getElementById('tanggalHariIni').textContent = new Date().toLocaleDateString('id-ID', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
             });
-            if (sudahAdaHarian) {
-                bunyiBeep(600, 0.15);
-                resultCard.className = "result-card warn";
-                resultTitle.textContent = siswa.nama + " (Sudah Scan)";
-                resultDetail.innerHTML = "Sudah tercatat <strong>" + sudahAdaHarian.labelStatus + "</strong> pada pukul <strong>" + sudahAdaHarian.jam + "</strong>.";
-                return;
-            }
 
-            let status = "Hadir";
-            let labelStatus = "Hadir Tepat Waktu";
-            let cardClass = "ok";
-
-            if (sesiAktif === "masuk") {
-                const [bJam, bMenit] = (batasJamInput.value || "07:15").split(":").map(Number);
-                const selisih = (now.getHours() * 60 + now.getMinutes()) - (bJam * 60 + bMenit);
-                if (selisih > 0) {
-                    status = "Terlambat";
-                    labelStatus = "Terlambat " + selisih + " mnt";
-                    cardClass = "late";
-                }
-            } else {
-                status = "Pulang";
-                labelStatus = "Absen Pulang";
-            }
-
-            dataHarian.unshift({
-                nis: siswa.nis, nama: siswa.nama, kelas: siswa.kelas, jurusan: siswa.jurusan,
-                sesi: sesiAktif, status: status, labelStatus: labelStatus, jam: jamStr
-            });
-            simpanData(keyHarian, dataHarian);
-
-            bunyiBeep(1050, 0.14);
-            resultCard.className = "result-card " + cardClass;
-            resultTitle.textContent = siswa.nama + " — " + labelStatus;
-            resultDetail.innerHTML = "NIS: <strong>" + siswa.nis + "</strong> &bull; Kelas: <strong>" + siswa.kelas + "</strong><br>Waktu tercatat: <strong>" + jamStr + " WITA</strong>";
-            renderRiwayat();
-        }
-
-        function gantiSesi(mode) {
-            sesiAktif = mode;
-            btnSesiMasuk.className = "btn-sesi" + (mode === "masuk" ? " active-masuk" : "");
-            btnSesiMapel.className = "btn-sesi" + (mode === "mapel" ? " active-mapel" : "");
-            btnSesiPulang.className = "btn-sesi" + (mode === "pulang" ? " active-pulang" : "");
-
-            boxBatasJam.style.display = (mode === "masuk") ? "flex" : "none";
-            boxInfoMapel.style.display = (mode === "mapel") ? "flex" : "none";
-            renderRiwayat();
-        }
-
-        async function nyalakanKamera() {
-            if (kameraAktif) return;
-            try {
-                placeholder.style.display = "none";
-                scanner = new Html5Qrcode("reader");
-
-                let targetKamera = { facingMode: "user" };
+            function bunyiBeep(freq, dur) {
                 try {
-                    const daftarKamera = await Html5Qrcode.getCameras();
-                    if (daftarKamera && daftarKamera.length > 0) targetKamera = daftarKamera[0].id;
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.frequency.value = freq; gain.gain.value = 0.15;
+                    osc.start(); osc.stop(ctx.currentTime + dur);
                 } catch (e) {}
+            }
 
-                await scanner.start(
-                    targetKamera,
-                    { fps: 10, qrbox: { width: 210, height: 210 } },
-                    function (hasilTeks) { prosesKodeQR(hasilTeks); },
-                    function () {}
-                );
+            async function renderRiwayat() {
+                try {
+                    if (sesiAktif === 'mapel') {
+                        const selectedOpt = pilihJadwal.options[pilihJadwal.selectedIndex];
+                        judulRiwayat.textContent = 'Hadir: ' + (selectedOpt?.textContent || 'Mapel');
+                        const idJadwal = pilihJadwal.value || '';
+                        if (!idJadwal) {
+                            totalScanEl.textContent = '0';
+                            logList.innerHTML = '<li style="text-align:center; color:#94a3b8; font-size:13px; padding:18px;">Belum ada jadwal mapel yang ditugaskan.</li>';
+                            return;
+                        }
+                        const res = await window.siabsenApiFetch(`../api/absensi.php?action=scan_log&mode=mapel&id_jadwal=${encodeURIComponent(idJadwal)}`);
+                        const list = res.items || [];
+                        totalScanEl.textContent = list.length;
+                        logList.innerHTML = list.length ? list.map(item => `
+                            <li class="log-item">
+                                <div>
+                                    <div class="log-name">${esc(item.nama)}</div>
+                                    <div class="log-sub">${esc(item.nis)} &bull; ${esc(item.kelas)} &bull; ${esc(item.jamKe)} (${esc(item.jam)})</div>
+                                </div>
+                                <span class="badge-status badge-mapel">${esc(item.status)}</span>
+                            </li>`).join('')
+                            : '<li style="text-align:center; color:#94a3b8; font-size:13px; padding:18px;">Belum ada siswa yang scan di mapel ini.</li>';
+                    } else {
+                        judulRiwayat.textContent = 'Riwayat Masuk / Pulang (Kelas Wali)';
+                        const res = await window.siabsenApiFetch('../api/absensi.php?action=scan_log&mode=harian');
+                        const list = res.items || [];
+                        totalScanEl.textContent = list.length;
+                        logList.innerHTML = list.length ? list.map(item => {
+                            let badgeClass = 'badge-hadir';
+                            if (item.status === 'Terlambat') badgeClass = 'badge-terlambat';
+                            if (item.status === 'Pulang') badgeClass = 'badge-pulang';
+                            return `
+                                <li class="log-item">
+                                    <div>
+                                        <div class="log-name">${esc(item.nama)}</div>
+                                        <div class="log-sub">${esc(item.nis)} &bull; ${esc(item.kelas)} &bull; Pukul ${esc(item.jam)}</div>
+                                    </div>
+                                    <span class="badge-status ${badgeClass}">${esc(item.labelStatus)}</span>
+                                </li>`;
+                        }).join('') : '<li style="text-align:center; color:#94a3b8; font-size:13px; padding:18px;">Belum ada siswa yang scan hari ini.</li>';
+                    }
+                } catch (err) {
+                    window.siabsenToast(err.message, true);
+                }
+            }
 
-                kameraAktif = true;
-                btnStartCam.style.display = "none";
-                btnStopCam.style.display = "inline-flex";
+            async function prosesKodeQR(teksQR) {
+                const nis = String(teksQR || '').trim();
+                if (!nis) return;
+                const nowMs = Date.now();
+                if (jedaScan[nis] && (nowMs - jedaScan[nis]) < 3500) return;
+                jedaScan[nis] = nowMs;
+
+                try {
+                    const res = await fetch('../api/absensi.php?action=scan', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            nis,
+                            sesi: sesiAktif,
+                            batas_jam: batasJamInput.value || '07:15',
+                            id_jadwal: parseInt(pilihJadwal.value, 10) || 0,
+                            jam_ke: pilihJamKe.value
+                        })
+                    });
+                    const data = await res.json();
+                    if (res.status === 401) { window.location.replace('../login.php?pesan=belum_login'); return; }
+                    if (res.status === 403 && data?.code === 'MUST_CHANGE_PASSWORD') { window.location.replace('../ganti_password.php?wajib=1'); return; }
+
+                    const kind = data.kind || (data.ok ? 'ok' : 'err');
+                    resultCard.className = 'result-card ' + kind;
+                    resultTitle.textContent = data.title || (data.ok ? 'Berhasil' : 'Gagal');
+                    resultDetail.textContent = data.detail || data.error || '';
+                    bunyiBeep(kind === 'err' ? 260 : (kind === 'warn' ? 600 : 1050), kind === 'err' ? 0.25 : 0.14);
+                    await renderRiwayat();
+                } catch (err) {
+                    resultCard.className = 'result-card err';
+                    resultTitle.textContent = 'Gagal Menghubungi Server';
+                    resultDetail.textContent = err.message;
+                }
+            }
+
+            function gantiSesi(mode) {
+                sesiAktif = mode;
+                btnSesiMasuk.className = 'btn-sesi' + (mode === 'masuk' ? ' active-masuk' : '');
+                btnSesiMapel.className = 'btn-sesi' + (mode === 'mapel' ? ' active-mapel' : '');
+                btnSesiPulang.className = 'btn-sesi' + (mode === 'pulang' ? ' active-pulang' : '');
+                boxBatasJam.style.display = mode === 'masuk' ? 'flex' : 'none';
+                boxInfoMapel.style.display = mode === 'mapel' ? 'flex' : 'none';
+                renderRiwayat();
+            }
+
+            async function nyalakanKamera() {
+                if (kameraAktif) return;
+                try {
+                    placeholder.style.display = 'none';
+                    scanner = new Html5Qrcode('reader');
+                    let target = { facingMode: 'user' };
+                    try { const cams = await Html5Qrcode.getCameras(); if (cams?.length) target = cams[0].id; } catch (e) {}
+                    await scanner.start(target, { fps: 10, qrbox: { width: 210, height: 210 } }, txt => prosesKodeQR(txt), () => {});
+                    kameraAktif = true;
+                    btnStartCam.style.display = 'none';
+                    btnStopCam.style.display = 'inline-flex';
+                } catch (err) {
+                    placeholder.style.display = 'block';
+                    resultCard.className = 'result-card err';
+                    resultTitle.textContent = 'Kamera Gagal Dinyalakan';
+                    resultDetail.textContent = 'Pastikan izin kamera di browser aktif.';
+                }
+            }
+
+            async function matikanKamera() {
+                if (!scanner || !kameraAktif) return;
+                try { await scanner.stop(); await scanner.clear(); } catch (e) {}
+                kameraAktif = false;
+                btnStopCam.style.display = 'none';
+                btnStartCam.style.display = 'inline-flex';
+                placeholder.style.display = 'block';
+            }
+
+            try {
+                const meta = await window.siabsenApiFetch('../api/absensi.php?action=meta');
+                const jadwal = meta.jadwal || [];
+                pilihJadwal.innerHTML = jadwal.length
+                    ? jadwal.map(j => `<option value="${j.id_jadwal}">${esc(j.nama_kelas)} — ${esc(j.nama_mapel)}</option>`).join('')
+                    : '<option value="">— Belum ada penugasan mapel —</option>';
             } catch (err) {
-                placeholder.style.display = "block";
-                resultCard.className = "result-card err";
-                resultTitle.textContent = "Kamera Gagal Dinyalakan";
-                resultDetail.textContent = "Pastikan izin kamera di browser aktif dan webcam tidak dipakai aplikasi lain.";
+                window.siabsenToast(err.message, true);
             }
-        }
 
-        async function matikanKamera() {
-            if (!scanner || !kameraAktif) return;
-            try { await scanner.stop(); await scanner.clear(); } catch (e) {}
-            kameraAktif = false;
-            btnStopCam.style.display = "none";
-            btnStartCam.style.display = "inline-flex";
-            placeholder.style.display = "block";
-        }
+            btnSesiMasuk.addEventListener('click', () => gantiSesi('masuk'));
+            btnSesiMapel.addEventListener('click', () => gantiSesi('mapel'));
+            btnSesiPulang.addEventListener('click', () => gantiSesi('pulang'));
+            pilihJadwal.addEventListener('change', renderRiwayat);
+            btnStartCam.addEventListener('click', nyalakanKamera);
+            btnStopCam.addEventListener('click', matikanKamera);
+            btnManual.addEventListener('click', () => { prosesKodeQR(inputManual.value); inputManual.value = ''; });
+            inputManual.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); prosesKodeQR(inputManual.value); inputManual.value = ''; } });
 
-        btnSesiMasuk.addEventListener("click", function () { gantiSesi("masuk"); });
-        btnSesiMapel.addEventListener("click", function () { gantiSesi("mapel"); });
-        btnSesiPulang.addEventListener("click", function () { gantiSesi("pulang"); });
-
-        btnStartCam.addEventListener("click", nyalakanKamera);
-        btnStopCam.addEventListener("click", matikanKamera);
-
-        btnManual.addEventListener("click", function () {
-            prosesKodeQR(inputManual.value);
-            inputManual.value = "";
-        });
-        inputManual.addEventListener("keydown", function (e) {
-            if (e.key === "Enter") {
-                e.preventDefault();
-                prosesKodeQR(inputManual.value);
-                inputManual.value = "";
-            }
-        });
-
-        btnResetLog.addEventListener("click", function () {
-            if (sesiAktif === "mapel") {
-                const mapelAktif = guruAktif.mapel;
-                if (confirm("Hapus riwayat scan khusus mapel '" + mapelAktif + "'?")) {
-                    const sisa = ambilData(keyMapel).filter(function (i) { return i.mapel !== mapelAktif; });
-                    simpanData(keyMapel, sisa);
-                    renderRiwayat();
+            btnResetLog.addEventListener('click', async () => {
+                const isMapel = sesiAktif === 'mapel';
+                if (!confirm(isMapel ? 'Hapus riwayat scan mapel ini untuk hari ini?' : 'Hapus riwayat absen harian kelas wali hari ini?')) return;
+                try {
+                    const res = await window.siabsenApiFetch('../api/absensi.php?action=scan_clear', {
+                        method: 'POST',
+                        body: JSON.stringify({ mode: isMapel ? 'mapel' : 'harian', id_jadwal: parseInt(pilihJadwal.value, 10) || 0 })
+                    });
+                    window.siabsenToast(res.message);
+                    await renderRiwayat();
+                } catch (err) {
+                    window.siabsenToast(err.message, true);
                 }
-            } else {
-                if (confirm("Hapus semua riwayat absen masuk/pulang hari ini?")) {
-                    localStorage.removeItem(keyHarian);
-                    renderRiwayat();
-                }
-            }
-        });
+            });
 
-        renderRiwayat();
+            renderRiwayat();
+        });
     </script>
 </body>
 </html>

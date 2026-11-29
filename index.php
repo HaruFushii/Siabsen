@@ -1,8 +1,8 @@
 <?php
-session_start();
-// Jika user sudah login, langsung arahkan ke dashboard masing-masing
-if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
-    header("Location: " . $_SESSION['role'] . "/index.php");
+require_once __DIR__ . '/includes/auth.php';
+$loggedUser = current_user();
+if ($loggedUser) {
+    header('Location: ' . portal_url($loggedUser['active_portal']));
     exit();
 }
 ?>

@@ -4,114 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siabsen Admin - Data Sekolah</title>
-    <link rel="stylesheet" href="../assets/css/style.css?v=40">
+    <link rel="stylesheet" href="../assets/css/style.css?v=43">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style id="sekolah-style">
-/* =========================================================
-   DATA SEKOLAH (TAB JURUSAN / KELAS / MAPEL)
-   ========================================================= */
-.sekolah-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--border-color);
-    overflow-x: auto;
-}
-
-.sekolah-tabs .tab-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 18px;
-    border: none;
-    background: none;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-muted);
-    border-bottom: 3px solid transparent;
-    margin-bottom: -1px;
-    white-space: nowrap;
-}
-
-.sekolah-tabs .tab-btn:hover {
-    color: var(--primary-blue);
-}
-
-.sekolah-tabs .tab-btn.active {
-    color: var(--primary-blue);
-    border-bottom-color: var(--primary-blue);
-}
-
-.tab-panel {
-    display: none;
-}
-
-.tab-panel.active {
-    display: block;
-}
-
-.tab-panel .tab-panel-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-}
-
-.tab-panel .tab-panel-head h3 {
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.tab-panel .tab-panel-head input[type="text"] {
-    padding: 10px 14px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    outline: none;
-    font-size: 14px;
-    min-width: 220px;
-}
-
-.sekolah-hint {
-    font-size: 13px;
-    color: var(--text-muted);
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin-bottom: 18px;
-    line-height: 1.5;
-}
-
-@media (max-width: 768px) {
-    .tab-panel .tab-panel-head input[type="text"] {
-        width: 100%;
-        min-width: 0;
-    }
-}
-
-/* Perapian tambahan Data Sekolah */
-.sekolah-hint { margin-top: 0; margin-bottom: 4px; }
-.sekolah-tabs { margin-top: 8px; }
-.sekolah-tabs .tab-btn { font-family: inherit; background: transparent; border-radius: 0; box-shadow: none; }
-.tab-panel .tab-panel-head .filter-group { flex-wrap: nowrap; gap: 10px; }
-.tab-panel .tab-panel-head .filter-group input[type="text"] { flex: 1; max-width: 300px; }
-.tab-panel .btn-submit { white-space: nowrap; }
-.tab-panel .table-container { margin-bottom: 8px; }
-
-@media (max-width: 768px) {
-    .tab-panel .tab-panel-head { flex-direction: column; align-items: stretch; }
-    .tab-panel .tab-panel-head .filter-group { flex-wrap: wrap; width: 100%; }
-    .tab-panel .tab-panel-head .filter-group input[type="text"] { flex: 1 1 100%; max-width: 100%; width: 100%; }
-    .tab-panel .btn-submit { width: 100%; justify-content: center; }
-    .sekolah-tabs .tab-btn { padding: 12px 14px; }
-}
+        .sekolah-tabs { display: flex; gap: 8px; margin-top: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color); overflow-x: auto; }
+        .sekolah-tabs .tab-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: none; background: transparent; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text-muted); border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+        .sekolah-tabs .tab-btn:hover, .sekolah-tabs .tab-btn.active { color: var(--primary-blue); }
+        .sekolah-tabs .tab-btn.active { border-bottom-color: var(--primary-blue); }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        .tab-panel .tab-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+        .tab-panel .tab-panel-head h3 { font-size: 16px; font-weight: 600; }
+        .tab-panel .tab-panel-head input[type="text"] { padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; outline: none; font-size: 14px; min-width: 220px; flex: 1; max-width: 300px; }
+        .sekolah-hint { font-size: 13px; color: var(--text-muted); background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 14px; margin: 0 0 4px; line-height: 1.5; }
+        .tab-panel .tab-panel-head .filter-group { flex-wrap: nowrap; gap: 10px; }
+        .tab-panel .btn-submit { white-space: nowrap; }
+        .tab-panel .table-container { margin-bottom: 8px; }
+        @media (max-width: 768px) {
+            .tab-panel .tab-panel-head { flex-direction: column; align-items: stretch; }
+            .tab-panel .tab-panel-head .filter-group { flex-wrap: wrap; width: 100%; }
+            .tab-panel .tab-panel-head .filter-group input[type="text"] { flex: 1 1 100%; max-width: 100%; width: 100%; min-width: 0; }
+            .tab-panel .btn-submit { width: 100%; justify-content: center; }
+            .sekolah-tabs .tab-btn { padding: 12px 14px; }
+        }
     </style>
 </head>
-<body class="admin-page">
-    <!-- SIDEBAR (Desktop) -->
+<body class="admin-page" data-portal="admin" style="visibility:hidden;">
     <aside class="sidebar" id="sidebar">
         <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Admin</div>
         <ul class="nav-links">
@@ -120,78 +38,48 @@
             <li><a href="data_siswa.html"><i class="fa-solid fa-user-graduate"></i> Data Siswa</a></li>
             <li><a href="kartu_siswa.html"><i class="fa-solid fa-id-card"></i> Kartu Siswa (KTM)</a></li>
             <li><a href="data_sekolah.html" class="active"><i class="fa-solid fa-school"></i> Data Sekolah</a></li>
-            <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            <li><a href="../ganti_password.php"><i class="fa-solid fa-key"></i> Ganti Password</a></li>
+            <li class="logout-item"><a href="../logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
         </ul>
     </aside>
 
     <main class="main-content" id="mainContent">
-        <!-- TOPBAR (Desktop) -->
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
             <div class="topbar-right">
-                <button type="button" class="btn-outline" id="btnResetDemo" title="Kembalikan data awal">
-                    <i class="fa-solid fa-rotate-left"></i> Reset Data
-                </button>
-                <div class="profile-avatar">A</div>
+                <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;" data-user-name></span>
+                <div class="profile-avatar" data-user-initials>A</div>
             </div>
         </header>
 
-        <!-- HEADER COMPACT (Mobile) -->
         <section class="mobile-only mobile-hero" style="padding-bottom: 20px; margin-bottom: 0;">
             <div class="mobile-hero-top" style="margin-bottom: 0;">
                 <div class="mobile-user-info">
-                    <div class="mobile-avatar">A</div>
-                    <div>
-                        <h2 class="mobile-greeting">Data Sekolah</h2>
-                    </div>
+                    <div class="mobile-avatar" data-user-initials>A</div>
+                    <div><h2 class="mobile-greeting">Data Sekolah</h2></div>
                 </div>
-                <button type="button" class="mobile-notif-btn" id="mobileResetBtn" aria-label="Reset Data" title="Reset Data">
-                    <i class="fa-solid fa-rotate-left"></i>
-                </button>
             </div>
         </section>
 
-        <!-- MENU UTAMA (Mobile) -->
         <section class="mobile-only mobile-section" style="padding-top: 18px;">
-            <div class="mobile-section-header">
-                <h3>Menu Utama</h3>
-            </div>
+            <div class="mobile-section-header"><h3>Menu Utama</h3></div>
             <div class="mobile-menu-grid" style="grid-template-columns: repeat(5, 1fr); gap: 8px;">
-                <a href="index.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-border-all"></i></div>
-                    <span>Dashboard</span>
-                </a>
-                <a href="data_guru.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-                    <span>Data Guru</span>
-                </a>
-                <a href="data_siswa.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-user-graduate"></i></div>
-                    <span>Data Siswa</span>
-                </a>
-                <a href="data_sekolah.html" class="menu-tile active" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-school"></i></div>
-                    <span>Sekolah</span>
-                </a>
-                <a href="../index.php" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-                    <span>Keluar</span>
-                </a>
+                <a href="index.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-border-all"></i></div><span>Dashboard</span></a>
+                <a href="data_guru.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-chalkboard-user"></i></div><span>Data Guru</span></a>
+                <a href="data_siswa.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-user-graduate"></i></div><span>Data Siswa</span></a>
+                <a href="data_sekolah.html" class="menu-tile active" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-school"></i></div><span>Sekolah</span></a>
+                <a href="../logout.php" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-right-from-bracket"></i></div><span>Keluar</span></a>
             </div>
         </section>
 
-        <!-- AREA KONTEN UTAMA -->
         <div class="content-area">
             <div class="content-card">
                 <div class="page-header">
-                    <div class="page-header-top">
-                        <h2 class="page-title">Data Sekolah</h2>
-                    </div>
+                    <div class="page-header-top"><h2 class="page-title">Data Sekolah</h2></div>
                     <div class="sekolah-hint">
                         <i class="fa-solid fa-circle-info"></i>
-                        Isi data di sini secara manual. Jurusan akan menjadi pilihan di <b>Kelas</b>;
-                        Kelas dan Mata Pelajaran akan menjadi pilihan di <b>Data Guru</b> dan <b>Data Siswa</b>.
-                        Urutan pengisian yang disarankan: Jurusan &rarr; Kelas &rarr; Mata Pelajaran.
+                        Semua data di halaman ini tersimpan langsung ke database MySQL. Urutan pengisian yang disarankan:
+                        <b>Jurusan &rarr; Kelas &rarr; Mata Pelajaran</b>, lalu dilanjutkan ke Data Guru &amp; Data Siswa.
                     </div>
                 </div>
 
@@ -201,7 +89,6 @@
                     <button type="button" class="tab-btn" data-tab-btn="mapel"><i class="fa-solid fa-book"></i> <span>Mata Pelajaran (<span id="statMapelSekolah">0</span>)</span></button>
                 </div>
 
-                <!-- TAB JURUSAN -->
                 <div class="tab-panel" data-tab-panel="jurusan">
                     <div class="tab-panel-head">
                         <h3>Daftar Jurusan</h3>
@@ -222,7 +109,6 @@
                     </div>
                 </div>
 
-                <!-- TAB KELAS -->
                 <div class="tab-panel" data-tab-panel="kelas">
                     <div class="tab-panel-head">
                         <h3>Daftar Kelas</h3>
@@ -248,7 +134,6 @@
                     </div>
                 </div>
 
-                <!-- TAB MATA PELAJARAN -->
                 <div class="tab-panel" data-tab-panel="mapel">
                     <div class="tab-panel-head">
                         <h3>Daftar Mata Pelajaran</h3>
@@ -274,21 +159,11 @@
             </div>
         </div>
 
-        <!-- BOTTOM NAVIGATION BAR (Mobile) -->
         <nav class="mobile-only mobile-bottom-nav">
-            <a href="index.html" class="bnav-item" aria-label="Home" title="Home">
-                <i class="fa-solid fa-house"></i>
-            </a>
-            <a href="data_guru.html" class="bnav-center-btn" aria-label="Data Guru" title="Data Guru">
-                <i class="fa-solid fa-chalkboard-user"></i>
-            </a>
-            <a href="data_siswa.html" class="bnav-item" aria-label="Data Siswa" title="Data Siswa">
-                <i class="fa-solid fa-user-graduate"></i>
-            </a>
-            <a href="data_sekolah.html" class="bnav-item active" aria-label="Data Sekolah" title="Data Sekolah">
-                <i class="fa-solid fa-school"></i>
-                <span class="bnav-dot"></span>
-            </a>
+            <a href="index.html" class="bnav-item" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+            <a href="data_guru.html" class="bnav-center-btn" aria-label="Data Guru"><i class="fa-solid fa-chalkboard-user"></i></a>
+            <a href="data_siswa.html" class="bnav-item" aria-label="Data Siswa"><i class="fa-solid fa-user-graduate"></i></a>
+            <a href="data_sekolah.html" class="bnav-item active" aria-label="Data Sekolah"><i class="fa-solid fa-school"></i><span class="bnav-dot"></span></a>
         </nav>
     </main>
 
@@ -332,11 +207,7 @@
                         </div>
                         <div class="form-group">
                             <label for="kelasTingkat">Tingkat</label>
-                            <select id="kelasTingkat" class="form-control">
-                                <option value="X">X</option>
-                                <option value="XI">XI</option>
-                                <option value="XII">XII</option>
-                            </select>
+                            <select id="kelasTingkat" class="form-control"><option value="X">X</option><option value="XI">XI</option><option value="XII">XII</option></select>
                         </div>
                         <div class="form-group">
                             <label for="kelasJurusan">Jurusan</label>
@@ -385,16 +256,13 @@
         </div>
     </div>
 
-    <!-- MODAL KONFIRMASI HAPUS -->
     <div class="modal-overlay" id="confirmModal">
         <div class="modal-box modal-sm">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-triangle-exclamation"></i> Konfirmasi Hapus</h3>
                 <button type="button" class="modal-close" data-close-modal="confirmModal"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="modal-body">
-                <p id="confirmMessage" style="font-size: 14px; color: var(--text-muted); line-height: 1.5;"></p>
-            </div>
+            <div class="modal-body"><p id="confirmMessage" style="font-size: 14px; color: var(--text-muted); line-height: 1.5;"></p></div>
             <div class="modal-footer">
                 <button type="button" class="btn-outline" data-close-modal="confirmModal">Batal</button>
                 <button type="button" class="btn-danger" id="btnConfirmDelete"><i class="fa-solid fa-trash"></i> Hapus</button>
@@ -403,6 +271,6 @@
     </div>
 
     <div class="toast-container" id="toastContainer"></div>
-    <script src="../assets/js/main.js?v=40"></script>
+    <script src="../assets/js/main.js?v=43"></script>
 </body>
 </html>

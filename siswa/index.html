@@ -3,195 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siabsen - Dashboard</title>
-    <link rel="stylesheet" href="../assets/css/style.css?v=24">
+    <title>Siabsen Siswa - Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=43">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Menambahkan Library Chart.js untuk Barchart -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>  
-    <!-- SIDEBAR (Tampil di Desktop) -->
+<body data-portal="siswa" data-dashboard-portal="siswa" style="visibility:hidden;">
     <aside class="sidebar" id="sidebar">
-        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen</div>
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Siswa</div>
         <ul class="nav-links">
             <li><a href="index.html" class="active"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
             <li><a href="kartu_saya.html"><i class="fa-solid fa-qrcode"></i> Kartu QR Saya</a></li>
-            <li><a href="kedatangan.html"><i class="fa-solid fa-arrow-right-to-bracket"></i> Rekap Absen Kedatangan</a></li>
-            <li><a href="mapel.html"><i class="fa-solid fa-book"></i> Rekap Absen Mapel</a></li>
-            <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            <li><a href="kedatangan.html" data-absen-link><i class="fa-solid fa-arrow-right-to-bracket"></i> Rekap Absen Kedatangan</a></li>
+            <li><a href="mapel.html" data-absen-link><i class="fa-solid fa-book"></i> Rekap Absen Mapel</a></li>
+            <li><a href="../ganti_password.php"><i class="fa-solid fa-key"></i> Ganti Password</a></li>
+            <li class="logout-item"><a href="../logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
         </ul>
     </aside>
 
     <main class="main-content" id="mainContent">
-        <!-- TOPBAR (Tampil di Desktop) -->
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
             <div class="topbar-right">
-                <div class="profile-avatar" id="desktopAvatar">S</div>
+                <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;" data-user-name="with-kelas"></span>
+                <div class="profile-avatar" data-user-initials>S</div>
             </div>
         </header>
 
-        <!-- HEADER COMPACT (Khusus Mobile) -->
         <section class="mobile-only mobile-hero" style="padding-bottom: 20px; margin-bottom: 0;">
             <div class="mobile-hero-top" style="margin-bottom: 0;">
                 <div class="mobile-user-info">
-                    <div class="mobile-avatar" id="mobileAvatar" style="background-color: #3b82f6;">S</div>
-                    <div>
-                        <h2 class="mobile-greeting" id="mobileGreeting">Halo, Siswa</h2>
-                    </div>
+                    <div class="mobile-avatar" style="background-color: #3b82f6;" data-user-initials>S</div>
+                    <div><h2 class="mobile-greeting" data-user-greeting>Halo, Siswa</h2></div>
                 </div>
-                <a href="kedatangan.html" class="mobile-notif-btn" aria-label="Notifikasi">
-                    <i class="fa-solid fa-bell"></i>
-                    <span class="notif-dot"></span>
-                </a>
+                <a href="kedatangan.html" class="mobile-notif-btn" aria-label="Notifikasi"><i class="fa-solid fa-bell"></i></a>
             </div>
         </section>
 
-        <!-- MENU UTAMA - Pindahan dari Navbar/Sidebar (Khusus Mobile) -->
         <section class="mobile-only mobile-section" style="padding-top: 18px;">
-            <div class="mobile-section-header">
-                <h3>Menu Utama</h3>
-            </div>
+            <div class="mobile-section-header"><h3>Menu Utama</h3></div>
             <div class="mobile-menu-grid" style="grid-template-columns: repeat(4, 1fr); gap: 8px;">
-                <a href="index.html" class="menu-tile active" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-border-all"></i></div>
-                    <span>Dashboard</span>
-                </a>
-                <a href="kedatangan.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
-                    <span>Kedatangan</span>
-                </a>
-                <a href="mapel.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-book"></i></div>
-                    <span>Mapel</span>
-                </a>
-                <a href="../index.php" class="menu-tile" style="padding: 14px 4px; font-size: 11px;">
-                    <div class="tile-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-                    <span>Keluar</span>
-                </a>
+                <a href="index.html" class="menu-tile active" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-border-all"></i></div><span>Dashboard</span></a>
+                <a href="kedatangan.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-arrow-right-to-bracket"></i></div><span>Kedatangan</span></a>
+                <a href="mapel.html" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-book"></i></div><span>Mapel</span></a>
+                <a href="../logout.php" class="menu-tile" style="padding: 14px 4px; font-size: 11px;"><div class="tile-icon"><i class="fa-solid fa-right-from-bracket"></i></div><span>Keluar</span></a>
             </div>
         </section>
 
-        <!-- AREA KONTEN UTAMA (Desktop & Mobile) -->
         <div class="content-area">
-            <div class="dashboard-stats">
-                <!-- Judul Section Khusus Mobile -->
+            <div id="pageFlashBanner"></div>
+            <div id="passwordLockContainer" style="display:none;"></div>
+
+            <div class="dashboard-stats" id="dashboardContent">
                 <div class="mobile-only mobile-section-header no-pad">
                     <h3>Ringkasan Absensi</h3>
                     <a href="kedatangan.html" class="see-all-link">Lihat Semua</a>
                 </div>
 
-                <!-- Baris Statistik (Desktop: Grid, Mobile: Slider Kartu Putih) -->
                 <div class="stats-group">
-                    <!-- Baris 1: 3 Kotak -->
                     <div class="stat-row cols-3">
                         <div class="stat-card">
                             <div class="stat-icon alpa"><i class="fa-solid fa-xmark"></i></div>
                             <div class="stat-details">
                                 <span class="stat-title">Total Alpa</span>
-                                <span class="stat-value">2</span>
+                                <span class="stat-value" id="statAlpa">0</span>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-icon sakit"><i class="fa-solid fa-briefcase-medical"></i></div>
                             <div class="stat-details">
                                 <span class="stat-title">Total Sakit</span>
-                                <span class="stat-value">1</span>
+                                <span class="stat-value" id="statSakit">0</span>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-icon izin"><i class="fa-solid fa-envelope-open-text"></i></div>
                             <div class="stat-details">
                                 <span class="stat-title">Total Izin</span>
-                                <span class="stat-value">0</span>
+                                <span class="stat-value" id="statIzin">0</span>
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Baris 2: 2 Kotak -->
+
                     <div class="stat-row cols-2">
                         <div class="stat-card">
                             <div class="stat-icon hadir"><i class="fa-solid fa-check-double"></i></div>
                             <div class="stat-details">
                                 <span class="stat-title">Total Kehadiran</span>
-                                <span class="stat-value">100%</span>
+                                <span class="stat-value" id="statKehadiran">0%</span>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-icon telat"><i class="fa-regular fa-clock"></i></div>
                             <div class="stat-details">
                                 <span class="stat-title">Total Keterlambatan</span>
-                                <span class="stat-value">3 Kali</span>
+                                <span class="stat-value" id="statTerlambat">0 Kali</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Judul Section Grafik Khusus Mobile -->
-                <div class="mobile-only mobile-section-header no-pad" style="margin-top: 4px;">
-                    <h3>Aktivitas Kehadiran</h3>
-                </div>
-
-                <!-- Baris 3: Barchart Kehadiran -->
                 <div class="chart-container">
                     <h3 class="chart-title" style="margin-bottom: 16px;">BARCHART KEHADIRAN</h3>
-                    <div class="canvas-wrapper">
-                        <canvas id="chartKehadiran"></canvas>
-                    </div>
+                    <div class="canvas-wrapper"><canvas id="chartKehadiran"></canvas></div>
                 </div>
 
-                <!-- Baris 4: Barchart Kedatangan -->
                 <div class="chart-container">
                     <h3 class="chart-title" style="margin-bottom: 16px;">BARCHART KEDATANGAN</h3>
-                    <div class="canvas-wrapper">
-                        <canvas id="chartKedatangan"></canvas>
-                    </div>
+                    <div class="canvas-wrapper"><canvas id="chartKedatangan"></canvas></div>
                 </div>
-
             </div>
         </div>
 
-        <!-- BOTTOM NAVIGATION BAR (Khusus Mobile: Home, Kartu QR, Setting) -->
         <nav class="mobile-only mobile-bottom-nav">
-            <a href="index.html" class="bnav-item active" aria-label="Home" title="Home">
-                <i class="fa-solid fa-house"></i>
-                <span class="bnav-dot"></span>
-            </a>
-            <!-- Tombol tengah diarahkan ke halaman Kartu QR pribadi siswa -->
-            <a href="kartu_saya.html" class="bnav-center-btn" aria-label="Kartu QR Saya" title="Kartu QR Saya">
-                <i class="fa-solid fa-qrcode"></i>
-            </a>
-            <a href="#" class="bnav-item" aria-label="Setting" title="Setting">
-                <i class="fa-solid fa-gear"></i>
-            </a>
+            <a href="index.html" class="bnav-item active" aria-label="Home"><i class="fa-solid fa-house"></i><span class="bnav-dot"></span></a>
+            <a href="kartu_saya.html" class="bnav-center-btn" aria-label="Kartu QR Saya"><i class="fa-solid fa-qrcode"></i></a>
+            <a href="../ganti_password.php" class="bnav-item" aria-label="Ganti Password"><i class="fa-solid fa-key"></i></a>
         </nav>
     </main>
 
-    <script src="../assets/js/data_siswa_siabsen.js"></script>
-    <script src="../assets/js/main.js?v=15"></script>
-
-    <!-- Sinkronisasi nama & avatar sesuai siswa aktif yang dipilih di kartu_saya.html -->
-    <script>
-        (function () {
-            try {
-                const nisAktif = localStorage.getItem("siabsen_active_nis");
-                const byNis = window.SIABSEN_BY_NIS || {};
-                const siswa = nisAktif ? byNis[nisAktif] : null;
-                if (!siswa) return;
-
-                const namaRapi = String(siswa.nama || "")
-                    .toLowerCase()
-                    .replace(/\./g, ". ")
-                    .replace(/\s+/g, " ")
-                    .trim()
-                    .replace(/\b\w/g, function (h) { return h.toUpperCase(); });
-
-                const inisial = namaRapi.charAt(0).toUpperCase() || "S";
-                document.getElementById("mobileGreeting").textContent = "Halo, " + namaRapi;
-                document.getElementById("mobileAvatar").textContent = inisial;
-                document.getElementById("desktopAvatar").textContent = inisial;
-            } catch (e) {}
-        })();
-    </script>
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../assets/js/main.js?v=43"></script>
 </body>
 </html>

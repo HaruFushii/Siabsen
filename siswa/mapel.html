@@ -3,26 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siabsen - Absen Mapel</title>
-    <link rel="stylesheet" href="../assets/css/style.css?v=24">
+    <title>Siabsen Siswa - Absen Mapel</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=43">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
+<body data-portal="siswa" data-require-password-changed="1" data-page="siswa-mapel" style="visibility:hidden;">
     <aside class="sidebar" id="sidebar">
-        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen</div>
+        <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Siswa</div>
         <ul class="nav-links">
             <li><a href="index.html"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
             <li><a href="kartu_saya.html"><i class="fa-solid fa-qrcode"></i> Kartu QR Saya</a></li>
-            <li><a href="kedatangan.html"><i class="fa-solid fa-arrow-right-to-bracket"></i> Absen Kedatangan</a></li>
-            <li><a href="mapel.html" class="active"><i class="fa-solid fa-book"></i> Absen Mapel</a></li>
-            <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            <li><a href="kedatangan.html"><i class="fa-solid fa-arrow-right-to-bracket"></i> Rekap Absen Kedatangan</a></li>
+            <li><a href="mapel.html" class="active"><i class="fa-solid fa-book"></i> Rekap Absen Mapel</a></li>
+            <li><a href="../ganti_password.php"><i class="fa-solid fa-key"></i> Ganti Password</a></li>
+            <li class="logout-item"><a href="../logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
         </ul>
     </aside>
 
     <main class="main-content" id="mainContent">
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
-            <div class="topbar-right"><div class="profile-avatar">S</div></div>
+            <div class="topbar-right">
+                <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;" data-user-name></span>
+                <div class="profile-avatar" data-user-initials>S</div>
+            </div>
         </header>
 
         <div class="content-area">
@@ -30,27 +34,24 @@
                 <div class="page-header">
                     <h2 class="page-title">Absen Mata Pelajaran</h2>
                     <div class="filter-group">
-                        <select id="select-mapel">
-                            <option>Rekayasa Perangkat Lunak</option>
-                            <option>Struktur Data</option>
-                        </select>
+                        <select id="select-mapel"><option value="">Memuat mapel...</option></select>
                         <div class="unified-picker" id="unifiedPicker">
                             <button type="button" class="unified-input-btn" id="unifiedBtn">
-                                <span id="unifiedLabel">2026, November</span>
+                                <span id="unifiedLabel"></span>
                                 <i class="fa-solid fa-calendar"></i>
                             </button>
                             <div class="unified-dropdown" id="unifiedDropdown">
                                 <div class="picker-header-nav">
                                     <button type="button" class="nav-arrow" id="pickerPrev"><i class="fa-solid fa-chevron-left"></i></button>
-                                    <button type="button" class="nav-title-btn" id="pickerTitle">2026</button>
+                                    <button type="button" class="nav-title-btn" id="pickerTitle"></button>
                                     <button type="button" class="nav-arrow" id="pickerNext"><i class="fa-solid fa-chevron-right"></i></button>
                                 </div>
                                 <div class="unified-grid" id="pickerGrid"></div>
                             </div>
-                            <input type="hidden" id="select-bulan" value="10">
-                            <input type="hidden" id="select-tahun" value="2026">
+                            <input type="hidden" id="select-bulan" value="">
+                            <input type="hidden" id="select-tahun" value="">
                         </div>
-                        <button class="btn-submit">Submit</button>
+                        <button type="button" class="btn-submit" id="btnFilterSiswaMapel">Tampilkan</button>
                     </div>
                 </div>
 
@@ -58,7 +59,7 @@
                     <table class="absensi-table">
                         <thead>
                             <tr>
-                                <th colspan="7">Hari dan Tanggal<br><span style="font-size: 11px; font-weight: normal;">Status / Menit Terlambat</span></th>
+                                <th colspan="7">Hari dan Tanggal<br><span style="font-size: 11px; font-weight: normal;">Status (H/S/I/A)</span></th>
                                 <th rowspan="2" style="width: 100px; vertical-align: middle;">% Kehadiran</th>
                             </tr>
                             <tr><th class="text-danger">M</th><th>S</th><th>S</th><th>R</th><th>K</th><th>J</th><th class="text-danger">S</th></tr>
@@ -69,6 +70,8 @@
             </div>
         </div>
     </main>
-    <script src="../assets/js/main.js?v=21"></script>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../assets/js/main.js?v=43"></script>
 </body>
 </html>

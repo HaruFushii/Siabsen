@@ -4,195 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siabsen Siswa - Kartu QR Saya</title>
-
-    <!-- CSS utama proyek & ikon -->
-    <link rel="stylesheet" href="../assets/css/style.css?v=25">
+    <link rel="stylesheet" href="../assets/css/style.css?v=43">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Library generator QR Code -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
     <style>
-        .mycard-wrapper {
-            max-width: 520px;
-            margin: 0 auto;
-            padding-bottom: 85px; /* ruang aman agar tidak tertutup bottom nav di HP */
-        }
-
-        /* === DESAIN KARTU KTM PRIBADI (RASIO CR80: 85.6mm x 54mm) === */
-        .ktm-stage {
-            display: flex;
-            justify-content: center;
-            margin: 14px 0 20px;
-        }
-        .ktm-card {
-            position: relative;
-            width: 100%;
-            max-width: 440px;
-            aspect-ratio: 85.6 / 54;
-            background: #ffffff;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid #dbeafe;
-            box-shadow: 0 10px 26px rgba(30, 58, 138, 0.12);
-            font-family: 'Poppins', 'Segoe UI', sans-serif;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
-        .ktm-decor {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .ktm-brand-corner {
-            position: absolute;
-            top: 12px;
-            right: 16px;
-            z-index: 2;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            color: #2f4f6f;
-        }
-        .ktm-inner {
-            position: relative;
-            z-index: 1;
-            height: 100%;
-            padding: 16px 20px 18px 22px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-sizing: border-box;
-        }
-
-        /* Header Kartu */
-        .ktm-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding-right: 72px;
-        }
-        .ktm-logo-wrap {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #ffffff;
-            box-shadow: 0 2px 8px rgba(37, 46, 125, 0.16);
-            overflow: hidden;
-        }
-        .ktm-logo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .ktm-school-title {
-            margin: 0;
-            font-size: 15px;
-            font-weight: 800;
-            color: #3a82a6;
-            line-height: 1.15;
-        }
-        .ktm-school-sub {
-            margin: 2px 0 0;
-            font-size: 9.5px;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            color: #262b6d;
-        }
-
-        /* Body Kartu: Kiri QR, Kanan Biodata */
-        .ktm-body {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 126px 1fr;
-            gap: 16px;
-            align-items: center;
-            padding-left: 6px;
-            padding-bottom: 4px;
-        }
-        .ktm-qr-card {
-            background: linear-gradient(145deg, #f0f9ff 0%, #ffffff 100%);
-            border: 1.5px solid #bae6fd;
-            border-radius: 12px;
-            padding: 8px 8px 6px;
-            box-shadow: 0 6px 14px rgba(58, 130, 166, 0.14);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .ktm-qr-frame {
-            position: relative;
-            background: #ffffff;
-            padding: 6px;
-            border-radius: 8px;
-        }
-        .ktm-qr-frame::before,
-        .ktm-qr-frame::after {
-            content: "";
-            position: absolute;
-            width: 11px;
-            height: 11px;
-            border-color: #3a82a6;
-            border-style: solid;
-        }
-        .ktm-qr-frame::before {
-            top: 0; left: 0;
-            border-width: 2.5px 0 0 2.5px;
-            border-top-left-radius: 5px;
-        }
-        .ktm-qr-frame::after {
-            bottom: 0; right: 0;
-            border-width: 0 2.5px 2.5px 0;
-            border-bottom-right-radius: 5px;
-        }
-        .ktm-qr-box,
-        .ktm-qr-box img,
-        .ktm-qr-box canvas {
-            width: 90px !important;
-            height: 90px !important;
-            display: block;
-            image-rendering: pixelated;
-        }
-        .ktm-qr-badge {
-            margin-top: 5px;
-            background: #262b6d;
-            color: #ffffff;
-            font-size: 7.5px;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            padding: 2px 8px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .ktm-bio {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .ktm-row {
-            display: grid;
-            grid-template-columns: 56px 10px 1fr;
-            font-size: 12px;
-            line-height: 1.3;
-        }
+        .mycard-wrapper { max-width: 520px; margin: 0 auto; padding-bottom: 85px; }
+        .ktm-stage { display: flex; justify-content: center; margin: 14px 0 20px; }
+        .ktm-card { position: relative; width: 100%; max-width: 440px; aspect-ratio: 85.6 / 54; background: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #dbeafe; box-shadow: 0 10px 26px rgba(30, 58, 138, 0.12); font-family: 'Poppins', 'Segoe UI', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .ktm-decor { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .ktm-brand-corner { position: absolute; top: 12px; right: 16px; z-index: 2; font-size: 13px; font-weight: 800; letter-spacing: 0.8px; color: #2f4f6f; }
+        .ktm-inner { position: relative; z-index: 1; height: 100%; padding: 16px 20px 18px 22px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; }
+        .ktm-header { display: flex; align-items: center; gap: 12px; padding-right: 72px; }
+        .ktm-logo-wrap { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #ffffff; box-shadow: 0 2px 8px rgba(37, 46, 125, 0.16); overflow: hidden; }
+        .ktm-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .ktm-school-title { margin: 0; font-size: 15px; font-weight: 800; color: #3a82a6; line-height: 1.15; }
+        .ktm-school-sub { margin: 2px 0 0; font-size: 9.5px; font-weight: 700; letter-spacing: 0.6px; color: #262b6d; }
+        .ktm-body { flex: 1; display: grid; grid-template-columns: 126px 1fr; gap: 16px; align-items: center; padding-left: 6px; padding-bottom: 4px; }
+        .ktm-qr-card { background: linear-gradient(145deg, #f0f9ff 0%, #ffffff 100%); border: 1.5px solid #bae6fd; border-radius: 12px; padding: 8px 8px 6px; box-shadow: 0 6px 14px rgba(58, 130, 166, 0.14); display: flex; flex-direction: column; align-items: center; }
+        .ktm-qr-frame { position: relative; background: #ffffff; padding: 6px; border-radius: 8px; }
+        .ktm-qr-frame::before, .ktm-qr-frame::after { content: ""; position: absolute; width: 11px; height: 11px; border-color: #3a82a6; border-style: solid; }
+        .ktm-qr-frame::before { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 5px; }
+        .ktm-qr-frame::after { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 5px; }
+        .ktm-qr-box, .ktm-qr-box img, .ktm-qr-box canvas { width: 90px !important; height: 90px !important; display: block; image-rendering: pixelated; }
+        .ktm-qr-badge { margin-top: 5px; background: #262b6d; color: #ffffff; font-size: 7.5px; font-weight: 700; letter-spacing: 0.6px; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+        .ktm-bio { display: flex; flex-direction: column; gap: 6px; }
+        .ktm-row { display: grid; grid-template-columns: 56px 10px 1fr; font-size: 12px; line-height: 1.3; }
         .ktm-label { color: #475569; font-weight: 500; }
         .ktm-colon { color: #3a82a6; font-weight: 600; }
         .ktm-val { color: #1e245c; font-weight: 600; word-break: break-word; }
         .ktm-val.is-name { font-weight: 700; font-size: 13px; color: #171c4a; }
         .ktm-val.is-nis { font-family: 'Courier New', monospace; font-weight: 800; color: #2b6cb0; }
-
-        /* Penyesuaian layar HP */
+        .action-box { display: flex; flex-direction: column; gap: 10px; }
+        .btn-print-ktm { width: 100%; padding: 12px 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
+        .info-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 12px; color: #475569; line-height: 1.5; }
         @media (max-width: 480px) {
             .ktm-brand-corner { top: 9px; right: 12px; font-size: 10.5px; }
             .ktm-inner { padding: 12px 13px 13px 14px; }
@@ -203,77 +48,18 @@
             .ktm-body { grid-template-columns: 98px 1fr; gap: 10px; padding-left: 2px; }
             .ktm-qr-card { padding: 6px 6px 5px; border-radius: 9px; }
             .ktm-qr-frame { padding: 4px; }
-            .ktm-qr-box,
-            .ktm-qr-box img,
-            .ktm-qr-box canvas { width: 72px !important; height: 72px !important; }
+            .ktm-qr-box, .ktm-qr-box img, .ktm-qr-box canvas { width: 72px !important; height: 72px !important; }
             .ktm-qr-badge { font-size: 6.5px; padding: 1.5px 6px; }
             .ktm-bio { gap: 4px; }
             .ktm-row { grid-template-columns: 46px 8px 1fr; font-size: 10px; }
             .ktm-val.is-name { font-size: 10.5px; }
         }
-
-        /* Tombol aksi cetak & tips */
-        .action-box {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .btn-print-ktm {
-            width: 100%;
-            padding: 12px 16px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-        }
-        .info-note {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 12px;
-            font-size: 12px;
-            color: #475569;
-            line-height: 1.5;
-        }
-
-        /* === MODE CETAK (HANYA 1 KARTU KTM UKURAN ASLI 85.6mm x 54mm) === */
         @media print {
             @page { size: A4 portrait; margin: 15mm; }
-            html, body, .main-content, .content-area, .content-card, .mycard-wrapper {
-                height: auto !important;
-                min-height: 0 !important;
-                overflow: visible !important;
-                display: block !important;
-                background: #ffffff !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                border: none !important;
-                box-shadow: none !important;
-                max-width: none !important;
-            }
-            .sidebar, .topbar, .mobile-only, .no-print {
-                display: none !important;
-            }
-            .ktm-stage {
-                display: block !important;
-                margin: 0 !important;
-            }
-            .ktm-card {
-                width: 85.6mm !important;
-                height: 54mm !important;
-                max-width: none !important;
-                border-radius: 3mm !important;
-                border: 0.35mm dashed #94a3b8 !important; /* garis bantu gunting */
-                box-shadow: none !important;
-            }
+            html, body, .main-content, .content-area, .content-card, .mycard-wrapper { height: auto !important; min-height: 0 !important; overflow: visible !important; display: block !important; background: #ffffff !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; max-width: none !important; }
+            .sidebar, .topbar, .mobile-only, .no-print { display: none !important; }
+            .ktm-stage { display: block !important; margin: 0 !important; }
+            .ktm-card { width: 85.6mm !important; height: 54mm !important; max-width: none !important; border-radius: 3mm !important; border: 0.35mm dashed #94a3b8 !important; box-shadow: none !important; }
             .ktm-brand-corner { top: 2.8mm; right: 3.5mm; font-size: 8.5pt; }
             .ktm-inner { padding: 3.2mm 4mm 3.5mm 4.5mm; }
             .ktm-header { gap: 2.5mm; padding-right: 16mm; }
@@ -283,9 +69,7 @@
             .ktm-body { grid-template-columns: 27mm 1fr; gap: 3.5mm; padding-left: 1.5mm; }
             .ktm-qr-card { padding: 1.8mm 1.8mm 1.4mm; border-radius: 2.5mm; }
             .ktm-qr-frame { padding: 1.2mm; }
-            .ktm-qr-box,
-            .ktm-qr-box img,
-            .ktm-qr-box canvas { width: 21mm !important; height: 21mm !important; }
+            .ktm-qr-box, .ktm-qr-box img, .ktm-qr-box canvas { width: 21mm !important; height: 21mm !important; }
             .ktm-qr-badge { font-size: 5pt; padding: 0.5mm 2mm; margin-top: 1mm; }
             .ktm-bio { gap: 1.4mm; }
             .ktm-row { grid-template-columns: 12.5mm 2.5mm 1fr; font-size: 7.5pt; }
@@ -293,47 +77,38 @@
         }
     </style>
 </head>
-<body>
-    <!-- SIDEBAR (Desktop) -->
+<body data-portal="siswa" style="visibility:hidden;">
     <aside class="sidebar" id="sidebar">
         <div class="brand"><i class="fa-solid fa-globe"></i> Siabsen Siswa</div>
         <ul class="nav-links">
             <li><a href="index.html"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
             <li><a href="kartu_saya.html" class="active"><i class="fa-solid fa-qrcode"></i> Kartu QR Saya</a></li>
-            <li><a href="kedatangan.html"><i class="fa-solid fa-right-to-bracket"></i> Kedatangan</a></li>
-            <li><a href="mapel.html"><i class="fa-solid fa-book"></i> Mapel</a></li>
-            <li class="logout-item"><a href="../index.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            <li><a href="kedatangan.html" data-absen-link><i class="fa-solid fa-arrow-right-to-bracket"></i> Rekap Absen Kedatangan</a></li>
+            <li><a href="mapel.html" data-absen-link><i class="fa-solid fa-book"></i> Rekap Absen Mapel</a></li>
+            <li><a href="../ganti_password.php"><i class="fa-solid fa-key"></i> Ganti Password</a></li>
+            <li class="logout-item"><a href="../logout.php" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
         </ul>
     </aside>
 
     <main class="main-content" id="mainContent">
-        <!-- TOPBAR (Desktop) -->
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
             <div class="topbar-right">
-                <a href="index.html" class="btn-outline" style="text-decoration:none; font-size:13px;">
-                    <i class="fa-solid fa-arrow-left"></i> Dashboard
-                </a>
-                <div class="profile-avatar" id="desktopAvatar">S</div>
+                <a href="index.html" class="btn-outline" style="text-decoration:none; font-size:13px;"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+                <div class="profile-avatar" data-user-initials>S</div>
             </div>
         </header>
 
-        <!-- HEADER COMPACT (Mobile) -->
         <section class="mobile-only mobile-hero" style="padding-bottom: 18px; margin-bottom: 0;">
             <div class="mobile-hero-top" style="margin-bottom: 0;">
                 <div class="mobile-user-info">
-                    <div class="mobile-avatar" id="mobileAvatar">S</div>
-                    <div>
-                        <h2 class="mobile-greeting" id="mobileGreeting">Kartu QR Saya</h2>
-                    </div>
+                    <div class="mobile-avatar" data-user-initials>S</div>
+                    <div><h2 class="mobile-greeting" data-user-name>Kartu QR Saya</h2></div>
                 </div>
-                <a href="index.html" class="mobile-notif-btn" aria-label="Kembali">
-                    <i class="fa-solid fa-arrow-left"></i>
-                </a>
+                <a href="index.html" class="mobile-notif-btn" aria-label="Kembali"><i class="fa-solid fa-arrow-left"></i></a>
             </div>
         </section>
 
-        <!-- AREA KONTEN -->
         <div class="content-area">
             <div class="content-card mycard-wrapper">
                 <div class="no-print" style="margin-bottom:14px;">
@@ -343,77 +118,46 @@
                     </p>
                 </div>
 
-                <!-- KARTU KTM PRIBADI SISWA (TERKUNCI HANYA 1 SISWA AKTIF) -->
                 <div class="ktm-stage">
                     <div class="ktm-card" id="kartuSiswa">
                         <svg class="ktm-decor" viewBox="0 0 856 540" preserveAspectRatio="none">
-                            <!-- Sudut Kanan Atas -->
                             <polygon points="610,0 856,0 856,165" fill="#d4ebf9" />
                             <polygon points="735,0 856,0 856,95" fill="#8bc9eb" opacity="0.6" />
                             <polygon points="710,50 856,142 856,166" fill="#4f93c7" />
-                            <!-- Sudut Kiri Bawah -->
                             <polygon points="0,375 245,540 0,540" fill="#d4ebf9" />
                             <polygon points="0,425 170,540 0,540" fill="#8bc9eb" opacity="0.55" />
                             <polygon points="0,375 155,478 0,400" fill="#4f93c7" />
-                            <!-- Aksen Titik 3x4 Pojok Kanan Bawah -->
                             <g fill="#2e368f">
                                 <circle cx="776" cy="462" r="5.5"/><circle cx="796" cy="462" r="5.5"/><circle cx="816" cy="462" r="5.5"/><circle cx="836" cy="462" r="5.5"/>
                                 <circle cx="776" cy="482" r="5.5"/><circle cx="796" cy="482" r="5.5"/><circle cx="816" cy="482" r="5.5"/><circle cx="836" cy="482" r="5.5"/>
                                 <circle cx="776" cy="502" r="5.5"/><circle cx="796" cy="502" r="5.5"/><circle cx="816" cy="502" r="5.5"/><circle cx="836" cy="502" r="5.5"/>
                             </g>
                         </svg>
-
                         <div class="ktm-brand-corner">SIABSEN</div>
-
                         <div class="ktm-inner">
                             <div class="ktm-header">
-                                <div class="ktm-logo-wrap">
-                                    <img src="../assets/images/Logo_SMK_Laniang.jpeg" alt="Logo SMK Laniang">
-                                </div>
+                                <div class="ktm-logo-wrap"><img src="../assets/images/Logo_SMK_Laniang.jpeg" alt="Logo SMK Laniang"></div>
                                 <div>
                                     <h4 class="ktm-school-title">SMK LANIANG MAKASSAR</h4>
                                     <p class="ktm-school-sub">KARTU PELAJAR ABSENSI DIGITAL</p>
                                 </div>
                             </div>
-
                             <div class="ktm-body">
                                 <div class="ktm-qr-card">
-                                    <div class="ktm-qr-frame">
-                                        <div class="ktm-qr-box" id="qrBoxSaya"></div>
-                                    </div>
-                                    <span class="ktm-qr-badge">
-                                        <i class="fa-solid fa-qrcode"></i> SCAN ABSEN
-                                    </span>
+                                    <div class="ktm-qr-frame"><div class="ktm-qr-box" id="qrBoxSaya"></div></div>
+                                    <span class="ktm-qr-badge"><i class="fa-solid fa-qrcode"></i> SCAN ABSEN</span>
                                 </div>
-
                                 <div class="ktm-bio">
-                                    <div class="ktm-row">
-                                        <span class="ktm-label">Nama</span>
-                                        <span class="ktm-colon">:</span>
-                                        <span class="ktm-val is-name" id="cardNama">-</span>
-                                    </div>
-                                    <div class="ktm-row">
-                                        <span class="ktm-label">NIS</span>
-                                        <span class="ktm-colon">:</span>
-                                        <span class="ktm-val is-nis" id="cardNis">-</span>
-                                    </div>
-                                    <div class="ktm-row">
-                                        <span class="ktm-label">Kelas</span>
-                                        <span class="ktm-colon">:</span>
-                                        <span class="ktm-val" id="cardKelas">-</span>
-                                    </div>
-                                    <div class="ktm-row">
-                                        <span class="ktm-label">Jurusan</span>
-                                        <span class="ktm-colon">:</span>
-                                        <span class="ktm-val" id="cardJurusan">-</span>
-                                    </div>
+                                    <div class="ktm-row"><span class="ktm-label">Nama</span><span class="ktm-colon">:</span><span class="ktm-val is-name" data-user-name>-</span></div>
+                                    <div class="ktm-row"><span class="ktm-label">NIS</span><span class="ktm-colon">:</span><span class="ktm-val is-nis" data-user-nis>-</span></div>
+                                    <div class="ktm-row"><span class="ktm-label">Kelas</span><span class="ktm-colon">:</span><span class="ktm-val" data-user-kelas>-</span></div>
+                                    <div class="ktm-row"><span class="ktm-label">Jurusan</span><span class="ktm-colon">:</span><span class="ktm-val" data-user-jurusan>-</span></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- TOMBOL CETAK & INFO -->
                 <div class="action-box no-print">
                     <button type="button" class="btn-print-ktm" onclick="window.print()">
                         <i class="fa-solid fa-print"></i> Cetak / Simpan PDF Kartu Saya
@@ -422,74 +166,35 @@
                         <i class="fa-solid fa-circle-info" style="color:#2563eb;"></i>
                         <strong>Cara Cetak:</strong> Klik tombol di atas lalu pilih printer atau <em>Save as PDF</em>.
                         Pastikan opsi <strong>Background graphics</strong> aktif agar warna biru kartu ikut tercetak.
-                        Gunting mengikuti garis putus-putus (ukuran standar KTM 85,6 &times; 54 mm).
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- BOTTOM NAVIGATION BAR (Mobile) -->
         <nav class="mobile-only mobile-bottom-nav">
-            <a href="index.html" class="bnav-item" aria-label="Home" title="Home">
-                <i class="fa-solid fa-house"></i>
-            </a>
-            <a href="kartu_saya.html" class="bnav-center-btn active" aria-label="Kartu QR Saya" title="Kartu QR Saya">
-                <i class="fa-solid fa-qrcode"></i>
-            </a>
-            <a href="#" class="bnav-item" aria-label="Setting" title="Setting">
-                <i class="fa-solid fa-gear"></i>
-            </a>
+            <a href="index.html" class="bnav-item" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+            <a href="kartu_saya.html" class="bnav-center-btn active" aria-label="Kartu QR Saya"><i class="fa-solid fa-qrcode"></i></a>
+            <a href="../ganti_password.php" class="bnav-item" aria-label="Ganti Password"><i class="fa-solid fa-key"></i></a>
         </nav>
     </main>
 
-    <!-- 1. Panggil data statis siswa -->
-    <script src="../assets/js/data_siswa_siabsen.js"></script>
-    <script src="../assets/js/main.js?v=30"></script>
-
-    <!-- 2. Logika menampilkan kartu & QR milik 1 siswa yang sedang login -->
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../assets/js/main.js?v=43"></script>
     <script>
-        (function () {
-            const daftarSiswa = window.SIABSEN_STUDENTS || [];
-            const siswaByNis = window.SIABSEN_BY_NIS || {};
-
-            // NIS akun siswa yang sedang login.
-            // (Nanti saat backend PHP aktif, cukup ganti dengan NIS dari session login)
-            const NIS_SISWA_LOGIN = "2025020001";
-
-            const siswa = siswaByNis[NIS_SISWA_LOGIN] || daftarSiswa[0];
-            if (!siswa) return;
-
-            const namaRapi = String(siswa.nama || "")
-                .toLowerCase()
-                .replace(/\./g, ". ")
-                .replace(/\s+/g, " ")
-                .trim()
-                .replace(/\b\w/g, function (h) { return h.toUpperCase(); });
-
-            const inisial = namaRapi.charAt(0).toUpperCase() || "S";
-
-            // Isi data ke kartu & header
-            document.getElementById("cardNama").textContent = namaRapi;
-            document.getElementById("cardNis").textContent = siswa.nis;
-            document.getElementById("cardKelas").textContent = siswa.kelas;
-            document.getElementById("cardJurusan").textContent = siswa.jurusan;
-            document.getElementById("mobileAvatar").textContent = inisial;
-            document.getElementById("desktopAvatar").textContent = inisial;
-            document.getElementById("mobileGreeting").textContent = namaRapi;
-
-            // Simpan ke localStorage agar nama di siswa/index.html ikut sama
-            localStorage.setItem("siabsen_active_nis", siswa.nis);
-
-            // Generate QR Code berisi NIS siswa tersebut
-            new QRCode(document.getElementById("qrBoxSaya"), {
-                text: siswa.nis,
+        document.addEventListener('siabsen:ready', e => {
+            const user = e.detail;
+            const qrBox = document.getElementById('qrBoxSaya');
+            if (!user?.nis || !qrBox) return;
+            qrBox.innerHTML = '';
+            new QRCode(qrBox, {
+                text: String(user.nis),
                 width: 140,
                 height: 140,
-                colorDark: "#171c4a",
-                colorLight: "#ffffff",
+                colorDark: '#171c4a',
+                colorLight: '#ffffff',
                 correctLevel: QRCode.CorrectLevel.M
             });
-        })();
+        });
     </script>
 </body>
 </html>

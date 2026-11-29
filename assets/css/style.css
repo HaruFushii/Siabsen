@@ -1544,3 +1544,52 @@ body.admin-page .form-control {
     .tab-panel .btn-submit { width: 100%; justify-content: center; }
     .sekolah-tabs .tab-btn { padding: 12px 14px; }
 } 
+/* === TOMBOL BACK MOBILE RAMPING & TRANSPARAN === */
+.mobile-back-wrap {
+    background: transparent;
+    padding: 4px 10px;
+}
+
+.mobile-back-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    background: transparent;
+}
+
+.mobile-back-btn {
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 4px 6px;
+    margin: 0;
+    color: #2563eb;
+    font-size: 15px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-back-btn:active {
+    background: rgba(37, 99, 235, 0.12) !important;
+}
+
+.mobile-back-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    user-select: none;
+}
+
+@media print {
+    .mobile-back-wrap {
+        display: none !important;
+    }
+}

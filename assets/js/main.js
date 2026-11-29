@@ -1941,3 +1941,183 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     } catch (e) { console.error('Error Admin Panel:', e); }
 });
+
+/* === OTOMATIS TAMPILKAN TOMBOL BACK MOBILE DI SEMUA HALAMAN SUB-MENU === */
+document.addEventListener("DOMContentLoaded", function () {
+    const path = window.location.pathname.toLowerCase();
+    const fileName = path.split("/").pop();
+
+    // Jangan tampilkan di halaman Dashboard (index) atau Login
+    const halamanDikecualikan = ["", "index.html", "index.php", "login.php"];
+    if (halamanDikecualikan.includes(fileName)) return;
+
+    // Cegah duplikat jika sudah dipasang manual
+    if (document.querySelector(".mobile-back-wrap")) return;
+
+    const mainContent = document.querySelector(".main-content") || document.body;
+
+    // Buat elemen header Back (pakai class mobile-only agar hanya muncul di tampilan HP)
+    const backWrap = document.createElement("div");
+    backWrap.className = "mobile-only mobile-back-wrap no-print";
+    backWrap.innerHTML = `
+        <div class="mobile-back-bar">
+            <button type="button" class="mobile-back-btn" aria-label="Kembali">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span class="mobile-back-title">Back</span>
+        </div>
+    `;
+
+    // Fungsi kembali ke halaman sebelumnya (aman jika dibuka langsung tanpa riwayat)
+    function kembaliSebelumnya() {
+        if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
+            window.history.back();
+        } else {
+            window.location.href = "index.html";
+        }
+    }
+
+    // Klik panah "<" maupun tulisan "Back" sama-sama kembali ke halaman sebelumnya
+    backWrap.querySelector(".mobile-back-btn").addEventListener("click", kembaliSebelumnya);
+    backWrap.querySelector(".mobile-back-title").addEventListener("click", kembaliSebelumnya);
+
+    // Sisipkan di bagian paling atas konten utama
+    mainContent.insertBefore(backWrap, mainContent.firstChild);
+});
+/* === OTOMATIS TAMPILKAN TOMBOL BACK MOBILE (TRANSPARAN & MENYESUAIKAN HEADER) === */
+document.addEventListener("DOMContentLoaded", function () {
+    const path = window.location.pathname.toLowerCase();
+    const fileName = path.split("/").pop();
+
+    // Jangan tampilkan di halaman Dashboard (index) atau Login
+    const halamanDikecualikan = ["", "index.html", "index.php", "login.php"];
+    if (halamanDikecualikan.includes(fileName)) return;
+    if (document.querySelector(".mobile-back-wrap")) return;
+
+    // Sisipkan CSS langsung agar selalu aktif tanpa terhalang cache style.css?v=...
+    if (!document.getElementById("siabsen-mobile-back-style")) {
+        const styleEl = document.createElement("style");
+        styleEl.id = "siabsen-mobile-back-style";
+        styleEl.textContent = `
+            .mobile-back-wrap {
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .mobile-back-bar {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 38px;
+                background: transparent;
+            }
+            .mobile-back-btn {
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 36px;
+                height: 36px;
+                padding: 0;
+                margin: 0;
+                border: none !important;
+                outline: none !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                border-radius: 50%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px;
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+                transition: background 0.18s ease, transform 0.15s ease;
+            }
+            .mobile-back-title {
+                font-size: 16px;
+                font-weight: 700;
+                letter-spacing: 0.2px;
+                cursor: pointer;
+                user-select: none;
+            }
+
+            /* 1. Menyatu transparan di dalam header biru (.mobile-hero) */
+            .mobile-back-wrap.on-hero {
+                margin: -6px 0 12px 0;
+                padding-bottom: 8px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            }
+            .mobile-back-wrap.on-hero .mobile-back-btn,
+            .mobile-back-wrap.on-hero .mobile-back-title {
+                color: #ffffff;
+            }
+            .mobile-back-wrap.on-hero .mobile-back-btn:hover,
+            .mobile-back-wrap.on-hero .mobile-back-btn:active {
+                background: rgba(255, 255, 255, 0.18) !important;
+                transform: translateY(-50%) scale(0.94);
+            }
+
+            /* 2. Gaya transparan halus untuk halaman tanpa header biru (misal Scan Barcode) */
+            .mobile-back-wrap.on-light {
+                padding: 10px 14px 2px;
+                background: transparent;
+            }
+            .mobile-back-wrap.on-light .mobile-back-bar {
+                height: 44px;
+                padding: 0 12px;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.75);
+                backdrop-filter: blur(8px);
+                border: 1px solid rgba(148, 163, 184, 0.25);
+            }
+            .mobile-back-wrap.on-light .mobile-back-btn {
+                left: 6px;
+                color: #2563eb;
+            }
+            .mobile-back-wrap.on-light .mobile-back-title {
+                color: #16183b;
+            }
+            .mobile-back-wrap.on-light .mobile-back-btn:active {
+                background: rgba(37, 99, 235, 0.12) !important;
+            }
+
+            @media print {
+                .mobile-back-wrap {
+                    display: none !important;
+                }
+            }
+        `;
+        document.head.appendChild(styleEl);
+    }
+
+    const mobileHero = document.querySelector(".mobile-hero");
+    const backWrap = document.createElement("div");
+    backWrap.className = "mobile-only mobile-back-wrap no-print " + (mobileHero ? "on-hero" : "on-light");
+    backWrap.innerHTML = `
+        <div class="mobile-back-bar">
+            <button type="button" class="mobile-back-btn" aria-label="Kembali">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span class="mobile-back-title">Back</span>
+        </div>
+    `;
+
+    function kembaliSebelumnya() {
+        if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
+            window.history.back();
+        } else {
+            window.location.href = "index.html";
+        }
+    }
+
+    backWrap.querySelector(".mobile-back-btn").addEventListener("click", kembaliSebelumnya);
+    backWrap.querySelector(".mobile-back-title").addEventListener("click", kembaliSebelumnya);
+
+    // Masuk otomatis ke dalam header biru jika ada, agar tidak terpisah di luar
+    if (mobileHero) {
+        mobileHero.insertBefore(backWrap, mobileHero.firstChild);
+    } else {
+        const mainContent = document.querySelector(".main-content") || document.body;
+        mainContent.insertBefore(backWrap, mainContent.firstChild);
+    }
+});
